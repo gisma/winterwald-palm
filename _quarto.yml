@@ -5,6 +5,7 @@ project:
     - index.qmd
     - pages/*.qmd
   resources:
+    - .nojekyll
     - assets/*.svg
     - assets/*.png
     - templates/**

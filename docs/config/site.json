@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "site_id": "siefen-oberhorbach",
+  "title": "Winterwald im Siefen",
+  "center_wgs84": [
+    7.361051,
+    50.836765
+  ],
+  "center_utm32": [
+    384595.715678,
+    5632952.723751
+  ],
+  "epsg": 25832,
+  "height_reference": "DHHN2016; Quelldaten prüfen",
+  "extent_status": "vorlaeufige Beschaffungsausdehnung, keine Waldgrenze",
+  "acquisition_bbox_utm32": [
+    384200,
+    5632500,
+    385000,
+    5633400
+  ],
+  "aoi_confirmed": false,
+  "raster_resolution_m": 1,
+  "structure_plot_m": 20,
+  "canopy_threshold_m": 2,
+  "lad_dz_m": 1,
+  "classes": [
+    "nadel_immergruen",
+    "laub_sommergruen",
+    "offen_niedrig"
+  ],
+  "variants": [
+    "simple-1d",
+    "als-3d"
+  ],
+  "optional_variants": [
+    "huellen-3d",
+    "palm_baeume"
+  ],
+  "catalogs": {
+    "als": "https://www.opengeodata.nrw.de/produkte/geobasis/hm/3dm_l_las/3dm_l_las/",
+    "dop": "https://www.opengeodata.nrw.de/produkte/geobasis/lusat/akt/dop/dop_jp2_f10/"
+  }
+}
