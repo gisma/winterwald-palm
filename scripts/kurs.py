@@ -337,7 +337,7 @@ def course_check(args):
             if key not in keys:errors.append(f'{p.name}: unbekannter Literaturverweis {key}')
         for target in re.findall(r'\]\(([^ )]+)',text):
             if ':' in target or target.startswith('#'):continue
-            path=target.split('#')[0]
+            path=unquote(target.split('#')[0])
             if path and not (p.parent/path).exists() and not (Path(str(p.parent/path)).with_suffix('.qmd').exists() and Path(path).suffix in ('.pdf','.docx')):errors.append(f'{p.name}: Link fehlt: {target}')
     if errors:raise ValueError('\n'.join(errors))
     print(f'{len(qmd)} Quarto-Seiten: lokale Links und Literaturverweise geprüft.')

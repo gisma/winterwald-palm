@@ -13,6 +13,52 @@ format:
 ---
 
 
+## Messdaten aus dem Ecowitt-Hub
+
+Die Wetterdaten werden in einem **eigenen Repo `ecowitt-datenhub`** abgerufen und archiviert. Der dortige Worker hat den Ecowitt-Zugang. Dieses Kursrepo lädt ausschließlich die für die Studie ausgewählten Stationspakete. Du brauchst dafür keine Ecowitt-Schlüssel und tippst keine Messwerte von einer Website ab.
+
+### Einmal den Downloadclient installieren
+
+Die Betreuung stellt die WHL-Datei des Hub-Clients aus dessen Code-Release bereit. Eine WHL ist ein installierbares Python-Paket. Lade sie herunter und ziehe die Datei im Windows-Explorer auf [Hub-Client installieren.cmd](../Hub-Client%20installieren.cmd). Dadurch wird genau dieses Paket für dein Windows-Benutzerkonto installiert. Python muss vorher eingerichtet sein.
+
+Der Hub-Client ist lokal gebaut und geprüft; die Veröffentlichung auf GitHub steht noch aus. Solange noch kein Code-Release vorliegt, stellt die Betreuung die gebaute WHL-Datei direkt bereit.
+
+### Stationsauswahl für diese Arbeit
+
+Die Betreuung trägt in [ecowitt-hub.json](../config/ecowitt-hub.json) die vereinbarten Stations-IDs und gegebenenfalls Jahre ein. Die IDs müssen mit den im Hub tatsächlich eingerichteten Stationen übereinstimmen. Diese Zuordnung ist noch offen; deshalb enthält die Konfiguration momentan keine Stationen. Es wird nicht automatisch die gesamte Geräteliste geladen.
+
+Wenn die Zuordnung und der Datenordner eingerichtet sind, öffnest du [Messdaten laden.cmd](../Messdaten%20laden.cmd) per Doppelklick. Das Programm lädt die ausgewählten Pakete, prüft die Dateisummen und zeigt den Zielordner an:
+
+```text
+Dein Projektdatenordner/
+  messung/ecowitt/
+    selections/               festgehaltene Stations- und Releaseauswahl
+    snapshots/DATENSTAND/
+      stations/STATIONS-ID/
+        raw/                  unveränderte Ecowitt-Antworten
+        tables/               abgeleitete UTC-Tagestabellen
+```
+
+Das sind erzeugte Dateien. Du legst die Unterordner nicht von Hand an. Dein QField-Stationskataster beschreibt zusätzlich den tatsächlichen Messort, die Höhe/Tiefe und den Gültigkeitszeitraum einer Geräteaufstellung. Die Kanalnamen der Cloud allein belegen diese Angaben nicht. Die automatische Zusammenführung von Hub-Werten und Stationseinsätzen wird in einem weiteren Schritt angeschlossen.
+
+### Andere Station oder einen neuen Datenstand laden
+
+Diese Aufrufe sind für die Betreuung bzw. nach Einrichtung des Clients vorgesehen. `DEINE-STATIONS-ID` ist ein Platzhalter:
+
+```powershell
+py -3 scripts/messdaten.py --station DEINE-STATIONS-ID --jahr 2026
+```
+
+Für eine andere Station änderst du nur `--station`. Mehrere Stationen können mit wiederholtem `--station` gewählt werden. Ohne Zusatzargumente gilt die Kurskonfiguration.
+
+Beim ersten Laden wird ein konkreter Datenstand festgehalten. Ein erneuter Aufruf verwendet denselben Stand. Nur der folgende Aufruf wählt bewusst einen neuen Stand:
+
+```powershell
+py -3 scripts/messdaten.py --aktualisieren
+```
+
+Frühere Datenstände bleiben erhalten. Für private Datenrepos sind GitHub-Leserechte nötig; der öffentliche bzw. von der Betreuung heruntergeladene Datenstand ist für den Kandidaten einfacher. Ecowitt-Schlüssel werden in beiden Fällen nicht weitergegeben.
+
 ## NRW-Luftbild und ALS beschaffen
 
 Der Beschaffungsausschnitt umfasst den Orientierungspunkt und seine Umgebung. Die aktuelle Vorgabe benötigt die 1-km-Kacheln **384/5632 und 384/5633**. Der Befehl berechnet die Auswahl aus der Standortkonfiguration und löst die Dateiadressen im amtlichen Katalog auf. Er rät kein Befliegungsjahr.

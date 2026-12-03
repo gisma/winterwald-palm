@@ -19,3 +19,4 @@ outputs/
 **/*.quarto_ipynb
 export/
 downloads/
+*.whl

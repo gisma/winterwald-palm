@@ -30,3 +30,9 @@ Bei einem schreibgeschützten Quarto-Cache: `env XDG_CACHE_HOME=/tmp/winterwald-
 Der Quarto-Stil folgt `a_gis_rs_2026` und `geo-mar-mod-2026`: deutsche Seiten, feste Navigation, Cerulean/Lumen. Das Repo wurde unter `~/dev/winterwald-palm` angelegt, weil `~/edu/gisma-courses` hier schreibgeschützt ist. Nach einem Umzug den Datenpfad erneut mit `start --data-root ...` setzen. Es ist kein Remote und keine Veröffentlichung eingerichtet.
 
 Lehrtexte, Vorlagen und eigens geschaffene Grafiken: CC BY-SA 4.0, Chris Reudenbach, 2026. Neue Hilfsskripte: MIT, siehe LICENSE-CODE. Quellrepos und Geodaten behalten ihre eigenen Lizenzen. Der eingebundene Luftbild-Screenshot dient der Standortorientierung; seine Bildherkunft ist vor einer Veröffentlichung zu klären. Der Link darunter führt zur unabhängigen amtlichen NRW-Datenquelle.
+
+## Ecowitt-Messdaten
+
+Abrufworker, API-Schlüssel und Stationsarchive liegen im **eigenständigen Repo `ecowitt-datenhub`**. Dieses Kursrepo verwendet nur den installierten Hub-Downloadclient. `config/ecowitt-hub.json` bestimmt die Stationsauswahl; `Messdaten laden.cmd` lädt sie in den externen Datenordner. Die Ecowitt-Schlüssel werden hier nicht benötigt.
+
+Für eine andere Station: `py -3 scripts/messdaten.py --station DEINE-STATIONS-ID --jahr 2026`. Der Platzhalter muss einer eingerichteten Hub-ID entsprechen. Die tatsächliche Kurszuordnung steht noch aus. Die [Datenseite](pages/daten.qmd) erklärt Installation, Datenstände und Ausgabeordner.

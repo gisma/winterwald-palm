@@ -29,3 +29,9 @@ In der eingeschränkten Ausführungsumgebung wurde der Quarto-Cache über `XDG_C
 - Flächenhafte Klassifikation offener Bereiche: der erste RF-Adapter arbeitet mit Punktreferenzen innerhalb eindeutig zugeordneter ALS-Kronen.
 - Winterliche LAD/BAD-Parametrisierung, Aufbau des standortspezifischen KlimaCheck-Pakets und echter PALM-Solververgleich.
 - Bedienung der Website und des QGIS-Projekts in einer grafischen Sitzung. Statische Dateien, lokale Links und erzeugte Dokumente werden geprüft; dies ersetzt keine Browser-/QGIS-Sichtprüfung.
+
+## Getrennter Ecowitt-Datenhub
+
+Der Hub ist als eigenständiges Repo unter `~/dev/ecowitt-datenhub` angelegt. Dieses Kursrepo enthält nur eine Stationsauswahl und den Aufruf des installierten Hub-Clients. Drei zusätzliche lokale Tests prüfen: ausschließlich konfigurierte Stationen aufrufen, explizite andere Station/Jahre übergeben und bei fehlender Zuordnung keinen Gesamtabruf starten. Die ursprünglichen neun Tests bleiben bestanden. Der Hub prüft Download, Datenstand und Pakete separat an synthetischen Beispielen.
+
+Live-Abruf, entfernte GitHub-Workflows und tatsächliche Kursstationszuordnung sind noch nicht ausgeführt. Es liegen keine neuen realen Wetterdaten im Kursrepo. Quarto wird entsprechend der Absprache vom Nutzer gerendert.

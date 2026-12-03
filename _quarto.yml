@@ -10,6 +10,9 @@ project:
     - assets/*.png
     - templates/**
     - config/site.json
+    - config/ecowitt-hub.json
+    - "Messdaten laden.cmd"
+    - "Hub-Client installieren.cmd"
     - config/local.example.json
     - references.bib
     - PRUEFBERICHT.md

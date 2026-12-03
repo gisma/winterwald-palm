@@ -70,6 +70,8 @@ Der Zeitstempel kann einen Momentanwert oder ein Zeitintervall bezeichnen. Eine 
 
 ## Messdateien übernehmen
 
+Für die Ecowitt-Stationen kommen die Messwerte über den [getrennten Datenhub](daten.qmd#messdaten-aus-dem-ecowitt-hub). Die folgende CSV-Beschreibung betrifft das interne Austauschformat und gegebenenfalls andere Logger; du sollst Ecowitt-Werte dort nicht von Hand eintragen.
+
 Bewahre Loggerexporte in `messung/raw/` auf. Die importierte Tabelle liegt in `messung/import/messungen.csv`. [Vorlage](../templates/messungen.csv).
 
 `timestamp_utc` enthält den Zeitstempel mit UTC-Versatz, `deployment_id` den Einsatz, `value` den Zahlenwert, `qc` eines von `ok`, `verdacht`, `verworfen` und `source_file` den Rohdateinamen. Es wird nichts automatisch korrigiert. Der gerätespezifische Import ist noch offen, weil Sensoren und Loggerformat bisher nicht bekannt sind.
