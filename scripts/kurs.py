@@ -25,7 +25,7 @@ from urllib.request import urlopen
 ROOT = Path(__file__).resolve().parents[1]
 FOLDERS = ('basis/raw/als', 'basis/raw/dop', 'basis/metadaten', 'basis/geodaten', 'feld/fotos',
            'messung/raw', 'messung/import', 'auswertung', 'laeufe', 'protokolle', 'upstream')
-SCHEMA = json.loads((ROOT/'config/field-schema.json').read_text())
+SCHEMA = json.loads((ROOT/'config/field-schema.json').read_text(encoding='utf-8'))
 
 def stamp(): return datetime.now(timezone.utc).isoformat()
 def sha(path):
@@ -36,7 +36,7 @@ def sha(path):
 def read_json(path): return json.loads(Path(path).read_text(encoding='utf-8'))
 def write_json(path,obj):
     p=Path(path);p.parent.mkdir(parents=True,exist_ok=True)
-    tmp=p.with_name(p.name+'.tmp');tmp.write_text(json.dumps(obj,ensure_ascii=False,indent=2)+'\n');tmp.replace(p)
+    tmp=p.with_name(p.name+'.tmp');tmp.write_text(json.dumps(obj,ensure_ascii=False,indent=2)+'\n',encoding='utf-8');tmp.replace(p)
 def table(path):
     with Path(path).open(encoding='utf-8-sig',newline='') as f:
         r=csv.DictReader(f)
@@ -59,7 +59,7 @@ def local():
     return read_json(p) if p.exists() else {}
 def data_root(args):
     value=getattr(args,'data_root',None) or local().get('data_root')
-    if not value:raise ValueError('Projekt noch nicht eingerichtet. Starte: python3 scripts/kurs.py start')
+    if not value:raise ValueError('Datenordner fehlt. Unter Windows: Projekt einrichten.cmd im entpackten Projektordner öffnen.')
     p=Path(value).expanduser().resolve()
     if p==ROOT or ROOT in p.parents:raise ValueError('Datenordner muss außerhalb des Kursrepos liegen')
     return p
@@ -77,24 +77,23 @@ def start(args):
     dst=base/'basis/geodaten/orientierung.geojson'
     if not dst.exists():shutil.copyfile(ROOT/'assets/standort.geojson',dst)
     cfg['data_root']=str(base)
-    if 'upstream_paths' not in cfg:
-        d=Path.home()/'dev'
-        cfg['upstream_paths']={k:str(d/v) for k,v in {'tls':'tls-tree-climate','rf':'envimetR','klimacheck':'klimacheck-main','engine':'metashape-qc-engine'}.items()}
     write_json(ROOT/'config/local.json',cfg)
     qgis_project(base)
     print(f'Projekt eingerichtet: {base}\nQGIS: {base}/basis/geodaten/winterwald.qgs\nDateien und nächste Schritte: python3 scripts/kurs.py status')
 def qgis_project(base):
-    # Ein reales, minimales QGIS-Projekt mit einem vorhandenen GeoJSON-Punkt.
+    # Ein erneuter Start darf vom Kandidaten ergänzte Karten nicht überschreiben.
+    if (base/'basis/geodaten/winterwald.qgs').exists():return
+    # Native QGIS-Vorlage: CRS, Punktdarstellung und relativer Datenpfad sind enthalten.
     import xml.etree.ElementTree as ET
-    q=ET.Element('qgis',version='3.34',projectname='Winterwald – Orientierung')
-    pc=ET.SubElement(q,'projectCrs');s=ET.SubElement(pc,'spatialrefsys');ET.SubElement(s,'authid').text='EPSG:25832'
-    layers=ET.SubElement(q,'projectlayers');l=ET.SubElement(layers,'maplayer',type='vector',geometry='Point')
-    for k,v in [('id','orientierung'),('layername','Orientierungspunkt – nicht eingemessen'),('datasource',str(base/'basis/geodaten/orientierung.geojson')),('provider','ogr')]:ET.SubElement(l,k).text=v
-    canvas=ET.SubElement(q,'mapcanvas');extent=ET.SubElement(canvas,'extent')
+    tree=ET.parse(ROOT/'templates/orientierung.qgs')
     b=read_json(ROOT/'config/site.json')['acquisition_bbox_utm32']
-    for k,v in zip(('xmin','ymin','xmax','ymax'),b):ET.SubElement(extent,k).text=str(v)
-    tree=ET.SubElement(q,'layer-tree-group',name='');ET.SubElement(tree,'layer-tree-layer',id='orientierung',name='Orientierungspunkt – nicht eingemessen',checked='Qt::Checked')
-    ET.ElementTree(q).write(base/'basis/geodaten/winterwald.qgs',encoding='utf-8',xml_declaration=True)
+    for extent in tree.iter('extent'):
+        for key,value in zip(('xmin','ymin','xmax','ymax'),b):
+            node=extent.find(key)
+            if node is not None:node.text=str(value)
+    for extent in tree.iter('DefaultViewExtent'):
+        for key,value in zip(('xmin','ymin','xmax','ymax'),b):extent.set(key,str(value))
+    tree.write(base/'basis/geodaten/winterwald.qgs',encoding='utf-8',xml_declaration=True)
 def status(args):
     base=data_root(args);site=read_json(ROOT/'config/site.json')
     print(f'Daten: {base}\nWaldgrenze im Gelände bestätigt: {site["aoi_confirmed"]}')
@@ -323,10 +322,10 @@ def geo(args):
     if not (ROOT/'upstream.lock.json').exists():raise ValueError('Betreuung muss zuerst Quellstände festhalten')
     sources(argparse.Namespace(lock=False,snapshot=False), required=('tls',) if args.command=='geo' else ('rf',))
     run=base/'laeufe'/(stamp().replace(':','-')+'-'+uuid.uuid4().hex[:6]);run.mkdir(parents=True)
-    config={'data_root':str(base),'site':read_json(ROOT/'config/site.json'),'upstream_paths':local()['upstream_paths'],'run_dir':str(run),'source_lock_sha256':sha(ROOT/'upstream.lock.json'),'site_config_sha256':sha(ROOT/'config/site.json'),'input_sha256':{str(p.relative_to(base)):sha(p) for p in (list((base/'basis/raw/als').glob('*.la[sz]'))+list((base/'basis/raw/dop').glob('*.jp2'))+[field_path(base,'referenzen')]) if p.is_file()}}
+    config={'data_root':str(base),'site':read_json(ROOT/'config/site.json'),'upstream_paths':local().get('upstream_paths',{}),'run_dir':str(run),'source_lock_sha256':sha(ROOT/'upstream.lock.json'),'site_config_sha256':sha(ROOT/'config/site.json'),'input_sha256':{str(p.relative_to(base)):sha(p) for p in (list((base/'basis/raw/als').glob('*.la[sz]'))+list((base/'basis/raw/dop').glob('*.jp2'))+[field_path(base,'referenzen')]) if p.is_file()}}
     write_json(run/'config.json',config)
     with (run/'verarbeitung.log').open('w') as log:
-        proc=subprocess.run(['Rscript',str(ROOT/'scripts/geo.R'),args.command,str(run/'config.json')],stdout=log,stderr=subprocess.STDOUT)
+        proc=subprocess.run([local().get('rscript') or 'Rscript',str(ROOT/'scripts/geo.R'),args.command,str(run/'config.json')],stdout=log,stderr=subprocess.STDOUT)
     if proc.returncode:raise ValueError(f'Verarbeitung abgebrochen. Protokoll: {run}/verarbeitung.log')
     print('Fertig. Protokoll:',run/'verarbeitung.log')
 def course_check(args):

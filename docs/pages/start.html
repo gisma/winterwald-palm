@@ -112,7 +112,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link rel="stylesheet" href="../css/styles.css">
 </head>
 
-<body class="nav-sidebar docked quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+<body class="nav-sidebar docked workshop-page quarto-light"><script id="quarto-html-before-body" type="application/javascript">
     const toggleBodyColorMode = (bsSheetEl) => {
       const mode = bsSheetEl.getAttribute("data-mode");
       const bodyEl = window.document.querySelector("body");
@@ -297,6 +297,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <div class="quarto-title-banner page-columns page-full">
     <div class="quarto-title column-body">
       <h1 class="title d-none d-lg-block">Projekt einrichten</h1>
+            <p class="subtitle lead">Vom Windows-Rechner zum geöffneten Arbeitsprojekt</p>
                       </div>
   </div>
     
@@ -372,9 +373,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
         <nav id="TOC" role="doc-toc" class="toc-active">
     <h2 id="toc-title">Inhalt</h2>
    
-  <ul>
-  <li><a href="#qgis-öffnen" id="toc-qgis-öffnen" class="nav-link active" data-scroll-target="#qgis-öffnen">QGIS öffnen</a></li>
-  <li><a href="#dateien-wiederfinden" id="toc-dateien-wiederfinden" class="nav-link" data-scroll-target="#dateien-wiederfinden">Dateien wiederfinden</a></li>
+  <ul class="collapse">
+  <li><a href="#zuerst-verstehen-was-du-installierst" id="toc-zuerst-verstehen-was-du-installierst" class="nav-link active" data-scroll-target="#zuerst-verstehen-was-du-installierst">1 · Zuerst verstehen, was du installierst</a></li>
+  <li><a href="#projekt-herunterladen-und-richtig-entpacken" id="toc-projekt-herunterladen-und-richtig-entpacken" class="nav-link" data-scroll-target="#projekt-herunterladen-und-richtig-entpacken">2 · Projekt herunterladen und richtig entpacken</a></li>
+  <li><a href="#r-und-rstudio-installieren" id="toc-r-und-rstudio-installieren" class="nav-link" data-scroll-target="#r-und-rstudio-installieren">3 · R und RStudio installieren</a></li>
+  <li><a href="#python-installieren-und-den-datenordner-anlegen" id="toc-python-installieren-und-den-datenordner-anlegen" class="nav-link" data-scroll-target="#python-installieren-und-den-datenordner-anlegen">4 · Python installieren und den Datenordner anlegen</a></li>
+  <li><a href="#qgis-installieren-und-die-erste-karte-öffnen" id="toc-qgis-installieren-und-die-erste-karte-öffnen" class="nav-link" data-scroll-target="#qgis-installieren-und-die-erste-karte-öffnen">5 · QGIS installieren und die erste Karte öffnen</a></li>
+  <li><a href="#das-projekt-in-rstudio-öffnen" id="toc-das-projekt-in-rstudio-öffnen" class="nav-link" data-scroll-target="#das-projekt-in-rstudio-öffnen">6 · Das Projekt in RStudio öffnen</a></li>
+  <li><a href="#die-werkzeuge-für-geodaten-in-r-ergänzen" id="toc-die-werkzeuge-für-geodaten-in-r-ergänzen" class="nav-link" data-scroll-target="#die-werkzeuge-für-geodaten-in-r-ergänzen">7 · Die Werkzeuge für Geodaten in R ergänzen</a></li>
+  <li><a href="#deinen-erreichten-stand-festhalten" id="toc-deinen-erreichten-stand-festhalten" class="nav-link" data-scroll-target="#deinen-erreichten-stand-festhalten">8 · Deinen erreichten Stand festhalten</a></li>
   </ul>
 <div class="quarto-alternate-formats"><h2>Andere Formate</h2><ul><li><a href="start.pdf"><i class="bi bi-file-pdf"></i>PDF</a></li></ul></div></nav>
     </div>
@@ -386,51 +393,298 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 
 
-<p>Führe die Befehle im Ordner <code>winterwald-palm</code> aus. Du brauchst dafür zunächst nur Python 3; die Geodatenverarbeitung verwendet später R.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> scripts/kurs.py start</span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> scripts/kurs.py status</span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Der erste Befehl erzeugt neben dem Kursrepo den Ordner <code>winterwald-palm-daten</code>. Vorhandene Tabellen bleiben erhalten. <code>status</code> nennt den absoluten Pfad und zeigt, welche Tabellen und Geodaten bereits vorhanden sind. Leere Tabellen bedeuten: Es wurden noch keine Aufnahmen eingetragen.</p>
-<div class="callout callout-style-default callout-note no-icon callout-titled" title="Die Daten sollen auf einem anderen Laufwerk liegen">
+<div class="guide-intro">
+<p>Du beginnst hier, wenn du bisher weder mit R noch mit Python gearbeitet hast. Wir richten zuerst die Programme ein und öffnen anschließend das Winterwald-Projekt. <strong>Am Ende hast du einen eigenen Arbeitsordner, kannst R-Code ausführen und die Standortkarte öffnen.</strong> Wald- und Wetterdaten kommen im nächsten Abschnitt hinzu.</p>
+</div>
+<p>Die Anleitung beschreibt einen Windows-11-Rechner. Auf einem verwalteten Hochschulrechner übernimmt gegebenenfalls die IT die Installation. Vorhandene Programme brauchst du nicht zu deinstallieren. Schließe eine angefangene Installation ab, bevor du mit der nächsten beginnst.</p>
+<section id="zuerst-verstehen-was-du-installierst" class="level2">
+<h2 class="anchored" data-anchor-id="zuerst-verstehen-was-du-installierst">1 · Zuerst verstehen, was du installierst</h2>
+<p>Du brauchst vier Programme. Sie übernehmen unterschiedliche Aufgaben:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Programm</th>
+<th>Wofür du es in dieser Arbeit brauchst</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>R</strong></td>
+<td>Rechnet mit deinen Daten: beispielsweise Baumhöhen bestimmen oder Temperaturverläufe auswerten.</td>
+</tr>
+<tr class="even">
+<td><strong>RStudio Desktop</strong></td>
+<td>Ist dein Arbeitsplatz für R. Hier öffnest du das Projekt, liest Skripte und betrachtest Tabellen und Grafiken. R muss zusätzlich installiert sein.</td>
+</tr>
+<tr class="odd">
+<td><strong>Python</strong></td>
+<td>Führt die vorbereiteten Hilfen aus, etwa zum Anlegen des Datenordners oder später zum Laden der Wetterdaten.</td>
+</tr>
+<tr class="even">
+<td><strong>QGIS</strong></td>
+<td>Zeigt Karten und Luftbilder. Hier kontrollierst du, ob Daten räumlich zusammenpassen. Später wird daraus die Karte für die Feldaufnahme mit QField vorbereitet.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Ein Skript</strong> ist eine Textdatei mit Anweisungen für ein Programm. Du wirst zunächst vorhandene Skripte öffnen und bewusst ausführen. Du musst dafür noch keines selbst schreiben.</p>
+<p>Ein <strong>Projekt</strong> ist hier ein Ordner mit zusammengehörigen Anleitungen und Skripten. Wenn später „Projektordner“ steht, ist genau dieser Ordner gemeint. Deine großen Geodaten und eigenen Aufnahmen bekommen daneben einen zweiten Ordner.</p>
+</section>
+<section id="projekt-herunterladen-und-richtig-entpacken" class="level2">
+<h2 class="anchored" data-anchor-id="projekt-herunterladen-und-richtig-entpacken">2 · Projekt herunterladen und richtig entpacken</h2>
+<section id="einen-platz-auf-deinem-rechner-anlegen" class="level3">
+<h3 class="anchored" data-anchor-id="einen-platz-auf-deinem-rechner-anlegen">Einen Platz auf deinem Rechner anlegen</h3>
+<ol type="1">
+<li>Drücke die <strong>Windows-Taste und E gleichzeitig</strong>. Damit öffnest du den Datei-Explorer, also das Fenster für Dateien und Ordner.</li>
+<li>Klicke oben in die Adresszeile. Dort steht der gerade geöffnete Ordner. Alternativ drückst du <strong>Strg + L</strong>.</li>
+<li>Tippe <code>%USERPROFILE%</code> und drücke <strong>Enter</strong>. Windows öffnet deinen persönlichen Benutzerordner; du musst deinen Benutzernamen nicht kennen oder einsetzen.</li>
+<li>Klicke mit der rechten Maustaste auf eine freie Stelle im Fenster und wähle <strong>Neu → Ordner</strong>. Nenne ihn <code>Winterwald</code> und öffne ihn per Doppelklick.</li>
+</ol>
+<p>Wir verwenden diesen lokalen Ordner, damit du nicht aus einem E-Mail-Anhang oder einer ZIP-Datei heraus arbeitest. Soll das Projekt auf einem Hochschullaufwerk liegen, vereinbare den Ort vor diesem Schritt mit der Betreuung.</p>
+</section>
+<section id="die-projektdateien-holen" class="level3">
+<h3 class="anchored" data-anchor-id="die-projektdateien-holen">Die Projektdateien holen</h3>
+<ol type="1">
+<li>Öffne <a href="https://github.com/gisma/winterwald-palm">winterwald-palm auf GitHub</a> im Browser.</li>
+<li>Klicke auf <strong>Code</strong>, anschließend auf <strong>Download ZIP</strong>. Ein ZIP ist ein zusammengepackter Ordner. Der Browser speichert ihn normalerweise unter <strong>Downloads</strong>.</li>
+<li>Öffne im Datei-Explorer <strong>Downloads</strong>. Klicke die heruntergeladene ZIP-Datei mit der rechten Maustaste an und wähle <strong>Alle extrahieren…</strong>.</li>
+<li>Wähle als Ziel deinen gerade angelegten Ordner <code>Winterwald</code>. Zum Eingeben des Ziels kannst du <code>%USERPROFILE%\Winterwald</code> verwenden. Klicke auf <strong>Extrahieren</strong>.</li>
+<li>Öffne <code>Winterwald</code>. Darin liegt normalerweise ein Ordner namens <code>winterwald-palm-main</code>. Markiere ihn, drücke <strong>F2</strong> und benenne ihn in <code>winterwald-palm</code> um.</li>
+<li>Öffne diesen Ordner. Falls du dort noch einmal einen Ordner gleichen Namens siehst, öffne auch diesen: Entscheidend ist, dass du die unten genannten Dateien gemeinsam siehst.</li>
+</ol>
+<div class="guide-check">
+<p><strong>Kontrolle:</strong> Im geöffneten Projektordner liegen unter anderem <code>winterwald-palm.Rproj</code>, <code>Projekt einrichten.cmd</code> und die Ordner <code>R</code>, <code>pages</code> und <code>scripts</code>.</p>
+<p>Ist <code>Projekt einrichten.cmd</code> noch nicht enthalten, stammt das Paket aus einem älteren Stand. Lass dir von der Betreuung den aktualisierten Projektordner geben. Eine bereits bearbeitete Fassung ersetzt du nicht durch eine neue ZIP.</p>
+</div>
+<p>Falls Windows die Endungen <code>.Rproj</code> und <code>.cmd</code> ausblendet: Wähle im Explorer <strong>Anzeigen → Einblenden → Dateinamenerweiterungen</strong>. Die Dateiendung sagt, mit welchem Programm eine Datei geöffnet wird.</p>
+<div class="callout callout-style-default callout-note callout-titled" title="Warum es nicht genügt, die ZIP-Datei doppelt anzuklicken">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
+<i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Hinweis</span>Die Daten sollen auf einem anderen Laufwerk liegen
+<span class="screen-reader-only">Hinweis</span>Warum es nicht genügt, die ZIP-Datei doppelt anzuklicken
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
 <div id="callout-1" class="callout-1-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> scripts/kurs.py start <span class="at">--data-root</span> /absoluter/pfad/winterwald-palm-daten</span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Ersetze nur den Pfad. Er muss auf einen Ordner außerhalb des Kursrepos zeigen. Der Befehl speichert ihn lokal in <code>config/local.json</code>; du musst die Datei nicht selbst bearbeiten. Unter Windows kannst du Python mit <code>py</code> starten und beispielsweise <code>D:/winterwald-palm-daten</code> verwenden. Diese Aufrufvariante ist hier nicht auf Windows geprüft.</p>
+<p>Windows zeigt auch den Inhalt einer ZIP wie einen Ordner an. Die Dateien sind dann aber noch verpackt. Hilfen können dort ihre Nachbardateien nicht zuverlässig finden oder Einstellungen speichern. Ob du richtig entpackt hast, erkennst du oben am Ordnerpfad: Er soll auf <code>Winterwald\winterwald-palm</code> enden und nicht durch eine <code>.zip</code> führen.</p>
 </div>
 </div>
 </div>
-<section id="qgis-öffnen" class="level2">
-<h2 class="anchored" data-anchor-id="qgis-öffnen">QGIS öffnen</h2>
-<p>Öffne im angelegten Datenordner <code>basis/geodaten/winterwald.qgs</code>. Die Datei enthält zunächst <strong>nur den Orientierungspunkt und den Kartenausschnitt</strong>. Amtliche Luftbilder und ALS-Produkte sind noch nicht heruntergeladen. Die nächsten Schritte stehen unter <a href="../pages/daten.html">Daten</a>.</p>
-<div class="callout callout-style-default callout-note no-icon callout-titled" title="Was liegt hinter dem Orientierungspunkt?">
+</section>
+</section>
+<section id="r-und-rstudio-installieren" class="level2">
+<h2 class="anchored" data-anchor-id="r-und-rstudio-installieren">3 · R und RStudio installieren</h2>
+<section id="r-installieren" class="level3">
+<h3 class="anchored" data-anchor-id="r-installieren">R installieren</h3>
+<ol type="1">
+<li>Öffne die <a href="https://cran.r-project.org/bin/windows/base/">offizielle Downloadseite für R unter Windows</a>.</li>
+<li>Klicke auf <strong>Download R-… for Windows</strong>. Die Punkte stehen hier für die auf der Seite genannte Versionsnummer. Wähle die normale Ausgabe dieser Seite.</li>
+<li>Öffne anschließend im Explorer <strong>Downloads</strong> und doppelklicke auf die heruntergeladene R-Installationsdatei.</li>
+<li>Wähle die Sprache und folge den Installationsfenstern. Bei Installationsordner und Komponenten kannst du die Vorgaben beibehalten. Schließe mit <strong>Fertigstellen / Finish</strong> ab.</li>
+</ol>
+<p>Notiere die installierte Versionsnummer. Wir halten sie später zusammen mit den Paketversionen fest; eine erfolgreiche Installation allein bestätigt noch keinen vollständigen Wald-Workflow. Angaben zur Windows-Ausgabe stehen auf der <a href="https://cran.r-project.org/bin/windows/base/">R-Downloadseite</a>.</p>
+</section>
+<section id="rstudio-desktop-installieren" class="level3">
+<h3 class="anchored" data-anchor-id="rstudio-desktop-installieren">RStudio Desktop installieren</h3>
+<ol type="1">
+<li>Öffne <a href="https://posit.co/download/rstudio-desktop/">RStudio Desktop bei Posit</a>.</li>
+<li>Wähle die <strong>kostenlose Desktop-Ausgabe für Windows</strong> und lade deren Installationsdatei herunter.</li>
+<li>Öffne diese Datei im Ordner <strong>Downloads</strong>, folge dem Installationsassistenten und beende ihn.</li>
+<li>Drücke die <strong>Windows-Taste</strong>, tippe <code>RStudio</code> und öffne das gefundene Programm. Falls RStudio nach einer R-Installation fragt, wähle das eben installierte R.</li>
+</ol>
+</section>
+<section id="deine-erste-rechnung" class="level3">
+<h3 class="anchored" data-anchor-id="deine-erste-rechnung">Deine erste Rechnung</h3>
+<p>Suche in RStudio den Bereich mit dem Reiter <strong>Console</strong>. Dort erscheint ein <code>&gt;</code>: R wartet auf deine Eingabe.</p>
+<ol type="1">
+<li>Klicke hinter das <code>&gt;</code>.</li>
+<li>Tippe <strong>nur</strong> <code>1 + 1</code>.</li>
+<li>Drücke <strong>Enter</strong>.</li>
+</ol>
+<p>R antwortet:</p>
+<pre class="text"><code>[1] 2</code></pre>
+<p>Die Zahl in eckigen Klammern gehört zur Ausgabe von R. Das Ergebnis deiner Rechnung ist <code>2</code>. <strong>Die Zeichen <code>&gt;</code> und <code>[1]</code> schreibst du nicht mit.</strong> Die <a href="https://docs.posit.co/ide/user/ide/get-started/">RStudio-Einführung von Posit</a> beschreibt diese Arbeitsbereiche ebenfalls.</p>
+<div class="guide-check">
+<p><strong>Kontrolle:</strong> RStudio ist geöffnet und die Rechnung ergibt <code>2</code>. Du hast damit geprüft, dass R und RStudio zusammenarbeiten. Lass RStudio für die nächsten Schritte geöffnet.</p>
+</div>
+<div class="callout callout-style-default callout-note callout-titled" title="RStudio findet R nicht oder lässt sich nicht öffnen">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
+<i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Hinweis</span>Was liegt hinter dem Orientierungspunkt?
+<span class="screen-reader-only">Hinweis</span>RStudio findet R nicht oder lässt sich nicht öffnen
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
 <div id="callout-2" class="callout-2-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>Die Datei <a href="../assets/standort.geojson">standort.geojson</a> enthält die Koordinate 7.361051 / 50.836765 als WGS84-Punkt. Du kannst sie direkt als Vektorlayer in QGIS öffnen. Sie stammt aus der gezeigten Kartenansicht und dient dazu, den richtigen Wald zu finden. Deine eingemessenen Stationen stehen später in einer anderen Tabelle.</p>
-<p>Die <a href="../config/site.json">Standortkonfiguration</a> legt den technischen Beschaffungsausschnitt und Rastervorgaben fest. Das ist eine JSON-Textdatei für die Skripte. Du brauchst sie zum Einstieg weder zu öffnen noch zu verändern. Die Waldgrenze wird nach der Begehung separat festgelegt. Die Voreinstellungen sind noch keine fachlich bestätigte PALM-Domäne.</p>
+<p>Prüfe zuerst über das Windows-Startmenü, ob <strong>R</strong> tatsächlich installiert ist. RStudio ersetzt R nicht. War RStudio während der R-Installation geöffnet, schließe es und öffne es erneut. Wenn die Auswahl einer R-Version weiterhin scheitert, notiere die Meldung und die installierte R-Version für die Betreuung. Installiere nicht mehrere zufällige Versionen hintereinander.</p>
 </div>
 </div>
 </div>
 </section>
-<section id="dateien-wiederfinden" class="level2">
-<h2 class="anchored" data-anchor-id="dateien-wiederfinden">Dateien wiederfinden</h2>
-<p>Alle Befehle geben Ergebnis- und Fehlerpfade aus. Die <a href="../pages/daten.html#ablage">Ordnerübersicht</a> erklärt, was dort liegt. Wenn ein Befehl abbricht, bleiben deine Eingaben erhalten. Das Protokoll enthält den Grund; fehlende reale Eingaben werden nicht durch Beispielwerte ersetzt.</p>
+</section>
+<section id="python-installieren-und-den-datenordner-anlegen" class="level2">
+<h2 class="anchored" data-anchor-id="python-installieren-und-den-datenordner-anlegen">4 · Python installieren und den Datenordner anlegen</h2>
+<section id="python-für-die-projekthilfen-installieren" class="level3">
+<h3 class="anchored" data-anchor-id="python-für-die-projekthilfen-installieren">Python für die Projekthilfen installieren</h3>
+<p>Wir verwenden für die Einstiegshilfen <strong>Python 3.13</strong>. Das legt fest, welche Python-Ausgabe aufgerufen wird, wenn auf deinem Rechner mehrere vorhanden sind. Die Windows-Einrichtung folgt dem offiziellen <a href="https://docs.python.org/3/using/windows.html">Python Install Manager</a>.</p>
+<ol type="1">
+<li>Öffne <a href="https://www.python.org/downloads/windows/">Python für Windows</a>.</li>
+<li>Lade dort den <strong>Python Install Manager</strong> herunter. Öffne die heruntergeladene Installationsdatei und klicke auf <strong>Installieren / Install</strong>.</li>
+<li>Drücke nach Abschluss die <strong>Windows-Taste</strong>, tippe <code>PowerShell</code> und öffne <strong>Windows PowerShell</strong>. Es öffnet sich ein Fenster für Textbefehle. Das ist ein anderes Fenster als die R-Konsole in RStudio.</li>
+<li>Kopiere die folgende Zeile. Klicke in das PowerShell-Fenster, füge die Zeile mit <strong>Strg + V</strong> ein und drücke <strong>Enter</strong>:</li>
+</ol>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode powershell code-with-copy"><code class="sourceCode powershell"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>pymanager install <span class="dv">3.13</span></span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Der Install Manager lädt Python 3.13 herunter. Warte, bis wieder eine Eingabezeile erscheint. Prüfe danach mit dieser zweiten Zeile:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode powershell code-with-copy"><code class="sourceCode powershell"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>py <span class="op">-</span><span class="dv">3.13</span> <span class="op">--</span>version</span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Du sollst eine Ausgabe sehen, die mit <code>Python 3.13.</code> beginnt. Die Zahl dahinter kann abweichen. Danach kannst du PowerShell schließen. Die folgenden Projekthilfen öffnest du im Explorer.</p>
+<div class="callout callout-style-default callout-note callout-titled" title="Der Befehl wird nicht erkannt">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Hinweis</span>Der Befehl wird nicht erkannt
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-3" class="callout-3-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Wenn <code>pymanager</code> nicht gefunden wird, schließe PowerShell nach der Manager-Installation und öffne es neu. Bleibt die Meldung, ist diese Installation noch nicht abgeschlossen. Wenn <code>py -3.13 --version</code> schon vorher eine Python-3.13-Version ausgegeben hat, brauchst du diese Version nicht erneut zu installieren. Gib der Betreuung bei Problemen den genauen Befehl und die zugehörige Fehlermeldung. Die offizielle <a href="https://docs.python.org/3/using/windows.html#troubleshooting">Windows-Hilfe von Python</a> behandelt auch vorhandene ältere Python-Launcher.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="den-datenordner-anlegen" class="level3">
+<h3 class="anchored" data-anchor-id="den-datenordner-anlegen">Den Datenordner anlegen</h3>
+<ol type="1">
+<li>Gehe im Explorer zurück zu <code>Winterwald\winterwald-palm</code>.</li>
+<li>Doppelklicke auf <strong>Projekt einrichten.cmd</strong>. Ein Textfenster öffnet sich. Eine <code>.cmd</code>-Datei startet hier die vorbereitete Python-Hilfe.</li>
+<li>Warte, bis das Fenster die Ergebnisse und die Aufforderung zum Drücken einer Taste zeigt.</li>
+<li>Lies die Meldungen, bevor du das Fenster schließt. Bei Erfolg steht dort <strong>[OK] Datenordner und leere Aufnahmevorlagen sind angelegt</strong>. Außerdem soll <strong>[OK] R gefunden</strong> erscheinen.</li>
+</ol>
+<p>Die Hilfe legt neben dem Projektordner einen zweiten Ordner namens <strong>winterwald-palm-daten</strong> an. Sie installiert keine Programme und lädt noch keine Wetter- oder Walddaten. Deine tatsächlichen Aufnahmen und großen Dateien kommen in diesen zweiten Ordner. Deshalb bleiben sie erhalten, wenn später die Kursunterlagen aktualisiert werden.</p>
+<div class="guide-check">
+<p><strong>Kontrolle:</strong> Öffne im Explorer <code>Winterwald</code>. Du siehst jetzt zwei Ordner nebeneinander:</p>
+<ul>
+<li><strong>winterwald-palm</strong> – Anleitungen, Skripte und die RStudio-Projektdatei.</li>
+<li><strong>winterwald-palm-daten</strong> – deine Karten, Aufnahmen und Auswertungen.</li>
+</ul>
+<p>Im Projektordner öffnet <strong>Datenordner oeffnen.cmd</strong> den gespeicherten Datenordner für dich. Du brauchst seinen Pfad nicht abzutippen. Ein erneuter Aufruf von <strong>Projekt einrichten.cmd</strong> erhält vorhandene Tabellen und die bereits angelegte Karte.</p>
+</div>
+<div class="callout callout-style-default callout-note callout-titled" title="Im Fenster steht NOCH OFFEN oder eine Fehlermeldung">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Hinweis</span>Im Fenster steht NOCH OFFEN oder eine Fehlermeldung
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-4" class="callout-4-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p><strong>R wurde nicht gefunden:</strong> Der Datenordner kann trotzdem schon angelegt sein. Prüfe zunächst Schritt 3. Falls die Rechnung in RStudio funktioniert, die Projekthilfe R aber nicht findet, braucht die Betreuung den tatsächlichen Installationspfad. Die Hilfe speichert ihn dann für die spätere Verarbeitung.</p>
+<p><strong>Das Fenster schließt sofort:</strong> Öffne PowerShell. Tippe <code>cd</code>, also die Buchstaben c und d und danach ein Leerzeichen. Ziehe den entpackten Projektordner aus dem Explorer in das Fenster, sodass Windows dessen Pfad einsetzt. Drücke Enter. Gib anschließend <code>py -3.13 scripts/einrichten.py</code> ein. Die Meldung bleibt jetzt sichtbar. Kopiere sie für die Betreuung.</p>
+<p><strong>Ein anderer Datenordner ist bereits eingerichtet:</strong> Die Hilfe verwendet die gespeicherte Zuordnung. Sie zieht deine Dateien nicht um. Bei einem gewünschten Laufwerkswechsel lass zuerst die Betreuung die Zuordnung prüfen.</p>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="qgis-installieren-und-die-erste-karte-öffnen" class="level2">
+<h2 class="anchored" data-anchor-id="qgis-installieren-und-die-erste-karte-öffnen">5 · QGIS installieren und die erste Karte öffnen</h2>
+<ol type="1">
+<li>Öffne die <a href="https://qgis.org/download/">offizielle QGIS-Downloadseite</a>.</li>
+<li>Wähle für <strong>Windows</strong> den vollständigen <strong>Standalone-Installer</strong> der <strong>Long Term Release (LTR)</strong>. LTR bezeichnet die länger gepflegte Ausgabe. Der Download kann zunächst eine Spendenseite anzeigen; du kannst von dort zum Download weitergehen.</li>
+<li>Öffne die heruntergeladene Installationsdatei. Folge den Fenstern, akzeptiere die Lizenz und behalte den vorgeschlagenen Installationsordner bei. Beende die Installation.</li>
+<li>Öffne QGIS über das Windows-Startmenü. Die Ausgabe heißt dort gegebenenfalls <strong>QGIS Desktop …</strong>. Du siehst eine leere Kartenfläche und Menüleisten.</li>
+<li>Wechsle zum Explorer und öffne im Projektordner <strong>Datenordner oeffnen.cmd</strong>. Öffne darin nacheinander <strong>basis → geodaten</strong>.</li>
+<li>Wechsle zurück zu QGIS und wähle <strong>Projekt → Öffnen…</strong>. Wähle aus genau diesem Ordner die Datei <strong>winterwald.qgs</strong> und klicke auf <strong>Öffnen</strong>.</li>
+<li>Links im Bereich <strong>Layer</strong> soll <strong>Orientierungspunkt – nicht eingemessen</strong> erscheinen. Ein Layer ist eine Kartenebene, die du ein- und ausschalten kannst. Klicke ihn mit der rechten Maustaste an und wähle <strong>Auf den Layer zoomen</strong>. Zoome mit dem Mausrad etwas heraus, wenn der Ausschnitt zu klein ist.</li>
+</ol>
+<div class="guide-check">
+<p><strong>Kontrolle:</strong> Du siehst den Eintrag für den Orientierungspunkt und einen Punkt in der Karte. <strong>Ein Punkt auf leerem Hintergrund ist an dieser Stelle zu erwarten.</strong> Das Luftbild wird erst im nächsten Arbeitsschritt ergänzt. Der Punkt hilft beim Wiederfinden des Gebiets; er ist keine vermessene Messstation.</p>
+</div>
+<p>Wenn der Bereich <strong>Layer</strong> fehlt, schalte ihn unter <strong>Ansicht → Bedienfelder → Layer</strong> ein. Sollte QGIS die Projektdatei ablehnen, öffne <strong>Layer → Layer hinzufügen → Vektorlayer hinzufügen…</strong> und wähle im selben Datenordner die Datei <strong>orientierung.geojson</strong>. Melde den Fehler der Projektdatei der Betreuung; die eingemessenen Standorte werden dadurch noch nicht ersetzt.</p>
+</section>
+<section id="das-projekt-in-rstudio-öffnen" class="level2">
+<h2 class="anchored" data-anchor-id="das-projekt-in-rstudio-öffnen">6 · Das Projekt in RStudio öffnen</h2>
+<ol type="1">
+<li>Wechsle zu RStudio. Wähle <strong>File → Open Project…</strong>.</li>
+<li>Navigiere zu <code>Winterwald\winterwald-palm</code> und öffne <strong>winterwald-palm.Rproj</strong>. Eine <code>.Rproj</code>-Datei sagt RStudio, welcher Ordner zu deinem Projekt gehört.</li>
+<li>Rechts unten findest du den Reiter <strong>Files</strong>. Dort sollen unter anderem die Ordner <code>R</code> und <code>scripts</code> stehen. Öffne <strong>R</strong> und klicke auf <strong>00_start.R</strong>.</li>
+<li>Oben links erscheint der Skripttext. Lies die ersten Kommentarzeilen. Ein Kommentar beginnt in R mit <code>#</code> und erklärt den Code, ohne etwas zu berechnen.</li>
+<li>Klicke oberhalb des Skripts auf <strong>Source</strong>. Damit führst du die ganze geöffnete Datei aus. Die Schaltfläche <strong>Run</strong> führt dagegen die markierten Zeilen bzw. die aktuelle Zeile aus.</li>
+<li>Lies unten in der <strong>Console</strong> die Ausgabe. Dort sollen die Rechnung, dein Projektordner und <strong>OK: Du arbeitest im Winterwald-Projekt</strong> stehen.</li>
+</ol>
+<div class="guide-check">
+<p><strong>Kontrolle:</strong> Der ausgegebene Pfad endet auf deinen entpackten Projektordner. Wenn stattdessen eine Meldung „Noch nicht im Projekt“ erscheint, wiederhole <strong>File → Open Project…</strong>. Den Arbeitsordner verstellst du jetzt nicht mit weiteren Befehlen.</p>
+</div>
+<p>Die drei Bereiche, die du zunächst brauchst:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Bereich in RStudio</th>
+<th>Was du dort machst</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Source</strong>, meist oben links</td>
+<td>Einen gespeicherten Skripttext lesen und bearbeiten. Änderungen mit Strg + S speichern.</td>
+</tr>
+<tr class="even">
+<td><strong>Console</strong>, meist unten links</td>
+<td>Ergebnisse lesen oder eine einzelne R-Anweisung eingeben.</td>
+</tr>
+<tr class="odd">
+<td><strong>Files</strong>, meist unten rechts</td>
+<td>Dateien innerhalb des geöffneten Projekts finden.</td>
+</tr>
+</tbody>
+</table>
+<p>Beim nächsten Arbeiten öffnest du wieder <strong>winterwald-palm.Rproj</strong>. Du brauchst das Projekt nicht neu herunterzuladen oder den Datenordner erneut anzulegen.</p>
+</section>
+<section id="die-werkzeuge-für-geodaten-in-r-ergänzen" class="level2">
+<h2 class="anchored" data-anchor-id="die-werkzeuge-für-geodaten-in-r-ergänzen">7 · Die Werkzeuge für Geodaten in R ergänzen</h2>
+<p>R bringt nicht alle Karten- und Laserscan-Funktionen mit. Solche Erweiterungen heißen <strong>Pakete</strong>. Im Projekt liegt ein lesbares Skript, das die fünf für den Geodateneinstieg benötigten Pakete installiert und anschließend prüft, ob sie geladen werden können.</p>
+<ol type="1">
+<li>Öffne in RStudio unter <strong>Files → R</strong> die Datei <strong>01_pakete.R</strong>.</li>
+<li>Lies den Anfang. Dort stehen die Paketnamen und ihr Zweck: <code>jsonlite</code> für Einstellungen, <code>sf</code> für Kartenobjekte, <code>terra</code> für Bild- und Höhenraster, <code>lidR</code> für Laserscans und <code>data.table</code> für Rücklauftabellen.</li>
+<li>Stelle sicher, dass der Rechner Internetzugang hat. Klicke auf <strong>Source</strong>.</li>
+<li>Warte. Während Downloads oder Installation laufen, kann viel Text erscheinen. Starte die Datei nicht mehrfach. Solange R beschäftigt ist, erscheint in der Console noch kein neues <code>&gt;</code>.</li>
+<li>Bei Erfolg endet die Ausgabe mit <strong>OK: Die fünf Geodaten-Pakete lassen sich laden</strong>. Davor steht eine Tabelle mit Paketnamen und Versionen.</li>
+</ol>
+<p>Das Skript verwendet deine persönliche Paketablage. Unter Windows fordert es fertige Pakete an. Falls für deine R-Version kein passendes Paket angeboten wird, stoppt die Anleitung hier: Gib der Betreuung die erste Fehlermeldung. Ein Wechsel zu anderen R-Versionen oder eine zusätzliche Entwicklungsumgebung wird gemeinsam entschieden. Hinweise zur Paketinstallation liefert die <a href="https://stat.ethz.ch/R-manual/R-devel/library/utils/html/install.packages.html">R-Dokumentation zu install.packages</a>.</p>
+<div class="guide-check">
+<p><strong>Kontrolle:</strong> Die Abschlussmeldung ist sichtbar. Im Datenordner liegt unter <strong>protokolle</strong> die Datei <strong>R-einrichtung.txt</strong> mit den verwendeten Versionen. Diese Datei kann die Betreuung bei einem Problem prüfen. Sie enthält noch keine Messergebnisse.</p>
+</div>
+</section>
+<section id="deinen-erreichten-stand-festhalten" class="level2">
+<h2 class="anchored" data-anchor-id="deinen-erreichten-stand-festhalten">8 · Deinen erreichten Stand festhalten</h2>
+<p>Prüfe die folgenden fünf Punkte in Ruhe:</p>
+<ul>
+<li>Der entpackte Projektordner und der Datenordner liegen nebeneinander.</li>
+<li>RStudio rechnet <code>1 + 1</code> und öffnet <strong>winterwald-palm.Rproj</strong>.</li>
+<li>Python antwortet auf <code>py -3.13 --version</code> mit einer Python-3.13-Version.</li>
+<li>QGIS öffnet die Orientierungskarte bzw. den Orientierungspunkt.</li>
+<li>Das Paket-Skript zeigt seine Abschlussmeldung und hat einen Versionsbericht abgelegt.</li>
+</ul>
+<p>Ist ein Punkt noch offen, notiere <strong>den Schritt, deine Aktion und die genaue Meldung</strong>. Ein Bildschirmfoto des Fehlers ist ebenfalls hilfreich. So kann die Betreuung an derselben Stelle helfen.</p>
+<p><strong>Als Nächstes öffnest du <a href="../pages/daten.html">Daten</a>.</strong> Dort lernst du zuerst, wofür Luftbild, Laserscan und Wetterreihe gebraucht werden. Anschließend kommen die verfügbaren Dateien an ihren Platz. Die Einrichtung des Ecowitt-Datenhubs und der Quellprogramme übernimmt die Betreuung; dafür gibt es eine <a href="../pages/betreuung.html">separate technische Anleitung</a>.</p>
 
 
 </section>

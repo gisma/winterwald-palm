@@ -543,6 +543,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="messdateien-übernehmen" class="level2">
 <h2 class="anchored" data-anchor-id="messdateien-übernehmen">Messdateien übernehmen</h2>
+<p>Für die Ecowitt-Stationen kommen die Messwerte über den <a href="../pages/daten.html#messdaten-aus-dem-ecowitt-hub">getrennten Datenhub</a>. Die folgende CSV-Beschreibung betrifft das interne Austauschformat und gegebenenfalls andere Logger; du sollst Ecowitt-Werte dort nicht von Hand eintragen.</p>
 <p>Bewahre Loggerexporte in <code>messung/raw/</code> auf. Die importierte Tabelle liegt in <code>messung/import/messungen.csv</code>. <a href="../templates/messungen.csv">Vorlage</a>.</p>
 <p><code>timestamp_utc</code> enthält den Zeitstempel mit UTC-Versatz, <code>deployment_id</code> den Einsatz, <code>value</code> den Zahlenwert, <code>qc</code> eines von <code>ok</code>, <code>verdacht</code>, <code>verworfen</code> und <code>source_file</code> den Rohdateinamen. Es wird nichts automatisch korrigiert. Der gerätespezifische Import ist noch offen, weil Sensoren und Loggerformat bisher nicht bekannt sind.</p>
 </section>

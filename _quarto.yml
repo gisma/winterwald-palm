@@ -11,6 +11,8 @@ project:
     - templates/**
     - config/site.json
     - config/ecowitt-hub.json
+    - "Projekt einrichten.cmd"
+    - "Datenordner oeffnen.cmd"
     - "Messdaten laden.cmd"
     - "Hub-Client installieren.cmd"
     - config/local.example.json

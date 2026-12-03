@@ -1,0 +1,123 @@
+---
+title: "Technische Bereitstellung durch die Betreuung"
+subtitle: "Voraussetzungen für die einzelnen Arbeitsschritte des Kandidaten"
+format-links: [html, pdf]
+format:
+  html:
+    toc: true
+  pdf:
+    pdf-engine: lualatex
+    papersize: a4
+    toc: true
+    latex-auto-install: false
+---
+
+Diese Seite richtet sich an die Betreuung. Die Kandidatenanleitung beginnt unter [Projekt einrichten](start.qmd). Dort stehen weder Betreiberzugänge noch Befehle mit frei zu wählenden Stations-IDs. Ein Arbeitsschritt wird erst übergeben, wenn er mit den dafür benötigten Dateien ausführbar ist.
+
+## Einstieg auf einem Windows-Rechner abnehmen
+
+Die neuen Hilfen sind lokal geprüft. Eine tatsächlich ausgeführte Installation auf einem Windows-Rechner ist noch nicht nachgewiesen. Vor der Übergabe die folgende Abfolge am vorgesehenen Rechner durchgehen:
+
+1. Den aktuellen Projektordner vollständig entpacken. Die CMD-Dateien müssen neben der RStudio-Projektdatei liegen; ein einzelner Download einer CMD-Datei aus der Website reicht nicht.
+2. R, RStudio Desktop, Python 3.13 und QGIS LTR nach der Kandidatenanleitung installieren bzw. vorhandene Installationen prüfen.
+3. `Projekt einrichten.cmd` öffnen. Die Hilfe legt den externen Datenordner an, sucht ein ausführbares Rscript und hält Python- und R-Version in `protokolle/rechner.json` fest. Vorhandene Karten und Tabellen bleiben erhalten. Sie installiert keine Software.
+4. In RStudio das Projekt öffnen und `R/00_start.R` ausführen. Den ausgegebenen Projektpfad prüfen.
+5. `R/01_pakete.R` bewusst ausführen. Es installiert fehlende Geodaten-Pakete in die persönliche R-Bibliothek und prüft das Laden. Unter Windows verwendet es Binärpakete. Versionen werden in `protokolle/R-einrichtung.txt` im Datenordner gespeichert. Paketinstallation und echte Standortverarbeitung sind getrennte Prüfungen.
+6. Die erzeugte Orientierungskarte in QGIS öffnen, den Punkt und den Kartenausschnitt kontrollieren. Danach eine Kopie der Karte ergänzen, die Hilfe erneut starten und sicherstellen, dass Ergänzungen erhalten bleiben.
+
+Bei einer besonderen R-Installation kann der tatsächlich verwendete Pfad explizit gespeichert werden. In PowerShell im Projektordner, beispielsweise mit dem **realen** lokalen Pfad:
+
+```powershell
+py -3.13 scripts/einrichten.py --rscript "C:\Program Files\R\R-VERSION\bin\Rscript.exe"
+```
+
+`R-VERSION` ist hier ein Platzhalter und wird durch den installierten Ordnernamen ersetzt. Der Pfad wird vor dem Speichern mit `--version` geprüft. Es reicht nicht, einen beliebigen Dateinamen einzutragen. Für ein anderes Datenlaufwerk entsprechend `--data-root "D:\Winterwald-Daten"` hinzufügen. Dies ändert die Zuordnung; es verschiebt keine bestehenden Dateien. Vorhandene Daten müssen gesondert erhalten und übertragen werden.
+
+## NRW-Geodaten bereitstellen
+
+Die Kandidatenanleitung erklärt den Zweck der Daten und ihre Ablage. Die Beschaffung ist erst nach Prüfung der echten Lieferung freigegeben. Der aktuelle Adapter benötigt RGBI-JP2 und klassifizierte ALS-LAZ im vorgesehenen Ausschnitt. Die Auswahl im GUI-Portal ersetzt die Prüfung der Originaldateien nicht.
+
+Im Projektordner:
+
+```powershell
+py -3.13 scripts/kurs.py nrw-plan --online
+```
+
+Anschließend im externen Datenordner `basis/metadaten/nrw-plan.json` prüfen: Produkte, räumliche Abdeckung und Downloadadressen. Der Plan löst Dateinamen aus dem amtlichen Katalog auf, aber bestätigt noch keine Aufnahmezeit oder Belaubung. Erst danach:
+
+```powershell
+py -3.13 scripts/kurs.py nrw-download
+```
+
+Originale liegen unter `basis/raw/als` und `basis/raw/dop`, Herkunft und Prüfsummen unter `basis/metadaten`. Die Katalogauswertung ist mit lokalen Beispielen getestet. Ein echter vollständiger Standortdownload und dessen fachliche Eignung sind noch nachzuweisen. Aufnahmezeit, Bandbelegung, Punktklassen und Lagebezug anhand der Lieferung prüfen und dokumentieren. Eine manuelle Übergabe derselben Originalprodukte mit Herkunftsangaben ist möglich.
+
+## Ecowitt-Datenhub separat betreiben
+
+Der Abrufworker und die Stationsarchive gehören in das eigenständige Repo **ecowitt-datenhub**, lokal unter `~/dev/ecowitt-datenhub`. Dieses Kursrepo enthält nur den lesenden Aufruf. Der Hub ist lokal angelegt; seine Veröffentlichung und der erste reale Abruf sind noch offen. Die verbindliche Anleitung für Betreiberzugänge und GitHub-Worker liegt im Hub selbst in `README.md` und `docs/github.md`.
+
+Vor der Freigabe:
+
+1. Den Hub veröffentlichen und die Betreiberzugänge dort einrichten.
+2. Jede tatsächlich verwendete Station im Hub zuordnen. Öffentliche Stations-IDs, Gerätezuordnung und Kanalbelegung prüfen; die tatsächliche Messposition und Sensorhöhe kommen aus der Aufstellungsdokumentation.
+3. Einen realen Abruf durchführen und das Ergebnis mit der Ecowitt-Ansicht und bekannten Aufzeichnungszeiten vergleichen. Rohantworten, Tagesgrenzen und Einheiten prüfen. Tests mit künstlichen Antworten belegen noch keinen funktionierenden Live-Abruf.
+4. Im Hub einen Datenstand veröffentlichen. Die Stationen sind darin getrennt archiviert.
+5. Den lokal gebauten oder als Code-Release bereitgestellten Hub-Client auf dem Rechner des Kandidaten installieren. Der Client muss zu genau dem Python passen, das `Messdaten laden.cmd` aufruft: hier Python 3.13.
+6. Im Kursprojekt die Datei `config/ecowitt-hub.json` mit der vereinbarten Auswahl ergänzen. Das übernimmt die Betreuung; der Kandidat muss keine IDs erraten.
+
+Beispiel **mit frei erfundenen Stations-IDs**, die vor Verwendung durch tatsächlich eingerichtete IDs ersetzt werden müssen:
+
+```json
+{
+  "schema_version": 1,
+  "repository": "gisma/ecowitt-datenhub",
+  "station_ids": ["beispiel-bestand", "beispiel-freiflaeche"],
+  "years": ["2026"],
+  "release": "latest"
+}
+```
+
+Der Hub-Client wird aus seiner WHL-Datei installiert. Eine WHL ist ein installierbares Python-Paket, kein Wetterdatensatz. `Hub-Client installieren.cmd` nimmt die auf die CMD-Datei gezogene WHL-Datei entgegen. Alternativ im Projektordner:
+
+```powershell
+py -3.13 -m pip install --user --no-deps "C:\PFAD\ecowitt_datenhub-0.1.0-py3-none-any.whl"
+```
+
+Der Dateipfad ist ein Beispiel. Die tatsächlich gebaute und geprüfte Version verwenden. Zugangsdaten des Ecowitt-Kontos werden auf dem Rechner des Kandidaten nicht benötigt. Für private GitHub-Datenbestände müssen die Leserechte bzw. eine manuelle Paketübergabe zusätzlich geklärt sein.
+
+### Den Kandidatenaufruf prüfen
+
+`Messdaten laden.cmd` ohne Zusatzargumente aufrufen. Dabei müssen ausschließlich die in der Kurskonfiguration ausgewählten Stationen geladen werden. Die Ausgabe nennt Datenstand, Stationsauswahl und Zielordner. Die Kandidatenanleitung beschreibt diesen Aufruf ausdrücklich erst **nach** der Freigabe.
+
+Für einen gezielten anderen Abruf durch die Betreuung:
+
+```powershell
+py -3.13 scripts/messdaten.py --station TATSAECHLICHE-HUB-ID --jahr 2026
+```
+
+Mehrere `--station`-Argumente wählen mehrere Stationen. Eine leere Auswahl lädt keine Gesamtliste. Der erste Abruf hält den konkret aufgelösten Datenstand fest; wiederholte Aufrufe verwenden ihn erneut. Ein bewusster Wechsel erfolgt mit:
+
+```powershell
+py -3.13 scripts/messdaten.py --aktualisieren
+```
+
+Die Paketordner und Prüfsummen verwaltet der Client. Sie werden nicht von Hand angelegt. Die automatische Zuordnung von Messkanälen zu Stationseinsätzen, Sensorhöhen und dem Modellvergleich ist noch nicht angeschlossen. Ein erfolgreicher Paketdownload bestätigt diese Zuordnung nicht.
+
+## Quellprogramme für die Waldverarbeitung anschließen
+
+Ein frischer Kandidatenrechner besitzt die lokalen TLS-, RF- und KlimaCheck-Checkouts der Betreuung nicht. Die Projekteinrichtung erfindet deshalb keine Pfade unter `~/dev`. Vor dem ersten Aufruf des Geodaten- oder RF-Adapters müssen die tatsächlich verwendeten Quellstände bereitgestellt, ihre Pfade in der lokalen Konfiguration gesetzt und Commit, lokale Abweichungen sowie Dateiprüfsummen festgehalten werden.
+
+Das bisherige `upstream.lock.json` dokumentiert einen lokalen Entwicklungsstand. Es ist keine Zusicherung, dass eine beliebige frisch heruntergeladene Version dieselbe Implementierung enthält. Die Herkunft darf bei der Übergabe nicht umgedeutet werden. Quellrepos werden durch die Kursaufrufe nicht verändert. [Quellrepos und vorhandene Bausteine](quellrepos.qmd) beschreiben die Zuordnung.
+
+Nach Bereitstellung und fachlicher Prüfung der tatsächlichen Quellpfade:
+
+```powershell
+py -3.13 scripts/kurs.py quellen-pruefen --lock --snapshot
+```
+
+Der Befehl legt den gewählten Stand neu fest. Daher gehört er in die Hand der Betreuung. Erst anschließend die realen Standortdaten verarbeiten und Ergebnisse kontrollieren. Die Pakete für RF/FFS werden im zugehörigen späteren Arbeitsschritt zusätzlich eingerichtet. Der Geodateneinstieg installiert sie nicht vorsorglich mit.
+
+## Messnetz und QField vorbereiten
+
+Das provisorische Messnetz wird durch die Betreuung geplant und angepasst. Der Kandidat dokumentiert und betreut es und bringt Geräte gegebenenfalls nach dem abgestimmten Plan aus. Für QField fehlen noch das tatsächliche Formularprojekt und die Abnahme auf dem Mobilgerät.
+
+Die bisherigen CSV-Schemata sind keine fertige mobile Oberfläche. Benötigt werden Formulare für Station, Geräteeinsatz, Besuch und Fotos sowie getrennte Entwicklungs- und Prüfreferenzen. IDs sollen automatisch bzw. aus kontrollierter Auswahl vergeben, wiederholte Besuche zugeordnet und Fotos mit ihrem Aufnahmeort verknüpft werden. Vor dem Feldeinsatz sind Offline-Karte, Erfassung, Änderung eines Einsatzes und Rückübertragung mit Testeinträgen zu prüfen. Testeinträge werden als solche gekennzeichnet und gelangen nicht als reale Aufnahme in die Auswertung.

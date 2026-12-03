@@ -14,13 +14,13 @@ def run(args, *, loader=None):
     config = json.loads(args.config.read_text(encoding='utf-8-sig'))
     station_ids = args.station or config.get('station_ids', [])
     if not station_ids:
-        raise ValueError('Die Betreuung muss zuerst die Stations-IDs in config/ecowitt-hub.json eintragen. Alternativ --station STATIONS-ID angeben. Es werden nicht alle Hub-Stationen geladen.')
+        raise ValueError('Die Wetterdaten sind für dieses Projekt noch nicht eingerichtet. Bitte diese Meldung an die Betreuung geben. Die Betreuung ergänzt die Stations-IDs in config/ecowitt-hub.json; es werden nicht alle Hub-Stationen geladen.')
     years = args.jahr if args.jahr is not None else config.get('years', [])
     if loader is None:
         try:
             from ecowitt_hub.download import load_project
         except ImportError:
-            raise ValueError('Der Hub-Client fehlt. Öffne die Anleitung unter pages/daten.qmd, Abschnitt Messdaten aus dem Hub. Es werden keine Ecowitt-Schlüssel benötigt.') from None
+            raise ValueError('Das Programm zum Laden der Wetterdaten fehlt noch. Bitte die Betreuung um die Einrichtung des Hub-Clients bitten (Anleitung: Technische Bereitstellung). Du brauchst keine Ecowitt-Schlüssel.') from None
         loader = load_project
     if args.data_root:
         base = Path(args.data_root).expanduser().resolve()

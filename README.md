@@ -1,38 +1,42 @@
 # Winterliches Bestandsklima in einem Siefen
 
-Kursrepo für das Qualifikationsprojekt von Chris Reudenbach. Die Aufgabenstellung steht zentral im [Exposé](pages/expose.qmd). Der Kandidat entwickelt sie anhand seiner Feldaufnahme und Auswertung weiter. Die Begleitseiten liefern Dateivorlagen, Datenverträge und ausführbare Hilfen.
+Kursmaterial und technische Unterstützung für das Qualifikationsprojekt. Die Aufgabenstellung steht im [Exposé](pages/expose.qmd). Das Messnetz plant die Betreuung; der Kandidat dokumentiert und betreut die vereinbarten Stationen und bringt sie gegebenenfalls aus.
 
-- [Exposé](pages/expose.qmd) mit [Flowchart](assets/flowchart.svg)
-- [Projekt einrichten](pages/start.qmd)
-- [NRW-Daten](pages/daten.qmd), [Feldaufnahme](pages/feldaufnahme.qmd), [Auswertung](pages/auswertung.qmd)
-- [Quellrepos](pages/quellrepos.qmd), [Literatur](pages/literatur.qmd), [Stand](pages/stand.qmd)
+## Einstieg auf einem Windows-Rechner
+
+Die Anleitung beginnt beim Herunterladen und Entpacken, führt durch die Installation von R, RStudio, Python und QGIS und erklärt die ersten eigenen Schritte:
+
+1. [Projekt einrichten](pages/start.qmd): Programme installieren, Datenordner anlegen, Karte öffnen, erstes R-Skript ausführen.
+2. [Daten](pages/daten.qmd): Luftbild, Laserscan und Wetterdaten verstehen und die bereitgestellten Dateien öffnen.
+
+Im vollständig entpackten Projektordner startet `Projekt einrichten.cmd` die Einrichtung; `Datenordner oeffnen.cmd` öffnet anschließend den tatsächlich gespeicherten Datenordner. Die Hilfen verwenden Python 3.13. Die lesbaren R-Einstiegsskripte stehen unter `R/`. Windows-Installation und Bedienung müssen noch auf einem tatsächlichen Windows-Rechner abgenommen werden; lokale Prüfungen ersetzen das nicht.
+
+Große Geodaten und Aufnahmen liegen außerhalb des Kursrepos. Eine wiederholte Einrichtung erhält vorhandene Tabellen und QGIS-Karten. Die erste Karte enthält nur den Orientierungspunkt, kein fertiges Feldaufnahmeprojekt.
+
+## Bereitstellung durch die Betreuung
+
+[Technische Bereitstellung](pages/betreuung.qmd) beschreibt die Abnahme, reale Standortdaten, Quellstände und den Anschluss des separaten Ecowitt-Datenhubs. Der Kurs enthält nur einen lesenden Hub-Aufruf. Worker, Ecowitt-Schlüssel und Stationsarchive gehören in das eigenständige Repo `ecowitt-datenhub`. Die tatsächlichen Kursstationen sind noch nicht zugeordnet; der Kandidat muss keine IDs oder Schlüssel eintragen.
+
+Weitere Quellen: [Feldaufnahme](pages/feldaufnahme.qmd), [Auswertung](pages/auswertung.qmd), [Quellrepos](pages/quellrepos.qmd), [Literatur](pages/literatur.qmd) und [Stand](pages/stand.qmd). Das QField-Formularprojekt und die durchgängige Verarbeitung der echten Standortdaten sind noch offen.
+
+## Website und Prüfungen
+
+Die Website wird vom Nutzer mit Quarto erzeugt:
 
 ```bash
-python3 scripts/kurs.py start
-python3 scripts/kurs.py status
 quarto render --to all
 ```
 
-`start` legt standardmäßig neben dem Repo `winterwald-palm-daten` an. Ein anderer Ort wird mit `start --data-root /absoluter/pfad` gesetzt und nur in der ignorierten `config/local.json` gespeichert. Geodaten und Messungen gehören nicht ins Kursrepo.
+HTML und PDF liegen unter `docs/`, die Word-Fassung des Exposés unter `docs/pages/expose.docx`. Formate und Links werden in den YAML-Köpfen deklariert. Nur einen Renderlauf gleichzeitig im selben Projekt ausführen. Die Quarto-Quellen liegen unter `pages/`; generiertes HTML nicht von Hand bearbeiten.
 
-Die Website liegt nach dem Rendern in `docs/index.html`. Die PDF-Dateien stehen neben den HTML-Seiten in `docs/`; die Word-Fassung liegt in `docs/pages/expose.docx`. Alle Formate werden in den YAML-Köpfen deklariert, wie in den vorhandenen Kursrepos. Die Quarto-Quelle bleibt `pages/expose.qmd`.
-
-Prüfungen:
+Lokale Code- und Quellenprüfungen:
 
 ```bash
 python3 -m unittest discover -s tests -v
 python3 scripts/kurs.py kurs-pruefen
-quarto render --to all
+Rscript R/00_start.R
 ```
 
-Bei einem schreibgeschützten Quarto-Cache: `env XDG_CACHE_HOME=/tmp/winterwald-quarto-cache quarto render --to all`. Dieser Cachepfad ist nur eine lokale Buildhilfe.
-
-Der Quarto-Stil folgt `a_gis_rs_2026` und `geo-mar-mod-2026`: deutsche Seiten, feste Navigation, Cerulean/Lumen. Das Repo wurde unter `~/dev/winterwald-palm` angelegt, weil `~/edu/gisma-courses` hier schreibgeschützt ist. Nach einem Umzug den Datenpfad erneut mit `start --data-root ...` setzen. Es ist kein Remote und keine Veröffentlichung eingerichtet.
+Prüfumfang und Grenzen stehen im [Prüfbericht](PRUEFBERICHT.md). Die QGIS-Vorlage `templates/orientierung.qgs` wurde mit QGIS 3.34 erzeugt und mit dessen Projektleser geprüft. Die Einstiegshilfen verändern keine Quellrepos. Die nachgelagerte Verarbeitung benötigt die tatsächlich bereitgestellten und dokumentierten Quellstände; beim Projektstart werden dafür keine fiktiven lokalen Pfade eingetragen.
 
 Lehrtexte, Vorlagen und eigens geschaffene Grafiken: CC BY-SA 4.0, Chris Reudenbach, 2026. Neue Hilfsskripte: MIT, siehe LICENSE-CODE. Quellrepos und Geodaten behalten ihre eigenen Lizenzen. Der eingebundene Luftbild-Screenshot dient der Standortorientierung; seine Bildherkunft ist vor einer Veröffentlichung zu klären. Der Link darunter führt zur unabhängigen amtlichen NRW-Datenquelle.
-
-## Ecowitt-Messdaten
-
-Abrufworker, API-Schlüssel und Stationsarchive liegen im **eigenständigen Repo `ecowitt-datenhub`**. Dieses Kursrepo verwendet nur den installierten Hub-Downloadclient. `config/ecowitt-hub.json` bestimmt die Stationsauswahl; `Messdaten laden.cmd` lädt sie in den externen Datenordner. Die Ecowitt-Schlüssel werden hier nicht benötigt.
-
-Für eine andere Station: `py -3 scripts/messdaten.py --station DEINE-STATIONS-ID --jahr 2026`. Der Platzhalter muss einer eingerichteten Hub-ID entsprechen. Die tatsächliche Kurszuordnung steht noch aus. Die [Datenseite](pages/daten.qmd) erklärt Installation, Datenstände und Ausgabeordner.

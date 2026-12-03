@@ -6,3 +6,81 @@ main { font-size: 1rem; line-height: 1.65; }
 td { vertical-align: top; }
 .figure img { max-width: 100%; }
 .callout { margin-block: 1.2rem; }
+
+/* Die Einstiegsseiten: Schritte, erwartete Ergebnisse und kurze Datenkarten. */
+.workshop-page {
+  --guide-ink: #203d32;
+  --guide-paper: #f0f6f2;
+  --guide-border: #b7cfc0;
+}
+.workshop-page main .guide-intro {
+  background: var(--guide-paper);
+  border-left: .35rem solid var(--forest);
+  border-radius: .2rem;
+  padding: 1.2rem 1.4rem;
+  margin: .4rem 0 1.8rem;
+  color: var(--guide-ink);
+  font-size: 1.08rem;
+}
+.workshop-page main .guide-intro p:last-child,
+.workshop-page main .guide-check p:last-child,
+.workshop-page main .data-card p:last-child { margin-bottom: 0; }
+.workshop-page main h2 {
+  color: var(--guide-ink);
+  font-size: 1.6rem;
+  line-height: 1.35;
+  margin-top: 2.8rem;
+  padding: .5rem 0 .6rem;
+  border-bottom: 2px solid var(--guide-border);
+  scroll-margin-top: 1.5rem;
+}
+.workshop-page main h3 { color: var(--guide-ink); font-size: 1.2rem; margin-top: 1.6rem; }
+.workshop-page main ol { padding-left: 1.65rem; }
+.workshop-page main ol > li { padding-left: .3rem; margin-bottom: .85rem; }
+.workshop-page main ol > li::marker { color: var(--guide-ink); font-weight: 700; }
+.workshop-page main .guide-check {
+  border: 1px solid var(--guide-border);
+  border-left: .3rem solid #39734e;
+  border-radius: .3rem;
+  padding: 1rem 1.2rem;
+  margin: 1.4rem 0;
+  background: var(--guide-paper);
+  color: var(--guide-ink);
+}
+.workshop-page main .columns {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .85rem;
+  margin: 1.5rem 0;
+}
+.workshop-page main .columns > .column { width: auto !important; padding: 0; }
+.workshop-page main .data-card {
+  height: 100%;
+  padding: 1rem;
+  border: 1px solid var(--guide-border);
+  border-radius: .4rem;
+  background: var(--guide-paper);
+  color: var(--guide-ink);
+}
+.workshop-page main .data-card h3 { font-size: 1.1rem; margin: 0 0 .6rem; line-height: 1.4; }
+.workshop-page main table { font-size: .96rem; }
+.workshop-page main colgroup col:first-child { width: 27% !important; }
+.workshop-page main colgroup col:nth-child(2) { width: 73% !important; }
+.workshop-page main th:first-child { width: 27%; }
+.workshop-page main td, .workshop-page main th { padding: .7rem .65rem; }
+.workshop-page main code { overflow-wrap: anywhere; }
+body.quarto-dark.workshop-page {
+  --guide-ink: #e1eee6;
+  --guide-paper: #223b31;
+  --guide-border: #587d68;
+}
+@media (max-width: 62rem) {
+  .workshop-page main .columns { grid-template-columns: 1fr; }
+  .workshop-page main h2 { font-size: 1.4rem; }
+  .workshop-page main .guide-intro { padding: 1rem; }
+}
+@media print {
+  .workshop-page main h2, .workshop-page main h3 { break-after: avoid; }
+  .workshop-page main .columns { display: block; }
+  .workshop-page main .data-card { height: auto; margin: .7rem 0; break-inside: avoid; }
+}
