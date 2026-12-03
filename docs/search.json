@@ -1,0 +1,362 @@
+[
+  {
+    "objectID": "pages/start.html",
+    "href": "pages/start.html",
+    "title": "Projekt einrichten",
+    "section": "",
+    "text": "Führe die Befehle im Ordner winterwald-palm aus. Du brauchst dafür zunächst nur Python 3; die Geodatenverarbeitung verwendet später R.\nDer erste Befehl erzeugt neben dem Kursrepo den Ordner winterwald-palm-daten. Vorhandene Tabellen bleiben erhalten. status nennt den absoluten Pfad und zeigt, welche Tabellen und Geodaten bereits vorhanden sind. Leere Tabellen bedeuten: Es wurden noch keine Aufnahmen eingetragen.",
+    "crumbs": [
+      "Projekt einrichten"
+    ]
+  },
+  {
+    "objectID": "pages/start.html#qgis-öffnen",
+    "href": "pages/start.html#qgis-öffnen",
+    "title": "Projekt einrichten",
+    "section": "QGIS öffnen",
+    "text": "QGIS öffnen\nÖffne im angelegten Datenordner basis/geodaten/winterwald.qgs. Die Datei enthält zunächst nur den Orientierungspunkt und den Kartenausschnitt. Amtliche Luftbilder und ALS-Produkte sind noch nicht heruntergeladen. Die nächsten Schritte stehen unter Daten.\n\n\n\n\n\n\nHinweisWas liegt hinter dem Orientierungspunkt?\n\n\n\n\n\nDie Datei standort.geojson enthält die Koordinate 7.361051 / 50.836765 als WGS84-Punkt. Du kannst sie direkt als Vektorlayer in QGIS öffnen. Sie stammt aus der gezeigten Kartenansicht und dient dazu, den richtigen Wald zu finden. Deine eingemessenen Stationen stehen später in einer anderen Tabelle.\nDie Standortkonfiguration legt den technischen Beschaffungsausschnitt und Rastervorgaben fest. Das ist eine JSON-Textdatei für die Skripte. Du brauchst sie zum Einstieg weder zu öffnen noch zu verändern. Die Waldgrenze wird nach der Begehung separat festgelegt. Die Voreinstellungen sind noch keine fachlich bestätigte PALM-Domäne.",
+    "crumbs": [
+      "Projekt einrichten"
+    ]
+  },
+  {
+    "objectID": "pages/start.html#dateien-wiederfinden",
+    "href": "pages/start.html#dateien-wiederfinden",
+    "title": "Projekt einrichten",
+    "section": "Dateien wiederfinden",
+    "text": "Dateien wiederfinden\nAlle Befehle geben Ergebnis- und Fehlerpfade aus. Die Ordnerübersicht erklärt, was dort liegt. Wenn ein Befehl abbricht, bleiben deine Eingaben erhalten. Das Protokoll enthält den Grund; fehlende reale Eingaben werden nicht durch Beispielwerte ersetzt.",
+    "crumbs": [
+      "Projekt einrichten"
+    ]
+  },
+  {
+    "objectID": "pages/quellrepos.html",
+    "href": "pages/quellrepos.html",
+    "title": "Quellrepos",
+    "section": "",
+    "text": "Diese Seite richtet sich an die Betreuung. Der Kandidat muss keine Quellrepos zusammenführen oder ihre Skripte von Hand ändern.\nMetashapeTools ist kein Bestandteil des neuen Standardwegs. Die LiDAR-Verarbeitung aus envimetR wird nicht übernommen.",
+    "crumbs": [
+      "Quellrepos"
+    ]
+  },
+  {
+    "objectID": "pages/quellrepos.html#quellstände-festhalten",
+    "href": "pages/quellrepos.html#quellstände-festhalten",
+    "title": "Quellrepos",
+    "section": "Quellstände festhalten",
+    "text": "Quellstände festhalten\nconfig/local.json enthält die lokalen Checkout-Pfade. Sie ist nicht versioniert. Die Beispieldatei zeigt ihre Struktur. start setzt zunächst die auf diesem Rechner vorhandenen Namen unter ~/dev ein.\npython3 scripts/kurs.py quellen-pruefen --lock --snapshot\npython3 scripts/kurs.py quellen-pruefen\nDer erste Aufruf schreibt upstream.lock.json und sichert die ausgewählten Quelldateien im externen Datenordner. Er ist eine bewusste Betreuungsaufgabe. Der zweite vergleicht den aktuellen Stand. Bei Abweichungen bricht die Verarbeitung ab, bis die Änderung geprüft und ein neuer Stand festgelegt wurde.\nEin Commit allein reicht beim TLS-Checkout nicht: Dort liegen relevante lokale, noch nicht veröffentlichte Ergänzungen. Das Manifest enthält deshalb zusätzlich Dateiprüfsummen und den Hinweis auf lokale Änderungen. Die Sicherung bewahrt diese Dateien auf. Sie ist kein veröffentlichter Upstream-Release. Vor einer Weitergabe werden die benötigten Änderungen als nachvollziehbarer Quellstand bereitgestellt; die Lizenzen bleiben erhalten.",
+    "crumbs": [
+      "Quellrepos"
+    ]
+  },
+  {
+    "objectID": "pages/quellrepos.html#verarbeitung-anbinden",
+    "href": "pages/quellrepos.html#verarbeitung-anbinden",
+    "title": "Quellrepos",
+    "section": "Verarbeitung anbinden",
+    "text": "Verarbeitung anbinden\nDie bisherigen Hungert-Skripte erwarten projektspezifische Dateien und historische Pflanzen-IDs. Sie werden nicht unverändert als allgemeiner Standortworkflow ausgeführt. Der Kursadapter verwendet einzelne geeignete TLS-Funktionen; weitere Schnittstellen werden am Standortprodukt geprüft. Die neuen Aufrufe ändern keine Quellrepos.\nFür den PALM-Export wird der aktuelle KlimaCheck-Vertrag verwendet: Gelände und Boden, Schichtdicke sowie kronen_lad.tif und optional kronen_bad.tif. Der Kurs schreibt keinen zweiten PALM-Treiber. Winterliche LAD/BAD und Antrieb müssen vor dem ersten physikalischen Vergleich fachlich festgelegt werden. Diese Standortanbindung ist noch offen.",
+    "crumbs": [
+      "Quellrepos"
+    ]
+  },
+  {
+    "objectID": "pages/feldaufnahme.html",
+    "href": "pages/feldaufnahme.html",
+    "title": "Feldaufnahme",
+    "section": "",
+    "text": "Die Feldtabellen werden beim Projektstart im Datenordner angelegt. Du kannst sie in einer Tabellenkalkulation öffnen. Speichere sie als UTF-8-CSV mit Komma als Trennzeichen; Dezimalzahlen verwenden einen Punkt. Die verlinkten Dateien sind leere Vorlagen zum Herunterladen, keine Aufnahmedaten.",
+    "crumbs": [
+      "Feldaufnahme"
+    ]
+  },
+  {
+    "objectID": "pages/feldaufnahme.html#bäume-und-flächen",
+    "href": "pages/feldaufnahme.html#bäume-und-flächen",
+    "title": "Feldaufnahme",
+    "section": "Bäume und Flächen",
+    "text": "Bäume und Flächen\nreferenzen.csv herunterladen\n\n\n\n\n\n\n\nSpalte\nWas du einträgst\n\n\n\n\nreference_id\nEindeutige Aufnahme-ID, z. B. R001\n\n\nunit_id\nBaum oder räumliche Einheit, z. B. B017; bei erneutem Besuch unverändert\n\n\nclass\nnadel_immergruen, laub_sommergruen oder offen_niedrig\n\n\nrole\nentwicklung oder pruefung; nach vereinbartem Referenzplan\n\n\nblock_id\nRäumliche Gruppe aus dem Aufnahmeplan; derselbe Block bleibt in derselben Rolle\n\n\neasting, northing\nEingemessene Koordinaten in EPSG:25832, in Metern\n\n\nposition_uncertainty_m\nGeschätzte/ermittelte Positionsunsicherheit des verwendeten Verfahrens\n\n\ndate\nAufnahmedatum als JJJJ-MM-TT\n\n\nphenology\nBeobachteter Belaubungszustand\n\n\nconfidence, basis\nSicherheit der Ansprache und worauf sie beruht\n\n\nphoto_id\nDateiname oder eindeutige ID des zugehörigen Fotos\n\n\n\n\n\n\n\n\n\nHinweisWarum Baum-ID, Aufnahme-ID und räumlicher Block?\n\n\n\n\n\nDie Baum-ID verbindet wiederholte Besuche. Die Aufnahme-ID unterscheidet die einzelnen Beobachtungen. Der räumliche Block verhindert, dass eng benachbarte Referenzen beim RF-Training und seiner Prüfung als unabhängig behandelt werden. Welche Flächen zu einem Block gehören, wird im Aufnahmeplan festgelegt. Das Skript erkennt geteilte IDs, kann aber keine fachlich richtige räumliche Abgrenzung feststellen.\nBei unsicherer Ansprache erzwingst du keine Klasse: Halte die Beobachtung zunächst in begehungen.csv fest. Solche Einträge werden erst nach Klärung zu Trainingsreferenzen.",
+    "crumbs": [
+      "Feldaufnahme"
+    ]
+  },
+  {
+    "objectID": "pages/feldaufnahme.html#stationen-und-sensoren",
+    "href": "pages/feldaufnahme.html#stationen-und-sensoren",
+    "title": "Feldaufnahme",
+    "section": "Stationen und Sensoren",
+    "text": "Stationen und Sensoren\nstationen.csv herunterladen\nEine Zeile beschreibt einen Geräteeinsatz für eine Messgröße an einer Position. Wenn ein Sensor versetzt wird, erhält der neue Einsatz eine neue deployment_id. station_id bezeichnet den Ort, sensor_id das Gerät. So bleiben Gerätewechsel nachvollziehbar.\n\n\n\n\n\n\n\nSpalten\nEintrag\n\n\n\n\ndeployment_id, station_id, sensor_id\nEindeutige Einsatz-, Orts- und Gerätekennung\n\n\nvariable, unit\nFür den Temperaturvergleich: air_temperature, degC; übrige Messgrößen nach Geräteplan\n\n\neasting, northing\nKoordinaten in EPSG:25832\n\n\nheight_agl_m oder depth_m\nHöhe über lokalem Boden oder Tiefe; jeweils nur eine Spalte befüllen\n\n\nstart_utc, end_utc\nBeginn und optional Ende mit UTC-Versatz, z. B. 2027-01-05T10:00:00Z; dies ist nur ein Formatbeispiel\n\n\nrole\nbestand, freiflaeche oder vergleich\n\n\nshield\nTatsächlich verwendeter Strahlungsschutz\n\n\ntime_support\ninstant, interval_start, interval_center oder interval_end\n\n\ninterval_seconds\nAufzeichnungsintervall in Sekunden\n\n\nterrain_position\nDokumentierte Geländeposition am Messort\n\n\n\n\n\n\n\n\n\nHinweisWozu wird die Zeitunterstützung gebraucht?\n\n\n\n\n\nDer Zeitstempel kann einen Momentanwert oder ein Zeitintervall bezeichnen. Eine Temperatur um 12:00 Uhr ist nicht automatisch mit einem Stundenmittel von 11:00 bis 12:00 Uhr vergleichbar. Die Tabelle hält die Bedeutung des Loggerexports fest. Die Auswertung harmonisiert diese Unterschiede nicht stillschweigend.",
+    "crumbs": [
+      "Feldaufnahme"
+    ]
+  },
+  {
+    "objectID": "pages/feldaufnahme.html#messdateien-übernehmen",
+    "href": "pages/feldaufnahme.html#messdateien-übernehmen",
+    "title": "Feldaufnahme",
+    "section": "Messdateien übernehmen",
+    "text": "Messdateien übernehmen\nBewahre Loggerexporte in messung/raw/ auf. Die importierte Tabelle liegt in messung/import/messungen.csv. Vorlage.\ntimestamp_utc enthält den Zeitstempel mit UTC-Versatz, deployment_id den Einsatz, value den Zahlenwert, qc eines von ok, verdacht, verworfen und source_file den Rohdateinamen. Es wird nichts automatisch korrigiert. Der gerätespezifische Import ist noch offen, weil Sensoren und Loggerformat bisher nicht bekannt sind.",
+    "crumbs": [
+      "Feldaufnahme"
+    ]
+  },
+  {
+    "objectID": "pages/feldaufnahme.html#aufnahmen-prüfen-und-änderungen-festhalten",
+    "href": "pages/feldaufnahme.html#aufnahmen-prüfen-und-änderungen-festhalten",
+    "title": "Feldaufnahme",
+    "section": "Aufnahmen prüfen und Änderungen festhalten",
+    "text": "Aufnahmen prüfen und Änderungen festhalten\npython3 scripts/kurs.py feld-pruefen\nFehler nennt der Befehl mit Datei und Zeile. Der vollständige Bericht liegt in protokolle/feldpruefung.json. Er prüft beispielsweise doppelte IDs, Koordinaten, fehlende Zeitbezüge, vermischte Referenzrollen und Messungen außerhalb ihrer Einsatzzeit. Er bestätigt keine richtige Baumansprache.\nFür Begehungen: begehungen.csv. Für Entscheidungen nach einer Auswertung: forschungslogbuch.csv. Hier notierst du Beobachtung, Frage, Entscheidung, betroffenen Datenstand und die nächste Prüfung. Es gibt keine vorgeschriebene Zahl künstlich zu erzeugender Fragen.\n\n\n\n\n\n\nHinweisWelche räumlichen Unterschiede soll die Aufnahme erfassen?\n\n\n\n\n\n\n\n\nSchematischer Schnitt durch einen Siefen mit immergrünen und unbelaubten Kronen. Der Schnitt zeigt mögliche Zusammenhänge, keine vermessene Topographie des Standorts.\n\n\nDie tatsächliche Hanglage und die Vegetationsklassen erfasst du im Bestand. Der Schnitt begründet keine konkrete Station und keine bereits nachgewiesene Kaltluftströmung.",
+    "crumbs": [
+      "Feldaufnahme"
+    ]
+  },
+  {
+    "objectID": "pages/daten.html",
+    "href": "pages/daten.html",
+    "title": "Daten",
+    "section": "",
+    "text": "Der Beschaffungsausschnitt umfasst den Orientierungspunkt und seine Umgebung. Die aktuelle Vorgabe benötigt die 1-km-Kacheln 384/5632 und 384/5633. Der Befehl berechnet die Auswahl aus der Standortkonfiguration und löst die Dateiadressen im amtlichen Katalog auf. Er rät kein Befliegungsjahr.\npython3 scripts/kurs.py nrw-plan --online\npython3 scripts/kurs.py nrw-download\nnrw-plan erzeugt basis/metadaten/nrw-plan.json. Kontrolliere dort die gefundenen Produkte. nrw-download lädt anschließend die Dateien in basis/raw/als und basis/raw/dop. Bereits heruntergeladene Dateien werden anhand ihrer Prüfsumme geprüft und nicht erneut geladen. Dateigrößen können erheblich sein.\n\n\n\n\n\n\nHinweisWarum diese beiden Datenprodukte?\n\n\n\n\n\nRGBI-Orthophoto: räumlich entzerrtes Luftbild mit Rot, Grün, Blau und Nahinfrarot. Es liefert die Bildmerkmale für die Vegetationsklassifikation. NRW beschreibt 10 cm Bodenauflösung und komprimierte JPEG2000-Dateien (Bezirksregierung Köln, Geobasis NRW o. J.b). Amtlicher DOP-Katalog.\nALS-Punktwolke: Laserrückläufe mit Position, Höhe und weiteren Attributen im LAZ-Format. Sie liefert Gelände und Waldstruktur. Ein fertiges Oberflächenraster enthält die vertikale Rücklaufverteilung nicht mehr. Die tatsächlich vorhandenen Klassen und Rücklaufattribute werden pro Lieferung geprüft (Bezirksregierung Köln, Geobasis NRW o. J.a, 2020). Amtlicher ALS-Katalog.\nAufnahmezeit und Belaubung können voneinander und von deiner Feldaufnahme abweichen. Die Jahreszahl im Dateinamen oder das Veröffentlichungsdatum reichen nicht aus, um diese Passung zu bestätigen. Trage die Aufnahmeangaben aus den Metadaten in feld/quellen.csv ein.\n\n\n\n\n\n\n\n\n\nHinweisDer Download scheitert oder der Rechner hat kein Internet\n\n\n\n\n\nDer aktuelle Aufbau konnte die NRW-Dateien in dieser Sitzung nicht herunterladen. Das Skript ist mit gespeicherten Katalogbeispielen geprüft; ein echter Download steht noch aus. Du kannst die Originaldateien auch aus den verlinkten amtlichen Katalogen in die beiden Rohdatenordner übernehmen. Eine solche Datei wird beim automatischen Download nicht ungeprüft überschrieben. Die Betreuung ergänzt anschließend Herkunft und Prüfsumme.\nFür den Katalogtest ohne Internet: nrw-plan --als-index /pfad/als.html --dop-index /pfad/dop.html. Die Dateien müssen gespeicherte HTML-Verzeichnisse der amtlichen Produkte sein.",
+    "crumbs": [
+      "Daten"
+    ]
+  },
+  {
+    "objectID": "pages/daten.html#nrw-luftbild-und-als-beschaffen",
+    "href": "pages/daten.html#nrw-luftbild-und-als-beschaffen",
+    "title": "Daten",
+    "section": "",
+    "text": "Der Beschaffungsausschnitt umfasst den Orientierungspunkt und seine Umgebung. Die aktuelle Vorgabe benötigt die 1-km-Kacheln 384/5632 und 384/5633. Der Befehl berechnet die Auswahl aus der Standortkonfiguration und löst die Dateiadressen im amtlichen Katalog auf. Er rät kein Befliegungsjahr.\npython3 scripts/kurs.py nrw-plan --online\npython3 scripts/kurs.py nrw-download\nnrw-plan erzeugt basis/metadaten/nrw-plan.json. Kontrolliere dort die gefundenen Produkte. nrw-download lädt anschließend die Dateien in basis/raw/als und basis/raw/dop. Bereits heruntergeladene Dateien werden anhand ihrer Prüfsumme geprüft und nicht erneut geladen. Dateigrößen können erheblich sein.\n\n\n\n\n\n\nHinweisWarum diese beiden Datenprodukte?\n\n\n\n\n\nRGBI-Orthophoto: räumlich entzerrtes Luftbild mit Rot, Grün, Blau und Nahinfrarot. Es liefert die Bildmerkmale für die Vegetationsklassifikation. NRW beschreibt 10 cm Bodenauflösung und komprimierte JPEG2000-Dateien (Bezirksregierung Köln, Geobasis NRW o. J.b). Amtlicher DOP-Katalog.\nALS-Punktwolke: Laserrückläufe mit Position, Höhe und weiteren Attributen im LAZ-Format. Sie liefert Gelände und Waldstruktur. Ein fertiges Oberflächenraster enthält die vertikale Rücklaufverteilung nicht mehr. Die tatsächlich vorhandenen Klassen und Rücklaufattribute werden pro Lieferung geprüft (Bezirksregierung Köln, Geobasis NRW o. J.a, 2020). Amtlicher ALS-Katalog.\nAufnahmezeit und Belaubung können voneinander und von deiner Feldaufnahme abweichen. Die Jahreszahl im Dateinamen oder das Veröffentlichungsdatum reichen nicht aus, um diese Passung zu bestätigen. Trage die Aufnahmeangaben aus den Metadaten in feld/quellen.csv ein.\n\n\n\n\n\n\n\n\n\nHinweisDer Download scheitert oder der Rechner hat kein Internet\n\n\n\n\n\nDer aktuelle Aufbau konnte die NRW-Dateien in dieser Sitzung nicht herunterladen. Das Skript ist mit gespeicherten Katalogbeispielen geprüft; ein echter Download steht noch aus. Du kannst die Originaldateien auch aus den verlinkten amtlichen Katalogen in die beiden Rohdatenordner übernehmen. Eine solche Datei wird beim automatischen Download nicht ungeprüft überschrieben. Die Betreuung ergänzt anschließend Herkunft und Prüfsumme.\nFür den Katalogtest ohne Internet: nrw-plan --als-index /pfad/als.html --dop-index /pfad/dop.html. Die Dateien müssen gespeicherte HTML-Verzeichnisse der amtlichen Produkte sein.",
+    "crumbs": [
+      "Daten"
+    ]
+  },
+  {
+    "objectID": "pages/daten.html#ablage",
+    "href": "pages/daten.html#ablage",
+    "title": "Daten",
+    "section": "Ablage",
+    "text": "Ablage\n\n\n\n\n\n\n\n\nIm Datenordner\nInhalt\nUmgang\n\n\n\n\nbasis/raw/\nOriginale NRW-Dateien\nUnverändert aufbewahren\n\n\nbasis/metadaten/\nDownloadplan, Quellen und Prüfsummen\nGehört zur Herkunft der Daten\n\n\nbasis/geodaten/\nQGIS-Projekt und vorbereitete Geodaten\nAus Originalen neu herstellbar\n\n\nfeld/\nReferenzen, Stationen, Begehungen, Entscheidungen und Fotos\nDeine Aufnahmen; vor Änderungen versionieren\n\n\nmessung/raw/\nUnveränderte Loggerexporte\nNicht mit bereinigten Werten überschreiben\n\n\nmessung/import/\nMessungen im vereinbarten Austauschformat\nAuf Rohdatei und Import zurückführbar\n\n\nauswertung/\nKlassifikation, Fehlermaße und Berichte\nEingabestand dokumentieren\n\n\nlaeufe/\nKonfiguration und Protokoll je Verarbeitung\nBei Fehlern zuerst hier nachsehen\n\n\nupstream/\nGesicherter verwendeter Quellcode\nDient der Wiederholbarkeit\n\n\n\nDas Kursrepo enthält Texte, Vorlagen und Skripte. Große Geodaten und deine Messreihen liegen außerhalb von Git. Bei gemeinsamer Datenhaltung bleibt die Standortbasis für den Kandidaten lesbar; die eigenen Feldtabellen und Auswertungen liegen in seinem schreibbaren Arbeitsordner. Die Einrichtung des gemeinsamen Laufwerks ist eine Aufgabe der Betreuung. Zugangsdaten gehören nicht ins Kursrepo.\nEin Standortpaket wird vor der Übergabe mit seinen Prüfsummen archiviert. Während deiner Untersuchung werden neue Stände zusätzlich abgelegt, damit eine Nachaufnahme frühere Ergebnisse nicht unbemerkt verändert.",
+    "crumbs": [
+      "Daten"
+    ]
+  },
+  {
+    "objectID": "pages/daten.html#von-den-daten-zur-modelleingabe",
+    "href": "pages/daten.html#von-den-daten-zur-modelleingabe",
+    "title": "Daten",
+    "section": "Von den Daten zur Modelleingabe",
+    "text": "Von den Daten zur Modelleingabe\n\n\n\nALS-Beobachtung, Klassifikation und Parametrisierung sind getrennte Schritte. Das Schema zeigt, welche Information jeweils hinzukommt.",
+    "crumbs": [
+      "Daten"
+    ]
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Winterliches Bestandsklima in einem Siefen",
+    "section": "",
+    "text": "Exposé öffnen · Word-Datei herunterladen und bearbeiten\nHier steht die Aufgabenstellung für deine Arbeit. Nach der ersten Begehung ergänzt du Bestandsbeschreibung, Flächenauswahl und Messplan. Die anderen Seiten unterstützen die Durchführung; sie ersetzen diese Entscheidungen nicht.\n\n\n\nDu willst …\nHier findest du …\n\n\n\n\nden Zusammenhang der Arbeiten sehen\nFlowchart im Exposé\n\n\ndas Projekt einrichten\nStartbefehl, Datenordner und QGIS-Datei\n\n\namtliche Daten beschaffen\nNRW-Kacheln ermitteln und herunterladen\n\n\nBäume, Flächen und Messpunkte aufnehmen\nVorlagen mit Spaltenerklärung\n\n\nMessungen oder Modellwerte prüfen\nAusführbare Prüfungen und Ergebnisdateien\n\n\neinen Begriff oder Zusammenhang nachlesen\nLiteratur mit konkreten Fundstellen\n\n\nwissen, was bereits nutzbar ist\nUmsetzungsstand\n\n\n\nDie bearbeitbare Exposé-Quelle liegt in pages/expose.qmd. Die Word-Datei ist eine bearbeitbare Kopie. Wenn du das Exposé änderst, notiere Datum und Grund der Änderung; frühere Fassungen bleiben in Git erhalten.",
+    "crumbs": [
+      "Start"
+    ]
+  },
+  {
+    "objectID": "pages/auswertung.html",
+    "href": "pages/auswertung.html",
+    "title": "Auswertung",
+    "section": "",
+    "text": "Für diesen Befehl sind mindestens zwei Temperatureinsätze mit role=vergleich, variable=air_temperature und unit=degC nötig. Die tatsächlichen Vergleichsbedingungen werden mit dem Geräteplan festgelegt. Die Auswertung setzt gemeinsame Zeitpunkte, gleiche Aufzeichnungsintervalle und gleiche Zeitunterstützung voraus.\npython3 scripts/kurs.py sensorvergleich\nErgebnis: auswertung/sensorvergleich.csv. Pro Einsatz stehen dort Anzahl gemeinsamer Werte, mittlere Differenz und mittlere absolute Differenz zum Gruppenmedian. Der Bericht in protokolle/sensorvergleich.json nennt die Eingabeprüfsummen. Eine Differenz zum Gruppenmedian ist keine Kalibrierung gegen ein Referenzthermometer. Der Befehl ändert keine Messwerte.",
+    "crumbs": [
+      "Auswertung"
+    ]
+  },
+  {
+    "objectID": "pages/auswertung.html#sensoren-vergleichen",
+    "href": "pages/auswertung.html#sensoren-vergleichen",
+    "title": "Auswertung",
+    "section": "",
+    "text": "Für diesen Befehl sind mindestens zwei Temperatureinsätze mit role=vergleich, variable=air_temperature und unit=degC nötig. Die tatsächlichen Vergleichsbedingungen werden mit dem Geräteplan festgelegt. Die Auswertung setzt gemeinsame Zeitpunkte, gleiche Aufzeichnungsintervalle und gleiche Zeitunterstützung voraus.\npython3 scripts/kurs.py sensorvergleich\nErgebnis: auswertung/sensorvergleich.csv. Pro Einsatz stehen dort Anzahl gemeinsamer Werte, mittlere Differenz und mittlere absolute Differenz zum Gruppenmedian. Der Bericht in protokolle/sensorvergleich.json nennt die Eingabeprüfsummen. Eine Differenz zum Gruppenmedian ist keine Kalibrierung gegen ein Referenzthermometer. Der Befehl ändert keine Messwerte.",
+    "crumbs": [
+      "Auswertung"
+    ]
+  },
+  {
+    "objectID": "pages/auswertung.html#lufttemperatur-aus-messung-und-modell-vergleichen",
+    "href": "pages/auswertung.html#lufttemperatur-aus-messung-und-modell-vergleichen",
+    "title": "Auswertung",
+    "section": "Lufttemperatur aus Messung und Modell vergleichen",
+    "text": "Lufttemperatur aus Messung und Modell vergleichen\nTrage die Zeitfenster in feld/zeitfenster.csv ein. Vorlage. role ist entwicklung oder pruefung; start_utc ist eingeschlossen, end_utc ausgeschlossen. Überlappende Fenster werden zurückgewiesen.\nDie Tabelle auswertung/vergleich.csv verbindet bereits zugeordnete Mess- und Modellwerte. Vorlage.\n\n\n\n\n\n\n\nSpalte\nBedeutung\n\n\n\n\ntimestamp_utc\nGemeinsamer Zeitpunkt nach dokumentierter Aggregation\n\n\ndeployment_id\nPassender Bestands-Temperatureinsatz\n\n\nvariant\nName der Waldvariante\n\n\nobserved_c\nGemessene Lufttemperatur in °C\n\n\nsimulated_c\nSimulierte Lufttemperatur in °C an passendem Ort und passender Höhe\n\n\n\npython3 scripts/kurs.py vergleichen\nDer Befehl verwendet ausschließlich die Prüfzeitfenster und gemeinsame Stations-/Zeitpaare aller Varianten. Er schreibt auswertung/temperaturfehler.csv mit MAE, RMSE und Bias je Station/Variante. protokolle/temperaturvergleich.json nennt die Abdeckung und den gleich gewichteten Mittelwert der Stations-MAE.\n\n\n\n\n\n\nHinweisWarum braucht die Tabelle schon zugeordnete Modellwerte?\n\n\n\n\n\nEin PALM-Rasterwert muss zuerst der Station, ihrer Höhe über dem lokalen Boden und der zeitlichen Mittelung zugeordnet werden. Potentielle Temperatur und Oberflächentemperatur sind keine Lufttemperaturmessung. Der standortspezifische NetCDF-Import ist noch nicht angeschlossen. Deshalb akzeptiert der Befehl ein ausdrücklich definiertes Austauschformat und behauptet keine automatische Mess-/Modellzuordnung.",
+    "crumbs": [
+      "Auswertung"
+    ]
+  },
+  {
+    "objectID": "pages/auswertung.html#als-und-random-forest",
+    "href": "pages/auswertung.html#als-und-random-forest",
+    "title": "Auswertung",
+    "section": "ALS und Random Forest",
+    "text": "ALS und Random Forest\npython3 scripts/kurs.py geo\npython3 scripts/kurs.py rf\nDer aktuelle Adapter verarbeitet Punktreferenzen innerhalb eindeutig bestimmter ALS-Kronen. Referenzen außerhalb oder in mehreren Kronen werden mit einer Fehlermeldung zurückgewiesen. Die flächenhafte Klasse offen_niedrig ist damit noch nicht automatisiert.\nDie Betreuung richtet dafür die Quellstände ein. geo benötigt tatsächliche ALS-Dateien und RGBI-Luftbilder. rf benötigt zusätzlich zugeordnete Feldreferenzen. Jeder Aufruf erzeugt einen eigenen Laufordner mit Konfiguration und Protokoll. Die Verfahren und der jeweilige Prüfstand stehen unter Stand; technische Funktionsproben sind keine Gütenachweise am Standort.",
+    "crumbs": [
+      "Auswertung"
+    ]
+  },
+  {
+    "objectID": "pages/expose.html",
+    "href": "pages/expose.html",
+    "title": "Exposé",
+    "section": "",
+    "text": "Winterliches Bestandsklima in einem Siefen\nPALM-Sensitivitätsstudie im Bergischen Land mit amtlichen Luftbild- und ALS-Daten und eigenen Feldmessungen\nAufgabenstellung: Chris Reudenbach · Arbeitsfassung 0.2 · 03.12.2026\nDieses Exposé ist dein Arbeitsdokument. Ergänze nach der ersten Begehung die Bestandsbeschreibung und deinen Aufnahmeplan. Halte spätere Änderungen an Frage, Flächenauswahl und Auswertung mit Datum und Begründung fest. Die aktuelle Fassung und frühere Fassungen bleiben nachvollziehbar.",
+    "crumbs": [
+      "Exposé"
+    ]
+  },
+  {
+    "objectID": "pages/expose.html#fragestellung",
+    "href": "pages/expose.html#fragestellung",
+    "title": "Exposé",
+    "section": "Fragestellung",
+    "text": "Fragestellung\nWie empfindlich ist das simulierte Wintermikroklima im Bestand gegenüber der Baumparametrisierung? Verbessert eine aus amtlichen ALS- und Luftbilddaten abgeleitete und im Gelände geprüfte Waldstruktur die Simulation der bodennahen Lufttemperatur gegenüber einer vereinfachten Säulendarstellung?\nDie Arbeit untersucht einen Winterwald der Mittelbreiten. Im Mittelpunkt stehen Kronenstruktur und immergrüne Nadelbäume sowie die Wirkung unbelaubter Laubkronen auf Strahlung und Wind. Gelände und Waldrand werden berücksichtigt, damit Unterschiede nicht vorschnell der Baumdarstellung zugeschrieben werden. Saisonale Befunde und die Bedeutung der Topographie liefern dafür einen fachlichen Ausgangspunkt (Zellweger u. a. 2019).",
+    "crumbs": [
+      "Exposé"
+    ]
+  },
+  {
+    "objectID": "pages/expose.html#untersuchungsgebiet",
+    "href": "pages/expose.html#untersuchungsgebiet",
+    "title": "Exposé",
+    "section": "Untersuchungsgebiet",
+    "text": "Untersuchungsgebiet\nDer Bestand liegt bei 50.836765° N / 7.361051° E, zwischen landwirtschaftlichen Flächen und der Bebauung Am Kirschbaum. Die Koordinate bezeichnet den Mittelpunkt aus der Kartenansicht, keinen eingemessenen Messpunkt. Du legst die Waldgrenze, den für die Arbeit geeigneten Ausschnitt und die Messflächen anhand des amtlichen Luftbilds und deiner Begehung fest.\n\n\n\nLuftbildausschnitt zur Standortorientierung. GEOportal.NRW – Karte und Open-Data-Auswahl.",
+    "crumbs": [
+      "Exposé"
+    ]
+  },
+  {
+    "objectID": "pages/expose.html#hypothese",
+    "href": "pages/expose.html#hypothese",
+    "title": "Exposé",
+    "section": "Hypothese",
+    "text": "Hypothese\nEine räumlich differenzierte Baumdarstellung verringert den mittleren absoluten Fehler der bodennahen Lufttemperatur im Bestand gegenüber simple-1d. Der stärkste Unterschied wird unter dichtem immergrünem Nadelbestand erwartet.\nOb die dafür nötigen Vergleichsflächen vorhanden und ausreichend vergleichbar sind, klärst du im Gelände. Fehlen geeignete Laub- oder Nadelbereiche, passt du den Vergleich begründet an. Die Hypothese darf sich als falsch erweisen. Nachträglich ausgewählte günstige Stationen oder Zeitfenster ersetzen keine Prüfung.",
+    "crumbs": [
+      "Exposé"
+    ]
+  },
+  {
+    "objectID": "pages/expose.html#zusammenhang-der-arbeiten",
+    "href": "pages/expose.html#zusammenhang-der-arbeiten",
+    "title": "Exposé",
+    "section": "Zusammenhang der Arbeiten",
+    "text": "Zusammenhang der Arbeiten\n\n\n\nFeldaufnahme, Messnetz, Klassifikation und Modellvergleich. Die gestrichelten Verbindungen zeigen, wo Ergebnisse zu einer gezielten Überarbeitung führen können.\n\n\nFlowchart als SVG",
+    "crumbs": [
+      "Exposé"
+    ]
+  },
+  {
+    "objectID": "pages/expose.html#vorgehen",
+    "href": "pages/expose.html#vorgehen",
+    "title": "Exposé",
+    "section": "Vorgehen",
+    "text": "Vorgehen\n1. Bestand erkunden und die Untersuchung planen. Gleiche Luftbild und vorläufige Strukturkarten mit dem Gelände ab. Erfasse Bestandsgrenzen, Phänologie, Nadel-/Laubbereiche, Lücken und mögliche Messflächen. Prüfe Hanglage, Geländeposition und Randnähe. Aus dieser Aufnahme entsteht dein erster begründeter Plan für Messnetz und Referenzbäume.\n2. Messung und Aufnahme erproben. Teste die verfügbaren Geräte und die Zuordnung aufgenommener Bäume zu den Bild-/ALS-Kronen. Kläre, ob Einzelkronen oder Bestandssegmente als Referenzen geeignet sind. Lege danach Messhöhen, Bodentiefen, Zeitbezug und Messintervalle fest. Sensoren und Loggerformat stehen noch nicht fest; die technische Anleitung wird dafür konkretisiert, sobald sie bekannt sind.\n3. Messnetz betreiben und Referenzen aufnehmen. Wähle gleich große Vergleichsflächen anhand von Kronenhöhe (P95), Deckung und vertikaler Rücklaufverteilung. Berücksichtige niedrige, mittlere und hohe Deckung sowie Nadel- und Laubbereiche, soweit sie tatsächlich vertreten sind. Vergleiche möglichst ähnliche Hanglagen. Messe die Positionen ein und dokumentiere die Messhöhen und -tiefen.\nDie Freifläche dient als Wetterreferenz. Im Bestand erfasst du Lufttemperatur, Luftfeuchte, Windrichtung, Windgeschwindigkeit, Bodenfeuchte und elektrische Leitfähigkeit entsprechend dem mit der Betreuung abgestimmten Geräte- und Stationsplan. Das Messnetz beginnt nach der Erprobung und läuft parallel zur weiteren Datenverarbeitung. Kontrollbesuche und Ausfälle gehören zur Dokumentation.\nNimm typische Bäume beziehungsweise Referenzflächen je Zielklasse und über verschiedene Größen und Teilflächen verteilt auf. Ordne sie den Bild-/ALS-Segmenten zu. Halte räumlich getrennte Einheiten für die Prüfung zurück. Viele Pixel einer Krone sind keine unabhängigen Referenzbäume (Meyer u. a. 2018).\n4. Waldstruktur und Klassifikation prüfen. Nutze die vorbereiteten Verfahren für Strukturableitung und Random Forest. Beginne mit immergrünem Nadelbestand, sommergrünem Laubbestand und offener/niedriger Vegetation. Unklare Mischungen werden als unsicher geführt. Baumarten sind eine Erweiterung, wenn Referenzen und Daten sie tragen. Unsichere Kartenbereiche können gezielte Nachaufnahmen auslösen. Notiere jeweils die Frage, die du damit klären willst, und welche Auswertung sich anschließend geändert hat.\n5. Baumdarstellungen in PALM vergleichen. Der Basisvergleich umfasst simple-1d und als-3d; huellen-3d und palm_baeume können anschließend ergänzt werden. Gelände, Gitter, Boden, Wetterantrieb, Initialisierung und Auswertungspunkte bleiben gleich. Prüfe die integrierte Blattfläche: Verändert sie sich gleichzeitig mit der räumlichen Struktur, sind beide Einflüsse zu benennen. Untersuche wenige begründete LAD-Stufen an einem Entwicklungszeitraum und lege die Auswahl vor der abschließenden Prüfung fest (Heldens u. a. 2020).\nALS-Rückläufe an Holz und Blättern sind keine direkt gemessene LAD. Die winterliche Zuordnung von Struktur zu LAD und gegebenenfalls BAD bleibt eine fachliche Annahme mit Herkunft und Unsicherheit. Eigene UAV-Aufnahmen können über metashape-qc-engine ergänzt werden, falls die amtlichen Daten für die Frage nicht ausreichen.\n6. Modellgüte unabhängig prüfen. Vergleiche Tagesgänge und MAE der Lufttemperatur je Bestandsmesspunkt an einem getrennten Messzeitraum. Verwende dieselben gültigen Stations-/Zeitpaare für alle Varianten. Prüfe Messhöhe über lokalem Boden, Zeitaggregation und die verwendete Temperaturgröße. Bias, Abdeckung, Feuchte, Wind und Bodendaten helfen bei der Einordnung. Fasse Stationsfehler erst nach dem Einzelvergleich mit gleicher Gewichtung zusammen. Zeitpunkte desselben Sensors sind keine unabhängigen Bestandswiederholungen.",
+    "crumbs": [
+      "Exposé"
+    ]
+  },
+  {
+    "objectID": "pages/expose.html#raum-für-überarbeitung",
+    "href": "pages/expose.html#raum-für-überarbeitung",
+    "title": "Exposé",
+    "section": "Raum für Überarbeitung",
+    "text": "Raum für Überarbeitung\nUnklare Klassifikationen führen zurück zur Referenzaufnahme. Auffällige Temperaturverläufe führen zunächst zur Prüfung von Gerät, Zeit, Höhe, Lage und Modelleingaben. Erst danach wird eine fachliche Erklärung oder andere Parametrisierung untersucht. Diese Wiederholungen sind Teil der Arbeit.\nFür die abschließende Güteprüfung bleiben Referenzen und Messzeitraum ungenutzt. Sobald ihre Ergebnisse zur Anpassung eines Modells verwendet werden, zählen sie zu den Entwicklungsdaten. Jede solche Änderung wird festgehalten; eine neue unabhängige Prüfung benötigt ungenutzte Daten.",
+    "crumbs": [
+      "Exposé"
+    ]
+  },
+  {
+    "objectID": "pages/expose.html#umfang-und-ergebnis",
+    "href": "pages/expose.html#umfang-und-ergebnis",
+    "title": "Exposé",
+    "section": "Umfang und Ergebnis",
+    "text": "Umfang und Ergebnis\nDu verantwortest Feldaufnahme, Messnetz, Untersuchungsplanung, begründete Änderungen und Interpretation. Die Betreuung stellt Datenzugriff, funktionierende Verarbeitung und die technische PALM-Anbindung bereit. Anzahl und Dauer der Messungen werden nach Gerätebestand und Pilotaufnahme festgelegt, nicht aus diesem Exposé abgeleitet.\nZur Arbeit gehören Bestandskarte und Flächenauswahl, eingemessene Referenzen und Stationen, dokumentierte Messdaten, geprüfte Klassifikation, vergleichbare Wald-/PALM-Varianten und die Bewertung der Hypothese. Beschreibe auch, was am Standort ungeklärt bleibt.",
+    "crumbs": [
+      "Exposé"
+    ]
+  },
+  {
+    "objectID": "pages/expose.html#literatur-und-technische-hilfe",
+    "href": "pages/expose.html#literatur-und-technische-hilfe",
+    "title": "Exposé",
+    "section": "Literatur und technische Hilfe",
+    "text": "Literatur und technische Hilfe\nDie Literaturseite nennt den deutschen Einstieg und die Fachstudien mit ihrem jeweiligen Nutzen. Feldaufnahme, Daten, Auswertung und Quellrepos enthalten die Dateien und Befehle dazu. Der Stand zeigt, welche Hilfen bereits funktionieren und welche Standortdaten noch fehlen.",
+    "crumbs": [
+      "Exposé"
+    ]
+  },
+  {
+    "objectID": "pages/literatur.html",
+    "href": "pages/literatur.html",
+    "title": "Literatur",
+    "section": "",
+    "text": "Biodiversitäts-Exploratorien: Strukturvielfalt und Mikroklima. Der direkteste Einstieg in die Verbindung von Waldaufnahme, Laserscanning und Temperatur. Die Zusammenfassung behandelt Struktur und tägliche Temperaturschwankung; ihr Untersuchungsbezug ist die Vegetationsperiode. Für diese Arbeit hilft sie bei der Wahl der Strukturmerkmale, liefert aber keine Winterparametrisierung. Quelle öffnen (Biodiversitäts-Exploratorien o. J.).\nSLF: Messungen innerhalb des Waldes. Fachlicher Einstieg für die winterliche Strahlung: räumliche Unterschiede unter Kronen, Einfluss der Sonnenposition sowie die Verbindung von Strukturaufnahmen und Messungen. Der Schnee ist hier Forschungsgegenstand; die dargestellten Messaufbauten sind keine Geräteanforderung für unsere Studie. Quelle öffnen (WSL-Institut für Schnee- und Lawinenforschung SLF o. J.).\nWSL: Baumkronen schützen Waldlebewesen vor Klimaerwärmung. Kurzer Einstieg in den Unterschied zwischen Freiland- und Waldtemperatur. Geeignet zur Orientierung; für die saisonale Begründung anschließend Zellweger et al. lesen. Quelle öffnen (Kittl 2020).",
+    "crumbs": [
+      "Literatur"
+    ]
+  },
+  {
+    "objectID": "pages/literatur.html#deutsch-waldstruktur-und-winterklima",
+    "href": "pages/literatur.html#deutsch-waldstruktur-und-winterklima",
+    "title": "Literatur",
+    "section": "",
+    "text": "Biodiversitäts-Exploratorien: Strukturvielfalt und Mikroklima. Der direkteste Einstieg in die Verbindung von Waldaufnahme, Laserscanning und Temperatur. Die Zusammenfassung behandelt Struktur und tägliche Temperaturschwankung; ihr Untersuchungsbezug ist die Vegetationsperiode. Für diese Arbeit hilft sie bei der Wahl der Strukturmerkmale, liefert aber keine Winterparametrisierung. Quelle öffnen (Biodiversitäts-Exploratorien o. J.).\nSLF: Messungen innerhalb des Waldes. Fachlicher Einstieg für die winterliche Strahlung: räumliche Unterschiede unter Kronen, Einfluss der Sonnenposition sowie die Verbindung von Strukturaufnahmen und Messungen. Der Schnee ist hier Forschungsgegenstand; die dargestellten Messaufbauten sind keine Geräteanforderung für unsere Studie. Quelle öffnen (WSL-Institut für Schnee- und Lawinenforschung SLF o. J.).\nWSL: Baumkronen schützen Waldlebewesen vor Klimaerwärmung. Kurzer Einstieg in den Unterschied zwischen Freiland- und Waldtemperatur. Geeignet zur Orientierung; für die saisonale Begründung anschließend Zellweger et al. lesen. Quelle öffnen (Kittl 2020).",
+    "crumbs": [
+      "Literatur"
+    ]
+  },
+  {
+    "objectID": "pages/literatur.html#deutsch-messnetz-und-daten",
+    "href": "pages/literatur.html#deutsch-messnetz-und-daten",
+    "title": "Literatur",
+    "section": "Deutsch: Messnetz und Daten",
+    "text": "Deutsch: Messnetz und Daten\nGEO-NET/RVR: Leitfaden für den Aufbau eines regionalen Klimamessnetzes (2023). Konkret relevant sind Abschnitt 3.2 zur Sensorik, 3.3 zur Kalibrierung, 3.4 zu Standortwahl und Stationsmetadaten sowie 3.6 zu Datenmanagement und Prüfung. Die Nummern beziehen sich auf die Kapitel; PDF-Seite und gedruckte Seitenzahl unterscheiden sich. Der Leitfaden behandelt ein regionales Messnetz, keine fertige Waldversuchsanordnung. PDF öffnen (Meusel u. a. 2023).\nGeobasis NRW: Orthophotos und 3D-Messdaten. Das sind die maßgeblichen Produktbeschreibungen für Datenbezug, Formate und Aktualität. Die Nutzerinformation von 2020 erläutert historische LAS-Klassen und Rücklaufattribute; ihre Angaben müssen zum gelieferten Datenstand passen (Bezirksregierung Köln, Geobasis NRW o. J.b, o. J.a, 2020). Die direkten Downloadverzeichnisse stehen unter Daten.\nErgänzend: Das FVA-Handbuch Kur- und Heilwälder enthält ab PDF-Seite 42 eine deutschsprachige Einordnung des Waldklimas. Es ist wegen seines breiteren Gesundheitsbezugs hier eine Ergänzung, kein methodischer Haupttext (Menton-Enderlin u. a. 2026). Die Thünen-Seite Bestandesklima zeigt einen institutionellen Messkontext; ihr direkter Abruf war bei der Zusammenstellung nicht erfolgreich (Thünen-Institut o. J.).",
+    "crumbs": [
+      "Literatur"
+    ]
+  },
+  {
+    "objectID": "pages/literatur.html#fachstudien-für-die-auswertung",
+    "href": "pages/literatur.html#fachstudien-für-die-auswertung",
+    "title": "Literatur",
+    "section": "Fachstudien für die Auswertung",
+    "text": "Fachstudien für die Auswertung\n\n\n\n\n\n\n\n\nStudie\nVerwendung in dieser Arbeit\nGrenze\n\n\n\n\nZellweger et al. (2019) (Zellweger u. a. 2019)\nSaisonale Temperaturunterschiede und Rolle von Kronen/Gelände\nKeine Standortkalibrierung für diesen Siefen\n\n\nVandewiele et al. (2023) (Vandewiele u. a. 2023)\nVerbindung von ALS-Struktur und Mikroklimamustern\nUntersucht Sommerbedingungen\n\n\nMeyer et al. (2018) (Meyer u. a. 2018)\nRäumliche Prüfung und Merkmalsauswahl beim RF\nKeine fertige Baumartenklassifikation\n\n\nHeldens et al. (2020) (Heldens u. a. 2020)\nPALM-Geodaten, Eingaben und Datenaufbereitung\nFür die Ausführung zählt zusätzlich der verwendete Softwarestand\n\n\nWanner et al. (2022) (Wanner u. a. 2022)\nEinfluss der unteren Randbedingungen und aufgelöster Kronen in LES\nKeine Validierung winterlicher Bestandslufttemperatur\n\n\n\nDie vollständigen Angaben liegen in references.bib. Titel, DOI und institutionelle Herkunft wurden am 03.12.2026 geprüft; beim Thünen-Eintrag ist die eingeschränkte Abrufprüfung vermerkt. Es werden keine fremden PDFs ins Kursrepo kopiert.",
+    "crumbs": [
+      "Literatur"
+    ]
+  },
+  {
+    "objectID": "pages/literatur.html#literaturverzeichnis",
+    "href": "pages/literatur.html#literaturverzeichnis",
+    "title": "Literatur",
+    "section": "Literaturverzeichnis",
+    "text": "Literaturverzeichnis\n\n\nBezirksregierung Köln, Geobasis NRW. 2020. Nutzerinformationen für die 3D-Messdaten aus dem Laserscanning für NRW. https://www.bezreg-koeln.nrw.de/system/files/media/document/file/geobasis_hm_3dm_nutzerinfo_3d-messdaten_aus_dem_laserscanning.pdf.\n\n\n———. o. J.a. „3D-Messdaten“. Zugegriffen 3. Dezember 2026. https://www.bezreg-koeln.nrw.de/geobasis-nrw/produkte-und-dienste/hoehenmodelle/3d-messdaten.\n\n\n———. o. J.b. „Digitale Orthophotos“. Zugegriffen 3. Dezember 2026. https://www.bezreg-koeln.nrw.de/geobasis-nrw/produkte-und-dienste/luftbild-und-satellitenbildinformationen/aktuelle-luftbild-und-0.\n\n\nBiodiversitäts-Exploratorien. o. J. „Strukturvielfalt und Mikroklima – Wie beeinflusst die Waldbewirtschaftung die Waldinnentemperatur“. Zugegriffen 3. Dezember 2026. https://www.biodiversity-exploratories.de/de/praxis-wissen/wald-wissen/kurzgefasst/detail/strukturvielfalt-und-mikroklima-wie-beeinflusst-die-waldbewirtschaftung-die-waldinnentemperatur/.\n\n\nHeldens, Wieke, Cornelia Burmeister, Farah Kanani-Sühring, Björn Maronga, Dirk Pavlik, Matthias Sühring, Julian Zeidler, und Thomas Esch. 2020. „Geospatial input data for the PALM model system 6.0: model requirements, data sources and processing“. Geoscientific Model Development 13: 5833–73. https://doi.org/10.5194/gmd-13-5833-2020.\n\n\nKittl, Beate. 2020. „Baumkronen schützen Waldlebewesen vor Klimaerwärmung“. Eidgenössische Forschungsanstalt WSL. 14. Mai 2020. https://www.wsl.ch/de/news/baumkronen-schuetzen-waldlebewesen-vor-klimaerwaermung/.\n\n\nMenton-Enderlin, Dominik, Stephanie Bethmann, Petra Panenka, Hannah Prinz, Christian Weidmann, und Nicole Weydmann. 2026. „Handbuch Kur- und Heilwälder in Baden-Württemberg“. Version 1.0. Forstliche Versuchs- und Forschungsanstalt Baden-Württemberg. https://www.fva-bw.de/fileadmin/publikationen/sonstiges/FVA_Handbuch_Kur-und-Heilwaelder-in-BW.pdf.\n\n\nMeusel, Gregor, Johannes Becker, Janine Könitz, Harald Kuttig, und Björn Büter. 2023. „Leitfaden für den Aufbau eines regionalen Klimamessnetzes“. GEO-NET Umweltconsulting GmbH im Auftrag des Regionalverbands Ruhr. https://www.rvr.ruhr/fileadmin/user_upload/01_RVR_Home/02_Themen/Umwelt_Oekologie/Klima/Dokumente/RVR_Leitfaden_Stadtklimamessnetze_rev01.pdf.\n\n\nMeyer, Hanna, Christoph Reudenbach, Tomislav Hengl, Marwan Katurji, und Thomas Nauss. 2018. „Improving performance of spatio-temporal machine learning models using forward feature selection and target-oriented validation“. Environmental Modelling and Software 101: 1–9. https://doi.org/10.1016/j.envsoft.2017.12.001.\n\n\nThünen-Institut. o. J. „Bestandesklima“. Zugegriffen 3. Dezember 2026. https://www.thuenen.de/de/fachinstitute/waldoekosysteme/arbeitsbereiche-neu/oekologie-walddynamik/versuchsflaechen/versuchsstation-britz/erhebungen-/-daten-/-auswertungen/bestandesklima.\n\n\nVandewiele, Michiel, Lisa Geres, Annette Lotz, Lisa Mandl, Tobias Richter, Sebastian Seibold, Rupert Seidl, und Cornelius Senf. 2023. „Mapping spatial microclimate patterns in mountain forests from LiDAR“. Agricultural and Forest Meteorology, 109662. https://doi.org/10.1016/j.agrformet.2023.109662.\n\n\nWanner, Luise, Frederik De Roo, Matthias Sühring, und Matthias Mauder. 2022. „How Does the Choice of the Lower Boundary Conditions in Large-Eddy Simulations Affect the Development of Dispersive Fluxes Near the Surface?“ Boundary-Layer Meteorology 182: 1–27. https://doi.org/10.1007/s10546-021-00649-7.\n\n\nWSL-Institut für Schnee- und Lawinenforschung SLF. o. J. „Messungen innerhalb des Waldes“. Zugegriffen 3. Dezember 2026. https://www.slf.ch/de/schnee/schnee-als-wasserressource/schnee-im-wald/messungen-innerhalb-des-waldes/.\n\n\nZellweger, Florian, David Coomes, Jonathan Lenoir, Leen Depauw, Sybryn L. Maes, Monika Wulf, Keith J. Kirby, u. a. 2019. „Seasonal drivers of understorey temperature buffering in temperate deciduous forests across Europe“. Global Ecology and Biogeography 28 (12): 1774–86. https://doi.org/10.1111/geb.12991.",
+    "crumbs": [
+      "Literatur"
+    ]
+  },
+  {
+    "objectID": "pages/stand.html",
+    "href": "pages/stand.html",
+    "title": "Stand",
+    "section": "",
+    "text": "Stand: 03.12.2026. Reale Messdaten, eine abgeschlossene Klassifikation und PALM-Ergebnisse liegen für dieses Kursrepo noch nicht vor.",
+    "crumbs": [
+      "Stand"
+    ]
+  },
+  {
+    "objectID": "pages/stand.html#für-den-realen-standort-fehlen",
+    "href": "pages/stand.html#für-den-realen-standort-fehlen",
+    "title": "Stand",
+    "section": "Für den realen Standort fehlen",
+    "text": "Für den realen Standort fehlen\nAmtliche Kacheln einschließlich Aufnahmeangaben; bestätigte Waldgrenze und Aufnahmeplan; Geräte-/Loggerangaben; eigene Referenzen und Messreihen; festgelegte Winterparameter und unabhängiger Prüfzeitraum. Diese Angaben werden nicht mit erfundenen Daten aufgefüllt.\nDie technischen Tests verwenden ausdrücklich synthetische Daten. Sie prüfen Rechen- und Datenlogik, nicht die Modellgüte im Wald. Die neun Python-Tests und der R-Integrationstest sind bestanden. Technischer Prüfbericht.",
+    "crumbs": [
+      "Stand"
+    ]
+  }
+]

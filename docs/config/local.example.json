@@ -1,0 +1,9 @@
+{
+  "data_root": "/absoluter/pfad/winterwald-palm-daten",
+  "upstream_paths": {
+    "tls": "/pfad/tls-tree-climate",
+    "rf": "/pfad/envimetR",
+    "klimacheck": "/pfad/klimacheck-main",
+    "engine": "/pfad/metashape-qc-engine"
+  }
+}

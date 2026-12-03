@@ -1,15 +1,13 @@
 <!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml" lang="de" xml:lang="de">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="de" xml:lang="de"><head>
 
-<head>
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.26">
 
-<meta charset="utf-8" />
-<meta name="generator" content="quarto-1.8.26" />
-
-<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Auswertung – Winterliches Bestandsklima</title>
+<title>Winterliches Bestandsklima in einem Siefen – Winterliches Bestandsklima</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -22,44 +20,31 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
-/* CSS for syntax highlighting */
-html { -webkit-text-size-adjust: 100%; }
-pre > code.sourceCode { white-space: pre; position: relative; }
-pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
-pre > code.sourceCode > span:empty { height: 1.2em; }
-.sourceCode { overflow: visible; }
-code.sourceCode > span { color: inherit; text-decoration: inherit; }
-div.sourceCode { margin: 1em 0; }
-pre.sourceCode { margin: 0; }
-@media screen {
-div.sourceCode { overflow: auto; }
-}
-@media print {
-pre > code.sourceCode { white-space: pre-wrap; }
-pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
-}
-pre.numberSource code
-  { counter-reset: source-line 0; }
-pre.numberSource code > span
-  { position: relative; left: -4em; counter-increment: source-line; }
-pre.numberSource code > span > a:first-child::before
-  { content: counter(source-line);
-    position: relative; left: -1em; text-align: right; vertical-align: baseline;
-    border: none; display: inline-block;
-    -webkit-touch-callout: none; -webkit-user-select: none;
-    -khtml-user-select: none; -moz-user-select: none;
-    -ms-user-select: none; user-select: none;
-    padding: 0 4px; width: 4em;
-  }
-pre.numberSource { margin-left: 3em;  padding-left: 4px; }
-div.sourceCode
-  {   }
-@media screen {
-pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
-}
 </style>
 
-<!-- htmldependencies:E3FAD763 -->
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./pages/expose.html" rel="next">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-587c61ba64f3a5504c4d52d930310e48.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-b758ccaa5987ceb1b75504551e579abf.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-587c61ba64f3a5504c4d52d930310e48.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-976c7e6bab8053e4a75a7293591d0848.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-8b0fba476b913f65b115f046ee24035d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-976c7e6bab8053e4a75a7293591d0848.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -88,118 +73,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 }</script>
 
 
-<link rel="stylesheet" href="../css/styles.css" />
+<link rel="stylesheet" href="css/styles.css">
 </head>
 
-<body>
-
-<div id="quarto-search-results"></div>
-  <header id="quarto-header" class="headroom fixed-top">
-  <nav class="quarto-secondary-nav">
-    <div class="container-fluid d-flex">
-      <button type="button" class="quarto-btn-toggle btn"
-      data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" 
-      aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Seitenleiste umschalten"
-      onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
-        <i class="bi bi-layout-text-sidebar-reverse"></i>
-      </button>
-        <a class="flex-grow-1 no-decor" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" role="link"
-        aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Seitenleiste umschalten"
-        onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
-          <h1 class="quarto-secondary-nav-title"></h1>
-        </a>     
-      <button type="button" class="btn quarto-search-button" aria-label="Suchen" onclick="window.quartoOpenSearch();">
-        <i class="bi bi-search"></i>
-      </button>
-    </div>
-  </nav>
-</header>
-<!-- content -->
-<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
-<!-- sidebar -->
-  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
-    <div class="pt-lg-2 mt-2 text-left sidebar-header">
-    <div class="sidebar-title mb-0 py-0">
-      <a href="/">
-      Winterliches Bestandsklima
-      </a> 
-        <div class="sidebar-tools-main">
-  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Dunkelmodus umschalten"><i class="bi"></i></a>
-</div>
-    </div>
-      </div>
-        <div class="mt-2 flex-shrink-0 align-items-center">
-        <div class="sidebar-search">
-        <div id="quarto-search" class="" title="Suchen"></div>
-        </div>
-        </div>
-    <div class="sidebar-menu-container"> 
-    <ul class="list-unstyled mt-1">
-        <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="/index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Start</span></a>
-  </div>
-</li>
-        <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="/pages/expose.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Exposé</span></a>
-  </div>
-</li>
-        <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="/pages/start.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Projekt einrichten</span></a>
-  </div>
-</li>
-        <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="/pages/daten.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Daten</span></a>
-  </div>
-</li>
-        <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="/pages/feldaufnahme.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Feldaufnahme</span></a>
-  </div>
-</li>
-        <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="/pages/auswertung.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text">Auswertung</span></a>
-  </div>
-</li>
-        <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="/pages/quellrepos.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Quellrepos</span></a>
-  </div>
-</li>
-        <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="/pages/literatur.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Literatur</span></a>
-  </div>
-</li>
-        <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="/pages/stand.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Stand</span></a>
-  </div>
-</li>
-    </ul>
-    </div>
-</nav>
-<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" ></div>
-<!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <div id="quarto-toc-target"></div>
-    </div>
-<!-- main -->
-<main class="content" id="quarto-document-content">
-<script id = "quarto-html-before-body" type="application/javascript">
+<body class="nav-sidebar docked quarto-light"><script id="quarto-html-before-body" type="application/javascript">
     const toggleBodyColorMode = (bsSheetEl) => {
       const mode = bsSheetEl.getAttribute("data-mode");
       const bodyEl = window.document.querySelector("body");
@@ -363,11 +240,28 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     }
   </script>
 
-
-<header id="title-block-header" class="quarto-title-block default">
-  <div class="quarto-title-banner">
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top quarto-banner">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Seitenleiste umschalten" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <a class="flex-grow-1 no-decor" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Seitenleiste umschalten" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+          <h1 class="quarto-secondary-nav-title">Winterliches Bestandsklima in einem Siefen</h1>
+        </a>     
+      <button type="button" class="btn quarto-search-button" aria-label="Suchen" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<header id="title-block-header" class="quarto-title-block default page-columns page-full">
+  <div class="quarto-title-banner page-columns page-full">
     <div class="quarto-title column-body">
-      <h1 class="title">Auswertung</h1>
+      <h1 class="title d-none d-lg-block">Winterliches Bestandsklima in einem Siefen</h1>
+            <p class="subtitle lead">Exposé und technische Unterstützung</p>
                       </div>
   </div>
     
@@ -380,96 +274,140 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     </div>
     
   
-  </header>
-
-<nav id="TOC" role="doc-toc">
-    <h2 id="toc-title">Inhalt</h2>
-   
-  <ul>
-  <li><a href="#sensoren-vergleichen" id="toc-sensoren-vergleichen">Sensoren vergleichen</a></li>
-  <li><a href="#lufttemperatur-aus-messung-und-modell-vergleichen" id="toc-lufttemperatur-aus-messung-und-modell-vergleichen">Lufttemperatur aus Messung und Modell vergleichen</a></li>
-  <li><a href="#als-und-random-forest" id="toc-als-und-random-forest">ALS und Random Forest</a></li>
-  </ul>
+  </header><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Winterliches Bestandsklima</a> 
+        <div class="sidebar-tools-main">
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Dunkelmodus umschalten"><i class="bi"></i></a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Suchen"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">Start</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./pages/expose.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Exposé</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./pages/start.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Projekt einrichten</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./pages/daten.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Daten</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./pages/feldaufnahme.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Feldaufnahme</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./pages/auswertung.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Auswertung</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./pages/quellrepos.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Quellrepos</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./pages/literatur.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Literatur</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./pages/stand.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Stand</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
 </nav>
-<section id="sensoren-vergleichen" class="level2">
-<h2>Sensoren vergleichen</h2>
-<p>Für diesen Befehl sind mindestens zwei Temperatureinsätze mit <code>role=vergleich</code>, <code>variable=air_temperature</code> und <code>unit=degC</code> nötig. Die tatsächlichen Vergleichsbedingungen werden mit dem Geräteplan festgelegt. Die Auswertung setzt gemeinsame Zeitpunkte, gleiche Aufzeichnungsintervalle und gleiche Zeitunterstützung voraus.</p>
-<div class="sourceCode" id="cb1"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> scripts/kurs.py sensorvergleich</span></code></pre></div>
-<p>Ergebnis: <code>auswertung/sensorvergleich.csv</code>. Pro Einsatz stehen dort Anzahl gemeinsamer Werte, mittlere Differenz und mittlere absolute Differenz zum Gruppenmedian. Der Bericht in <code>protokolle/sensorvergleich.json</code> nennt die Eingabeprüfsummen. Eine Differenz zum Gruppenmedian ist <strong>keine Kalibrierung gegen ein Referenzthermometer</strong>. Der Befehl ändert keine Messwerte.</p>
-</section>
-<section id="lufttemperatur-aus-messung-und-modell-vergleichen" class="level2">
-<h2>Lufttemperatur aus Messung und Modell vergleichen</h2>
-<p>Trage die Zeitfenster in <code>feld/zeitfenster.csv</code> ein. <a href="../templates/zeitfenster.csv">Vorlage</a>. <code>role</code> ist <code>entwicklung</code> oder <code>pruefung</code>; <code>start_utc</code> ist eingeschlossen, <code>end_utc</code> ausgeschlossen. Überlappende Fenster werden zurückgewiesen.</p>
-<p>Die Tabelle <code>auswertung/vergleich.csv</code> verbindet bereits zugeordnete Mess- und Modellwerte. <a href="../templates/vergleich.csv">Vorlage</a>.</p>
-<table class="caption-top">
-<colgroup>
-<col style="width: 50%" />
-<col style="width: 50%" />
-</colgroup>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        
+    <div class="quarto-alternate-formats"><h2>Andere Formate</h2><ul><li><a href="index.pdf"><i class="bi bi-file-pdf"></i>PDF</a></li></ul></div></div>
+<!-- main -->
+<main class="content quarto-banner-title-block" id="quarto-document-content">
+
+
+
+
+
+
+<p><a href="./pages/expose.html"><strong>Exposé öffnen</strong></a> · <a href="pages/expose.docx">Word-Datei herunterladen und bearbeiten</a></p>
+<p>Hier steht die Aufgabenstellung für deine Arbeit. Nach der ersten Begehung ergänzt du Bestandsbeschreibung, Flächenauswahl und Messplan. Die anderen Seiten unterstützen die Durchführung; sie ersetzen diese Entscheidungen nicht.</p>
+<table class="caption-top table">
 <thead>
 <tr class="header">
-<th>Spalte</th>
-<th>Bedeutung</th>
+<th>Du willst …</th>
+<th>Hier findest du …</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td><code>timestamp_utc</code></td>
-<td>Gemeinsamer Zeitpunkt nach dokumentierter Aggregation</td>
+<td>den Zusammenhang der Arbeiten sehen</td>
+<td><a href="./pages/expose.html#zusammenhang-der-arbeiten">Flowchart im Exposé</a></td>
 </tr>
 <tr class="even">
-<td><code>deployment_id</code></td>
-<td>Passender Bestands-Temperatureinsatz</td>
+<td>das Projekt einrichten</td>
+<td><a href="./pages/start.html">Startbefehl, Datenordner und QGIS-Datei</a></td>
 </tr>
 <tr class="odd">
-<td><code>variant</code></td>
-<td>Name der Waldvariante</td>
+<td>amtliche Daten beschaffen</td>
+<td><a href="./pages/daten.html">NRW-Kacheln ermitteln und herunterladen</a></td>
 </tr>
 <tr class="even">
-<td><code>observed_c</code></td>
-<td>Gemessene Lufttemperatur in °C</td>
+<td>Bäume, Flächen und Messpunkte aufnehmen</td>
+<td><a href="./pages/feldaufnahme.html">Vorlagen mit Spaltenerklärung</a></td>
 </tr>
 <tr class="odd">
-<td><code>simulated_c</code></td>
-<td>Simulierte Lufttemperatur in °C an passendem Ort und passender Höhe</td>
+<td>Messungen oder Modellwerte prüfen</td>
+<td><a href="./pages/auswertung.html">Ausführbare Prüfungen und Ergebnisdateien</a></td>
+</tr>
+<tr class="even">
+<td>einen Begriff oder Zusammenhang nachlesen</td>
+<td><a href="./pages/literatur.html">Literatur mit konkreten Fundstellen</a></td>
+</tr>
+<tr class="odd">
+<td>wissen, was bereits nutzbar ist</td>
+<td><a href="./pages/stand.html">Umsetzungsstand</a></td>
 </tr>
 </tbody>
 </table>
-<div class="sourceCode" id="cb2"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> scripts/kurs.py vergleichen</span></code></pre></div>
-<p>Der Befehl verwendet ausschließlich die Prüfzeitfenster und gemeinsame Stations-/Zeitpaare aller Varianten. Er schreibt <code>auswertung/temperaturfehler.csv</code> mit MAE, RMSE und Bias je Station/Variante. <code>protokolle/temperaturvergleich.json</code> nennt die Abdeckung und den gleich gewichteten Mittelwert der Stations-MAE.</p>
-<div class="callout callout-style-default callout-note no-icon callout-titled" title="Warum braucht die Tabelle schon zugeordnete Modellwerte?">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class='callout-icon no-icon'></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Hinweis</span>Warum braucht die Tabelle schon zugeordnete Modellwerte?
-</div>
-<div class='callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end'><i class='callout-toggle'></i></div>
-</div>
-<div id="callout-1" class="callout-1-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<p>Ein PALM-Rasterwert muss zuerst der Station, ihrer Höhe über dem lokalen Boden und der zeitlichen Mittelung zugeordnet werden. Potentielle Temperatur und Oberflächentemperatur sind keine Lufttemperaturmessung. Der standortspezifische NetCDF-Import ist noch nicht angeschlossen. Deshalb akzeptiert der Befehl ein ausdrücklich definiertes Austauschformat und behauptet keine automatische Mess-/Modellzuordnung.</p>
-</div>
-</div>
-</div>
-</section>
-<section id="als-und-random-forest" class="level2">
-<h2>ALS und Random Forest</h2>
-<div class="sourceCode" id="cb3"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> scripts/kurs.py geo</span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> scripts/kurs.py rf</span></code></pre></div>
-<p>Der aktuelle Adapter verarbeitet Punktreferenzen innerhalb eindeutig bestimmter ALS-Kronen. Referenzen außerhalb oder in mehreren Kronen werden mit einer Fehlermeldung zurückgewiesen. Die flächenhafte Klasse <code>offen_niedrig</code> ist damit noch nicht automatisiert.</p>
-<p>Die Betreuung richtet dafür die <a href="quellrepos.qmd">Quellstände</a> ein. <code>geo</code> benötigt tatsächliche ALS-Dateien und RGBI-Luftbilder. <code>rf</code> benötigt zusätzlich zugeordnete Feldreferenzen. Jeder Aufruf erzeugt einen eigenen Laufordner mit Konfiguration und Protokoll. Die Verfahren und der jeweilige Prüfstand stehen unter <a href="stand.qmd">Stand</a>; technische Funktionsproben sind keine Gütenachweise am Standort.</p>
-<div id="quarto-navigation-envelope" class="hidden">
-<p><span class="hidden quarto-markdown-envelope-contents" data-render-id="cXVhcnRvLWludC1zaWRlYmFyLXRpdGxl">Winterliches Bestandsklima</span> <span class="hidden quarto-markdown-envelope-contents" data-render-id="cXVhcnRvLWludC1uYXZiYXItdGl0bGU=">Winterliches Bestandsklima</span> <span class="hidden quarto-markdown-envelope-contents" data-render-id="cXVhcnRvLWludC1uZXh0">Quellrepos</span> <span class="hidden quarto-markdown-envelope-contents" data-render-id="cXVhcnRvLWludC1wcmV2">Feldaufnahme</span> <span class="hidden quarto-markdown-envelope-contents" data-render-id="cXVhcnRvLWludC1zaWRlYmFyOi9pbmRleC5odG1sU3RhcnQ=">Start</span> <span class="hidden quarto-markdown-envelope-contents" data-render-id="cXVhcnRvLWludC1zaWRlYmFyOi9wYWdlcy9leHBvc2UuaHRtbEV4cG9zw6k=">Exposé</span> <span class="hidden quarto-markdown-envelope-contents" data-render-id="cXVhcnRvLWludC1zaWRlYmFyOi9wYWdlcy9zdGFydC5odG1sUHJvamVrdC1laW5yaWNodGVu">Projekt einrichten</span> <span class="hidden quarto-markdown-envelope-contents" data-render-id="cXVhcnRvLWludC1zaWRlYmFyOi9wYWdlcy9kYXRlbi5odG1sRGF0ZW4=">Daten</span> <span class="hidden quarto-markdown-envelope-contents" data-render-id="cXVhcnRvLWludC1zaWRlYmFyOi9wYWdlcy9mZWxkYXVmbmFobWUuaHRtbEZlbGRhdWZuYWhtZQ==">Feldaufnahme</span> <span class="hidden quarto-markdown-envelope-contents" data-render-id="cXVhcnRvLWludC1zaWRlYmFyOi9wYWdlcy9hdXN3ZXJ0dW5nLmh0bWxBdXN3ZXJ0dW5n">Auswertung</span> <span class="hidden quarto-markdown-envelope-contents" data-render-id="cXVhcnRvLWludC1zaWRlYmFyOi9wYWdlcy9xdWVsbHJlcG9zLmh0bWxRdWVsbHJlcG9z">Quellrepos</span> <span class="hidden quarto-markdown-envelope-contents" data-render-id="cXVhcnRvLWludC1zaWRlYmFyOi9wYWdlcy9saXRlcmF0dXIuaHRtbExpdGVyYXR1cg==">Literatur</span> <span class="hidden quarto-markdown-envelope-contents" data-render-id="cXVhcnRvLWludC1zaWRlYmFyOi9wYWdlcy9zdGFuZC5odG1sU3RhbmQ=">Stand</span> <span class="hidden quarto-markdown-envelope-contents" data-render-id="cXVhcnRvLWJyZWFkY3J1bWJzLUF1c3dlcnR1bmc=">Auswertung</span></p>
-</div>
-<div id="quarto-meta-markdown" class="hidden">
-<p><span class="hidden quarto-markdown-envelope-contents" data-render-id="cXVhcnRvLW1ldGF0aXRsZQ==">Auswertung – Winterliches Bestandsklima</span> <span class="hidden quarto-markdown-envelope-contents" data-render-id="cXVhcnRvLXR3aXR0ZXJjYXJkdGl0bGU=">Auswertung – Winterliches Bestandsklima</span> <span class="hidden quarto-markdown-envelope-contents" data-render-id="cXVhcnRvLW9nY2FyZHRpdGxl">Auswertung – Winterliches Bestandsklima</span> <span class="hidden quarto-markdown-envelope-contents" data-render-id="cXVhcnRvLW1ldGFzaXRlbmFtZQ==">Winterliches Bestandsklima</span> <span class="hidden quarto-markdown-envelope-contents" data-render-id="cXVhcnRvLXR3aXR0ZXJjYXJkZGVzYw=="></span> <span class="hidden quarto-markdown-envelope-contents" data-render-id="cXVhcnRvLW9nY2FyZGRkZXNj"></span></p>
-</div>
-</section>
+<p>Die bearbeitbare Exposé-Quelle liegt in <code>pages/expose.qmd</code>. Die Word-Datei ist eine bearbeitbare Kopie. Wenn du das Exposé änderst, notiere Datum und Grund der Änderung; frühere Fassungen bleiben in Git erhalten.</p>
+
+
 
 </main> <!-- /main -->
-<script id = "quarto-html-after-body" type="application/javascript">
+<script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right
     if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
@@ -889,18 +827,16 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </script>
 <nav class="page-navigation">
   <div class="nav-page nav-page-previous">
-      <a  href="/pages/feldaufnahme.html" class="pagination-link" aria-label="Feldaufnahme">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Feldaufnahme</span>
-      </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a  href="/pages/quellrepos.html" class="pagination-link" aria-label="Quellrepos">
-        <span class="nav-page-text">Quellrepos</span> <i class="bi bi-arrow-right-short"></i>
+      <a href="./pages/expose.html" class="pagination-link" aria-label="Exposé">
+        <span class="nav-page-text">Exposé</span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>
 </div> <!-- /content -->
 
-</body>
 
-</html>
+
+
+</body></html>
