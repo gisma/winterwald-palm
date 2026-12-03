@@ -1,0 +1,34 @@
+---
+title: "Quellrepos"
+---
+
+
+Diese Seite richtet sich an die Betreuung. Der Kandidat muss keine Quellrepos zusammenführen oder ihre Skripte von Hand ändern.
+
+| Quelle | Verwendung |
+|---|---|
+| `tls-tree-climate` | ALS-/TLS-Strukturverfahren; ausgewählte Funktionen werden aus dem festgelegten Quellstand geladen |
+| `envimetR` | RF-Vorgehen mit räumlicher Prüfung und Merkmalsauswahl; neuer parametrisierter Kursaufruf statt Ausführung des alten Kontrollskripts |
+| `klimacheck-main` | Standortpaket und gemeinsamer PALM-Export einschließlich aufgelöster Kronenvolumen |
+| `metashape-qc-engine` | Optionaler Eingang für eigene UAV-Aufnahmen; amtliche Orthophotos benötigen diesen Herstellungsschritt nicht |
+
+MetashapeTools ist kein Bestandteil des neuen Standardwegs. Die LiDAR-Verarbeitung aus envimetR wird nicht übernommen.
+
+## Quellstände festhalten
+
+`config/local.json` enthält die lokalen Checkout-Pfade. Sie ist nicht versioniert. Die [Beispieldatei](../config/local.example.json) zeigt ihre Struktur. `start` setzt zunächst die auf diesem Rechner vorhandenen Namen unter `~/dev` ein.
+
+```bash
+python3 scripts/kurs.py quellen-pruefen --lock --snapshot
+python3 scripts/kurs.py quellen-pruefen
+```
+
+Der erste Aufruf schreibt `upstream.lock.json` und sichert die ausgewählten Quelldateien im externen Datenordner. Er ist eine bewusste Betreuungsaufgabe. Der zweite vergleicht den aktuellen Stand. Bei Abweichungen bricht die Verarbeitung ab, bis die Änderung geprüft und ein neuer Stand festgelegt wurde.
+
+Ein Commit allein reicht beim TLS-Checkout nicht: Dort liegen relevante lokale, noch nicht veröffentlichte Ergänzungen. Das Manifest enthält deshalb zusätzlich Dateiprüfsummen und den Hinweis auf lokale Änderungen. Die Sicherung bewahrt diese Dateien auf. Sie ist kein veröffentlichter Upstream-Release. Vor einer Weitergabe werden die benötigten Änderungen als nachvollziehbarer Quellstand bereitgestellt; die Lizenzen bleiben erhalten.
+
+## Verarbeitung anbinden
+
+Die bisherigen Hungert-Skripte erwarten projektspezifische Dateien und historische Pflanzen-IDs. Sie werden nicht unverändert als allgemeiner Standortworkflow ausgeführt. Der Kursadapter verwendet einzelne geeignete TLS-Funktionen; weitere Schnittstellen werden am Standortprodukt geprüft. Die neuen Aufrufe ändern keine Quellrepos.
+
+Für den PALM-Export wird der aktuelle KlimaCheck-Vertrag verwendet: Gelände und Boden, Schichtdicke sowie `kronen_lad.tif` und optional `kronen_bad.tif`. Der Kurs schreibt keinen zweiten PALM-Treiber. Winterliche LAD/BAD und Antrieb müssen vor dem ersten physikalischen Vergleich fachlich festgelegt werden. Diese Standortanbindung ist noch offen.

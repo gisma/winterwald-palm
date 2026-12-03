@@ -1,0 +1,49 @@
+---
+title: "Auswertung"
+---
+
+
+## Sensoren vergleichen
+
+Für diesen Befehl sind mindestens zwei Temperatureinsätze mit `role=vergleich`, `variable=air_temperature` und `unit=degC` nötig. Die tatsächlichen Vergleichsbedingungen werden mit dem Geräteplan festgelegt. Die Auswertung setzt gemeinsame Zeitpunkte, gleiche Aufzeichnungsintervalle und gleiche Zeitunterstützung voraus.
+
+```bash
+python3 scripts/kurs.py sensorvergleich
+```
+
+Ergebnis: `auswertung/sensorvergleich.csv`. Pro Einsatz stehen dort Anzahl gemeinsamer Werte, mittlere Differenz und mittlere absolute Differenz zum Gruppenmedian. Der Bericht in `protokolle/sensorvergleich.json` nennt die Eingabeprüfsummen. Eine Differenz zum Gruppenmedian ist **keine Kalibrierung gegen ein Referenzthermometer**. Der Befehl ändert keine Messwerte.
+
+## Lufttemperatur aus Messung und Modell vergleichen
+
+Trage die Zeitfenster in `feld/zeitfenster.csv` ein. [Vorlage](../templates/zeitfenster.csv). `role` ist `entwicklung` oder `pruefung`; `start_utc` ist eingeschlossen, `end_utc` ausgeschlossen. Überlappende Fenster werden zurückgewiesen.
+
+Die Tabelle `auswertung/vergleich.csv` verbindet bereits zugeordnete Mess- und Modellwerte. [Vorlage](../templates/vergleich.csv).
+
+| Spalte | Bedeutung |
+|---|---|
+| `timestamp_utc` | Gemeinsamer Zeitpunkt nach dokumentierter Aggregation |
+| `deployment_id` | Passender Bestands-Temperatureinsatz |
+| `variant` | Name der Waldvariante |
+| `observed_c` | Gemessene Lufttemperatur in °C |
+| `simulated_c` | Simulierte Lufttemperatur in °C an passendem Ort und passender Höhe |
+
+```bash
+python3 scripts/kurs.py vergleichen
+```
+
+Der Befehl verwendet ausschließlich die Prüfzeitfenster und gemeinsame Stations-/Zeitpaare aller Varianten. Er schreibt `auswertung/temperaturfehler.csv` mit MAE, RMSE und Bias je Station/Variante. `protokolle/temperaturvergleich.json` nennt die Abdeckung und den gleich gewichteten Mittelwert der Stations-MAE.
+
+<details><summary>Warum braucht die Tabelle schon zugeordnete Modellwerte?</summary>
+
+Ein PALM-Rasterwert muss zuerst der Station, ihrer Höhe über dem lokalen Boden und der zeitlichen Mittelung zugeordnet werden. Potentielle Temperatur und Oberflächentemperatur sind keine Lufttemperaturmessung. Der standortspezifische NetCDF-Import ist noch nicht angeschlossen. Deshalb akzeptiert der Befehl ein ausdrücklich definiertes Austauschformat und behauptet keine automatische Mess-/Modellzuordnung.
+
+</details>
+
+## ALS und Random Forest
+
+```bash
+python3 scripts/kurs.py geo
+python3 scripts/kurs.py rf
+```
+
+Die Betreuung richtet dafür die [Quellstände](quellrepos.qmd) ein. `geo` benötigt tatsächliche ALS-Dateien und RGBI-Luftbilder. `rf` benötigt zusätzlich zugeordnete Feldreferenzen. Jeder Aufruf erzeugt einen eigenen Laufordner mit Konfiguration und Protokoll. Die Verfahren und der jeweilige Prüfstand stehen unter [Stand](stand.qmd); technische Funktionsproben sind keine Gütenachweise am Standort.

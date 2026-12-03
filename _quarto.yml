@@ -1,0 +1,61 @@
+project:
+  type: website
+  output-dir: docs
+  render:
+    - index.qmd
+    - pages/*.qmd
+  resources:
+    - assets/*.svg
+    - assets/*.png
+    - templates/**
+    - config/site.json
+    - config/local.example.json
+    - references.bib
+    - downloads/**
+lang: de
+bibliography: references.bib
+website:
+  title: "Winterliches Bestandsklima"
+  page-navigation: true
+  bread-crumbs: false
+  search:
+    location: sidebar
+    type: textbox
+  sidebar:
+    style: docked
+    pinned: true
+    contents:
+    - href: index.qmd
+      text: "Start"
+    - href: pages/expose.qmd
+      text: "Exposé"
+    - href: pages/start.qmd
+      text: "Projekt einrichten"
+    - href: pages/daten.qmd
+      text: "Daten"
+    - href: pages/feldaufnahme.qmd
+      text: "Feldaufnahme"
+    - href: pages/auswertung.qmd
+      text: "Auswertung"
+    - href: pages/quellrepos.qmd
+      text: "Quellrepos"
+    - href: pages/literatur.qmd
+      text: "Literatur"
+    - href: pages/stand.qmd
+      text: "Stand"
+format:
+  html:
+    theme:
+      light: cerulean
+      dark: lumen
+    css: css/styles.css
+    toc: true
+    toc-title: Inhalt
+    code-copy: true
+    code-overflow: wrap
+    link-external-newwindow: true
+    title-block-banner: true
+    include-after-body: css/pdf-link.html
+execute:
+  eval: false
+  echo: true

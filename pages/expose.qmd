@@ -1,0 +1,70 @@
+---
+title: "Exposé"
+---
+
+
+**Winterliches Bestandsklima in einem Siefen**  
+PALM-Sensitivitätsstudie im Bergischen Land mit amtlichen Luftbild- und ALS-Daten und eigenen Feldmessungen  
+**Aufgabenstellung: Chris Reudenbach · Arbeitsfassung 0.2 · 03.12.2026**
+
+Dieses Exposé ist dein Arbeitsdokument. Ergänze nach der ersten Begehung die Bestandsbeschreibung und deinen Aufnahmeplan. Halte spätere Änderungen an Frage, Flächenauswahl und Auswertung mit Datum und Begründung fest. Die aktuelle Fassung und frühere Fassungen bleiben nachvollziehbar.
+
+## Fragestellung
+
+Wie empfindlich ist das simulierte Wintermikroklima im Bestand gegenüber der Baumparametrisierung? Verbessert eine aus amtlichen ALS- und Luftbilddaten abgeleitete und im Gelände geprüfte Waldstruktur die Simulation der bodennahen Lufttemperatur gegenüber einer vereinfachten Säulendarstellung?
+
+Die Arbeit untersucht einen Winterwald der Mittelbreiten. Im Mittelpunkt stehen Kronenstruktur und immergrüne Nadelbäume sowie die Wirkung unbelaubter Laubkronen auf Strahlung und Wind. Gelände und Waldrand werden berücksichtigt, damit Unterschiede nicht vorschnell der Baumdarstellung zugeschrieben werden. Saisonale Befunde und die Bedeutung der Topographie liefern dafür einen fachlichen Ausgangspunkt [@zellweger2019].
+
+## Untersuchungsgebiet
+
+Der Bestand liegt bei **50.836765° N / 7.361051° E**, zwischen landwirtschaftlichen Flächen und der Bebauung Am Kirschbaum. Die Koordinate bezeichnet den Mittelpunkt aus der Kartenansicht, keinen eingemessenen Messpunkt. Du legst die Waldgrenze, den für die Arbeit geeigneten Ausschnitt und die Messflächen anhand des amtlichen Luftbilds und deiner Begehung fest.
+
+![Luftbildausschnitt zur Standortorientierung. [Amtliche Luftbilder im NRW-Open-Data-Portal](https://www.opengeodata.nrw.de/produkte/geobasis/lusat/akt/dop/).](../assets/standort-luftbild.png)
+
+## Hypothese
+
+Eine räumlich differenzierte Baumdarstellung verringert den mittleren absoluten Fehler der bodennahen Lufttemperatur im Bestand gegenüber `simple-1d`. Der stärkste Unterschied wird unter dichtem immergrünem Nadelbestand erwartet.
+
+Ob die dafür nötigen Vergleichsflächen vorhanden und ausreichend vergleichbar sind, klärst du im Gelände. Fehlen geeignete Laub- oder Nadelbereiche, passt du den Vergleich begründet an. Die Hypothese darf sich als falsch erweisen. Nachträglich ausgewählte günstige Stationen oder Zeitfenster ersetzen keine Prüfung.
+
+## Zusammenhang der Arbeiten
+
+![Feldaufnahme, Messnetz, Klassifikation und Modellvergleich. Die gestrichelten Verbindungen zeigen, wo Ergebnisse zu einer gezielten Überarbeitung führen können.](../assets/flowchart.png)
+
+[Flowchart als SVG](../assets/flowchart.svg)
+
+## Vorgehen
+
+**1. Bestand erkunden und die Untersuchung planen.** Gleiche Luftbild und vorläufige Strukturkarten mit dem Gelände ab. Erfasse Bestandsgrenzen, Phänologie, Nadel-/Laubbereiche, Lücken und mögliche Messflächen. Prüfe Hanglage, Geländeposition und Randnähe. Aus dieser Aufnahme entsteht dein erster begründeter Plan für Messnetz und Referenzbäume.
+
+**2. Messung und Aufnahme erproben.** Teste die verfügbaren Geräte und die Zuordnung aufgenommener Bäume zu den Bild-/ALS-Kronen. Kläre, ob Einzelkronen oder Bestandssegmente als Referenzen geeignet sind. Lege danach Messhöhen, Bodentiefen, Zeitbezug und Messintervalle fest. Sensoren und Loggerformat stehen noch nicht fest; die technische Anleitung wird dafür konkretisiert, sobald sie bekannt sind.
+
+**3. Messnetz betreiben und Referenzen aufnehmen.** Wähle gleich große Vergleichsflächen anhand von Kronenhöhe (P95), Deckung und vertikaler Rücklaufverteilung. Berücksichtige niedrige, mittlere und hohe Deckung sowie Nadel- und Laubbereiche, soweit sie tatsächlich vertreten sind. Vergleiche möglichst ähnliche Hanglagen. Messe die Positionen ein und dokumentiere die Messhöhen und -tiefen.
+
+Die Freifläche dient als Wetterreferenz. Im Bestand erfasst du Lufttemperatur, Luftfeuchte, Windrichtung, Windgeschwindigkeit, Bodenfeuchte und elektrische Leitfähigkeit entsprechend dem mit der Betreuung abgestimmten Geräte- und Stationsplan. Das Messnetz beginnt nach der Erprobung und läuft parallel zur weiteren Datenverarbeitung. Kontrollbesuche und Ausfälle gehören zur Dokumentation.
+
+Nimm typische Bäume beziehungsweise Referenzflächen je Zielklasse und über verschiedene Größen und Teilflächen verteilt auf. Ordne sie den Bild-/ALS-Segmenten zu. Halte räumlich getrennte Einheiten für die Prüfung zurück. Viele Pixel einer Krone sind keine unabhängigen Referenzbäume [@meyer2018].
+
+**4. Waldstruktur und Klassifikation prüfen.** Nutze die vorbereiteten Verfahren für Strukturableitung und Random Forest. Beginne mit immergrünem Nadelbestand, sommergrünem Laubbestand und offener/niedriger Vegetation. Unklare Mischungen werden als unsicher geführt. Baumarten sind eine Erweiterung, wenn Referenzen und Daten sie tragen. Unsichere Kartenbereiche können gezielte Nachaufnahmen auslösen. Notiere jeweils die Frage, die du damit klären willst, und welche Auswertung sich anschließend geändert hat.
+
+**5. Baumdarstellungen in PALM vergleichen.** Der Basisvergleich umfasst `simple-1d` und `als-3d`; `huellen-3d` und `palm_baeume` können anschließend ergänzt werden. Gelände, Gitter, Boden, Wetterantrieb, Initialisierung und Auswertungspunkte bleiben gleich. Prüfe die integrierte Blattfläche: Verändert sie sich gleichzeitig mit der räumlichen Struktur, sind beide Einflüsse zu benennen. Untersuche wenige begründete LAD-Stufen an einem Entwicklungszeitraum und lege die Auswahl vor der abschließenden Prüfung fest [@heldens2020].
+
+ALS-Rückläufe an Holz und Blättern sind keine direkt gemessene LAD. Die winterliche Zuordnung von Struktur zu LAD und gegebenenfalls BAD bleibt eine fachliche Annahme mit Herkunft und Unsicherheit. Eigene UAV-Aufnahmen können über metashape-qc-engine ergänzt werden, falls die amtlichen Daten für die Frage nicht ausreichen.
+
+**6. Modellgüte unabhängig prüfen.** Vergleiche Tagesgänge und MAE der Lufttemperatur je Bestandsmesspunkt an einem getrennten Messzeitraum. Verwende dieselben gültigen Stations-/Zeitpaare für alle Varianten. Prüfe Messhöhe über lokalem Boden, Zeitaggregation und die verwendete Temperaturgröße. Bias, Abdeckung, Feuchte, Wind und Bodendaten helfen bei der Einordnung. Fasse Stationsfehler erst nach dem Einzelvergleich mit gleicher Gewichtung zusammen. Zeitpunkte desselben Sensors sind keine unabhängigen Bestandswiederholungen.
+
+## Raum für Überarbeitung
+
+Unklare Klassifikationen führen zurück zur Referenzaufnahme. Auffällige Temperaturverläufe führen zunächst zur Prüfung von Gerät, Zeit, Höhe, Lage und Modelleingaben. Erst danach wird eine fachliche Erklärung oder andere Parametrisierung untersucht. Diese Wiederholungen sind Teil der Arbeit.
+
+Für die abschließende Güteprüfung bleiben Referenzen und Messzeitraum ungenutzt. Sobald ihre Ergebnisse zur Anpassung eines Modells verwendet werden, zählen sie zu den Entwicklungsdaten. Jede solche Änderung wird festgehalten; eine neue unabhängige Prüfung benötigt ungenutzte Daten.
+
+## Umfang und Ergebnis
+
+Du verantwortest Feldaufnahme, Messnetz, Untersuchungsplanung, begründete Änderungen und Interpretation. Die Betreuung stellt Datenzugriff, funktionierende Verarbeitung und die technische PALM-Anbindung bereit. Anzahl und Dauer der Messungen werden nach Gerätebestand und Pilotaufnahme festgelegt, nicht aus diesem Exposé abgeleitet.
+
+Zur Arbeit gehören Bestandskarte und Flächenauswahl, eingemessene Referenzen und Stationen, dokumentierte Messdaten, geprüfte Klassifikation, vergleichbare Wald-/PALM-Varianten und die Bewertung der Hypothese. Beschreibe auch, was am Standort ungeklärt bleibt.
+
+## Literatur und technische Hilfe
+
+Die [Literaturseite](literatur.qmd) nennt den deutschen Einstieg und die Fachstudien mit ihrem jeweiligen Nutzen. [Feldaufnahme](feldaufnahme.qmd), [Daten](daten.qmd), [Auswertung](auswertung.qmd) und [Quellrepos](quellrepos.qmd) enthalten die Dateien und Befehle dazu. Der [Stand](stand.qmd) zeigt, welche Hilfen bereits funktionieren und welche Standortdaten noch fehlen.

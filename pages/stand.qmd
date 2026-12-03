@@ -1,0 +1,26 @@
+---
+title: "Stand"
+---
+
+
+Stand: 03.12.2026. Reale Messdaten, eine abgeschlossene Klassifikation und PALM-Ergebnisse liegen für dieses Kursrepo noch nicht vor.
+
+| Bestandteil | Stand |
+|---|---|
+| Exposé | Neue Arbeitsfassung; Feldarbeit und begründete Überarbeitungen sind Bestandteil der Untersuchung |
+| Literatur | BibTeX-Datei mit deutschen Einstiegen, Messnetz-/Datengrundlagen und Fachstudien |
+| Abbildungen | Standortausschnitt, Flowchart im Exposé, Struktur-/Strahlungsschema, Daten-/Modellübersicht |
+| Projektstart | Legt Datenordner, leere Feldtabellen und ein QGIS-Projekt mit Orientierungspunkt an |
+| NRW-Datenbezug | Kachelauswahl und Katalogauflösung implementiert; echter Download in dieser Sitzung wegen fehlenden Netzwerkzugriffs nicht ausgeführt |
+| Feldprüfung | IDs, Rollen, Koordinaten, Zeitfenster und Stations-/Messbezüge |
+| Sensorvergleich | Gemeinsame Zeitpunkte, Differenzen zum Gruppenmedian; noch kein gerätespezifischer Import |
+| Temperaturvergleich | MAE/RMSE/Bias mit gemeinsamen Paaren im Prüfzeitraum |
+| Quellstände | Commit und Dateiprüfsummen; lokale Änderungen werden erfasst und können extern gesichert werden |
+| ALS/RF | Neuer R-Adapter; Prüfstand steht zusätzlich im technischen Prüfbericht |
+| PALM | Bestehender KlimaCheck-Export ist vorgesehen; Standortpaket, Winterparameter, Antrieb und Solververgleich noch anzuschließen |
+
+## Für den realen Standort fehlen
+
+Amtliche Kacheln einschließlich Aufnahmeangaben; bestätigte Waldgrenze und Aufnahmeplan; Geräte-/Loggerangaben; eigene Referenzen und Messreihen; festgelegte Winterparameter und unabhängiger Prüfzeitraum. Diese Angaben werden nicht mit erfundenen Daten aufgefüllt.
+
+Die technischen Tests verwenden ausdrücklich synthetische Daten. Sie prüfen Rechen- und Datenlogik, nicht die Modellgüte im Wald. Der Prüfbericht wird nach den ausführbaren Prüfungen ergänzt.

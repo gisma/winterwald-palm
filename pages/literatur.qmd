@@ -1,0 +1,37 @@
+---
+title: "Literatur"
+---
+
+
+## Deutsch: Waldstruktur und Winterklima
+
+**Biodiversitäts-Exploratorien: Strukturvielfalt und Mikroklima.** Der direkteste Einstieg in die Verbindung von Waldaufnahme, Laserscanning und Temperatur. Die Zusammenfassung behandelt Struktur und tägliche Temperaturschwankung; ihr Untersuchungsbezug ist die Vegetationsperiode. Für diese Arbeit hilft sie bei der Wahl der Strukturmerkmale, liefert aber keine Winterparametrisierung. [Quelle öffnen](https://www.biodiversity-exploratories.de/de/praxis-wissen/wald-wissen/kurzgefasst/detail/strukturvielfalt-und-mikroklima-wie-beeinflusst-die-waldbewirtschaftung-die-waldinnentemperatur/) [@exploratorien].
+
+**SLF: Messungen innerhalb des Waldes.** Fachlicher Einstieg für die winterliche Strahlung: räumliche Unterschiede unter Kronen, Einfluss der Sonnenposition sowie die Verbindung von Strukturaufnahmen und Messungen. Der Schnee ist hier Forschungsgegenstand; die dargestellten Messaufbauten sind keine Geräteanforderung für unsere Studie. [Quelle öffnen](https://www.slf.ch/de/schnee/schnee-als-wasserressource/schnee-im-wald/messungen-innerhalb-des-waldes/) [@slf].
+
+**WSL: Baumkronen schützen Waldlebewesen vor Klimaerwärmung.** Kurzer Einstieg in den Unterschied zwischen Freiland- und Waldtemperatur. Geeignet zur Orientierung; für die saisonale Begründung anschließend Zellweger et al. lesen. [Quelle öffnen](https://www.wsl.ch/de/news/baumkronen-schuetzen-waldlebewesen-vor-klimaerwaermung/) [@wsl2020].
+
+## Deutsch: Messnetz und Daten
+
+**GEO-NET/RVR: Leitfaden für den Aufbau eines regionalen Klimamessnetzes (2023).** Konkret relevant sind Abschnitt 3.2 zur Sensorik, 3.3 zur Kalibrierung, 3.4 zu Standortwahl und Stationsmetadaten sowie 3.6 zu Datenmanagement und Prüfung. Die Nummern beziehen sich auf die Kapitel; PDF-Seite und gedruckte Seitenzahl unterscheiden sich. Der Leitfaden behandelt ein regionales Messnetz, keine fertige Waldversuchsanordnung. [PDF öffnen](https://www.rvr.ruhr/fileadmin/user_upload/01_RVR_Home/02_Themen/Umwelt_Oekologie/Klima/Dokumente/RVR_Leitfaden_Stadtklimamessnetze_rev01.pdf) [@rvr2023].
+
+**Geobasis NRW: Orthophotos und 3D-Messdaten.** Das sind die maßgeblichen Produktbeschreibungen für Datenbezug, Formate und Aktualität. Die Nutzerinformation von 2020 erläutert historische LAS-Klassen und Rücklaufattribute; ihre Angaben müssen zum gelieferten Datenstand passen [@nrwdop; @nrwals; @nrwklassen]. Die direkten Downloadverzeichnisse stehen unter [Daten](daten.qmd).
+
+**Ergänzend:** Das FVA-Handbuch *Kur- und Heilwälder* enthält ab PDF-Seite 42 eine deutschsprachige Einordnung des Waldklimas. Es ist wegen seines breiteren Gesundheitsbezugs hier eine Ergänzung, kein methodischer Haupttext [@fva2026]. Die Thünen-Seite *Bestandesklima* zeigt einen institutionellen Messkontext; ihr direkter Abruf war bei der Zusammenstellung nicht erfolgreich [@thuenen].
+
+## Fachstudien für die Auswertung
+
+| Studie | Verwendung in dieser Arbeit | Grenze |
+|---|---|---|
+| Zellweger et al. (2019) [@zellweger2019] | Saisonale Temperaturunterschiede und Rolle von Kronen/Gelände | Keine Standortkalibrierung für diesen Siefen |
+| Vandewiele et al. (2023) [@vandewiele2023] | Verbindung von ALS-Struktur und Mikroklimamustern | Untersucht Sommerbedingungen |
+| Meyer et al. (2018) [@meyer2018] | Räumliche Prüfung und Merkmalsauswahl beim RF | Keine fertige Baumartenklassifikation |
+| Heldens et al. (2020) [@heldens2020] | PALM-Geodaten, Eingaben und Datenaufbereitung | Für die Ausführung zählt zusätzlich der verwendete Softwarestand |
+| Wanner et al. (2022) [@wanner2022] | Einfluss der unteren Randbedingungen und aufgelöster Kronen in LES | Keine Validierung winterlicher Bestandslufttemperatur |
+
+Die vollständigen Angaben liegen in [references.bib](../references.bib). Titel, DOI und institutionelle Herkunft wurden am 03.12.2026 geprüft; beim Thünen-Eintrag ist die eingeschränkte Abrufprüfung vermerkt. Es werden keine fremden PDFs ins Kursrepo kopiert.
+
+## Literaturverzeichnis
+
+::: {#refs}
+:::

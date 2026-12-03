@@ -1,0 +1,20 @@
+---
+title: "Winterliches Bestandsklima in einem Siefen"
+subtitle: "Exposé und technische Unterstützung"
+---
+
+[**Exposé öffnen**](pages/expose.qmd) · [Word-Datei herunterladen und bearbeiten](downloads/expose.docx)
+
+Hier steht die Aufgabenstellung für deine Arbeit. Nach der ersten Begehung ergänzt du Bestandsbeschreibung, Flächenauswahl und Messplan. Die anderen Seiten unterstützen die Durchführung; sie ersetzen diese Entscheidungen nicht.
+
+| Du willst … | Hier findest du … |
+|---|---|
+| den Zusammenhang der Arbeiten sehen | [Flowchart im Exposé](pages/expose.qmd#zusammenhang-der-arbeiten) |
+| das Projekt einrichten | [Startbefehl, Datenordner und QGIS-Datei](pages/start.qmd) |
+| amtliche Daten beschaffen | [NRW-Kacheln ermitteln und herunterladen](pages/daten.qmd) |
+| Bäume, Flächen und Messpunkte aufnehmen | [Vorlagen mit Spaltenerklärung](pages/feldaufnahme.qmd) |
+| Messungen oder Modellwerte prüfen | [Ausführbare Prüfungen und Ergebnisdateien](pages/auswertung.qmd) |
+| einen Begriff oder Zusammenhang nachlesen | [Literatur mit konkreten Fundstellen](pages/literatur.qmd) |
+| wissen, was bereits nutzbar ist | [Umsetzungsstand](pages/stand.qmd) |
+
+Die bearbeitbare Exposé-Quelle liegt in `pages/expose.qmd`. Die Word-Datei ist eine bearbeitbare Kopie. Wenn du das Exposé änderst, notiere Datum und Grund der Änderung; frühere Fassungen bleiben in Git erhalten.

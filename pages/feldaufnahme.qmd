@@ -1,0 +1,81 @@
+---
+title: "Feldaufnahme"
+---
+
+
+Die Feldtabellen werden beim [Projektstart](start.qmd) im Datenordner angelegt. Du kannst sie in einer Tabellenkalkulation öffnen. Speichere sie als **UTF-8-CSV mit Komma als Trennzeichen**; Dezimalzahlen verwenden einen Punkt. Die verlinkten Dateien sind leere Vorlagen zum Herunterladen, keine Aufnahmedaten.
+
+## Bäume und Flächen
+
+[referenzen.csv herunterladen](../templates/referenzen.csv)
+
+| Spalte | Was du einträgst |
+|---|---|
+| `reference_id` | Eindeutige Aufnahme-ID, z. B. `R001` |
+| `unit_id` | Baum oder räumliche Einheit, z. B. `B017`; bei erneutem Besuch unverändert |
+| `class` | `nadel_immergruen`, `laub_sommergruen` oder `offen_niedrig` |
+| `role` | `entwicklung` oder `pruefung`; nach vereinbartem Referenzplan |
+| `block_id` | Räumliche Gruppe aus dem Aufnahmeplan; derselbe Block bleibt in derselben Rolle |
+| `easting`, `northing` | Eingemessene Koordinaten in EPSG:25832, in Metern |
+| `position_uncertainty_m` | Geschätzte/ermittelte Positionsunsicherheit des verwendeten Verfahrens |
+| `date` | Aufnahmedatum als `JJJJ-MM-TT` |
+| `phenology` | Beobachteter Belaubungszustand |
+| `confidence`, `basis` | Sicherheit der Ansprache und worauf sie beruht |
+| `photo_id` | Dateiname oder eindeutige ID des zugehörigen Fotos |
+
+<details><summary>Warum Baum-ID, Aufnahme-ID und räumlicher Block?</summary>
+
+Die Baum-ID verbindet wiederholte Besuche. Die Aufnahme-ID unterscheidet die einzelnen Beobachtungen. Der räumliche Block verhindert, dass eng benachbarte Referenzen beim RF-Training und seiner Prüfung als unabhängig behandelt werden. Welche Flächen zu einem Block gehören, wird im Aufnahmeplan festgelegt. Das Skript erkennt geteilte IDs, kann aber keine fachlich richtige räumliche Abgrenzung feststellen.
+
+Bei unsicherer Ansprache erzwingst du keine Klasse: Halte die Beobachtung zunächst in [begehungen.csv](../templates/begehungen.csv) fest. Solche Einträge werden erst nach Klärung zu Trainingsreferenzen.
+
+</details>
+
+## Stationen und Sensoren
+
+[stationen.csv herunterladen](../templates/stationen.csv)
+
+Eine Zeile beschreibt **einen Geräteeinsatz für eine Messgröße an einer Position**. Wenn ein Sensor versetzt wird, erhält der neue Einsatz eine neue `deployment_id`. `station_id` bezeichnet den Ort, `sensor_id` das Gerät. So bleiben Gerätewechsel nachvollziehbar.
+
+| Spalten | Eintrag |
+|---|---|
+| `deployment_id`, `station_id`, `sensor_id` | Eindeutige Einsatz-, Orts- und Gerätekennung |
+| `variable`, `unit` | Für den Temperaturvergleich: `air_temperature`, `degC`; übrige Messgrößen nach Geräteplan |
+| `easting`, `northing` | Koordinaten in EPSG:25832 |
+| `height_agl_m` **oder** `depth_m` | Höhe über lokalem Boden oder Tiefe; jeweils nur eine Spalte befüllen |
+| `start_utc`, `end_utc` | Beginn und optional Ende mit UTC-Versatz, z. B. `2027-01-05T10:00:00Z`; dies ist nur ein Formatbeispiel |
+| `role` | `bestand`, `freiflaeche` oder `vergleich` |
+| `shield` | Tatsächlich verwendeter Strahlungsschutz |
+| `time_support` | `instant`, `interval_start`, `interval_center` oder `interval_end` |
+| `interval_seconds` | Aufzeichnungsintervall in Sekunden |
+| `terrain_position` | Dokumentierte Geländeposition am Messort |
+
+<details><summary>Wozu wird die Zeitunterstützung gebraucht?</summary>
+
+Der Zeitstempel kann einen Momentanwert oder ein Zeitintervall bezeichnen. Eine Temperatur um 12:00 Uhr ist nicht automatisch mit einem Stundenmittel von 11:00 bis 12:00 Uhr vergleichbar. Die Tabelle hält die Bedeutung des Loggerexports fest. Die Auswertung harmonisiert diese Unterschiede nicht stillschweigend.
+
+</details>
+
+## Messdateien übernehmen
+
+Bewahre Loggerexporte in `messung/raw/` auf. Die importierte Tabelle liegt in `messung/import/messungen.csv`. [Vorlage](../templates/messungen.csv).
+
+`timestamp_utc` enthält den Zeitstempel mit UTC-Versatz, `deployment_id` den Einsatz, `value` den Zahlenwert, `qc` eines von `ok`, `verdacht`, `verworfen` und `source_file` den Rohdateinamen. Es wird nichts automatisch korrigiert. Der gerätespezifische Import ist noch offen, weil Sensoren und Loggerformat bisher nicht bekannt sind.
+
+## Aufnahmen prüfen und Änderungen festhalten
+
+```bash
+python3 scripts/kurs.py feld-pruefen
+```
+
+Fehler nennt der Befehl mit Datei und Zeile. Der vollständige Bericht liegt in `protokolle/feldpruefung.json`. Er prüft beispielsweise doppelte IDs, Koordinaten, fehlende Zeitbezüge, vermischte Referenzrollen und Messungen außerhalb ihrer Einsatzzeit. Er bestätigt keine richtige Baumansprache.
+
+Für Begehungen: [begehungen.csv](../templates/begehungen.csv). Für Entscheidungen nach einer Auswertung: [forschungslogbuch.csv](../templates/forschungslogbuch.csv). Hier notierst du Beobachtung, Frage, Entscheidung, betroffenen Datenstand und die nächste Prüfung. Es gibt keine vorgeschriebene Zahl künstlich zu erzeugender Fragen.
+
+<details><summary>Welche räumlichen Unterschiede soll die Aufnahme erfassen?</summary>
+
+![Schematischer Schnitt durch einen Siefen mit immergrünen und unbelaubten Kronen. Der Schnitt zeigt mögliche Zusammenhänge, keine vermessene Topographie des Standorts.](../assets/siefen-schnitt.png)
+
+Die tatsächliche Hanglage und die Vegetationsklassen erfasst du im Bestand. Der Schnitt begründet keine konkrete Station und keine bereits nachgewiesene Kaltluftströmung.
+
+</details>

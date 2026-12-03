@@ -1,0 +1,55 @@
+---
+title: "Daten"
+---
+
+
+## NRW-Luftbild und ALS beschaffen
+
+Der Beschaffungsausschnitt umfasst den Orientierungspunkt und seine Umgebung. Die aktuelle Vorgabe benötigt die 1-km-Kacheln **384/5632 und 384/5633**. Der Befehl berechnet die Auswahl aus der Standortkonfiguration und löst die Dateiadressen im amtlichen Katalog auf. Er rät kein Befliegungsjahr.
+
+```bash
+python3 scripts/kurs.py nrw-plan --online
+python3 scripts/kurs.py nrw-download
+```
+
+`nrw-plan` erzeugt `basis/metadaten/nrw-plan.json`. Kontrolliere dort die gefundenen Produkte. `nrw-download` lädt anschließend die Dateien in `basis/raw/als` und `basis/raw/dop`. Bereits heruntergeladene Dateien werden anhand ihrer Prüfsumme geprüft und nicht erneut geladen. Dateigrößen können erheblich sein.
+
+<details><summary>Warum diese beiden Datenprodukte?</summary>
+
+**RGBI-Orthophoto:** räumlich entzerrtes Luftbild mit Rot, Grün, Blau und Nahinfrarot. Es liefert die Bildmerkmale für die Vegetationsklassifikation. NRW beschreibt 10 cm Bodenauflösung und komprimierte JPEG2000-Dateien [@nrwdop]. [Amtlicher DOP-Katalog](https://www.opengeodata.nrw.de/produkte/geobasis/lusat/akt/dop/dop_jp2_f10/).
+
+**ALS-Punktwolke:** Laserrückläufe mit Position, Höhe und weiteren Attributen im LAZ-Format. Sie liefert Gelände und Waldstruktur. Ein fertiges Oberflächenraster enthält die vertikale Rücklaufverteilung nicht mehr. Die tatsächlich vorhandenen Klassen und Rücklaufattribute werden pro Lieferung geprüft [@nrwals; @nrwklassen]. [Amtlicher ALS-Katalog](https://www.opengeodata.nrw.de/produkte/geobasis/hm/3dm_l_las/3dm_l_las/).
+
+Aufnahmezeit und Belaubung können voneinander und von deiner Feldaufnahme abweichen. Die Jahreszahl im Dateinamen oder das Veröffentlichungsdatum reichen nicht aus, um diese Passung zu bestätigen. Trage die Aufnahmeangaben aus den Metadaten in `feld/quellen.csv` ein.
+
+</details>
+
+<details><summary>Der Download scheitert oder der Rechner hat kein Internet</summary>
+
+Der aktuelle Aufbau konnte die NRW-Dateien in dieser Sitzung nicht herunterladen. Das Skript ist mit gespeicherten Katalogbeispielen geprüft; ein echter Download steht noch aus. Du kannst die Originaldateien auch aus den verlinkten amtlichen Katalogen in die beiden Rohdatenordner übernehmen. Eine solche Datei wird beim automatischen Download nicht ungeprüft überschrieben. Die Betreuung ergänzt anschließend Herkunft und Prüfsumme.
+
+Für den Katalogtest ohne Internet: `nrw-plan --als-index /pfad/als.html --dop-index /pfad/dop.html`. Die Dateien müssen gespeicherte HTML-Verzeichnisse der amtlichen Produkte sein.
+
+</details>
+
+## Ablage {#ablage}
+
+| Im Datenordner | Inhalt | Umgang |
+|---|---|---|
+| `basis/raw/` | Originale NRW-Dateien | Unverändert aufbewahren |
+| `basis/metadaten/` | Downloadplan, Quellen und Prüfsummen | Gehört zur Herkunft der Daten |
+| `basis/geodaten/` | QGIS-Projekt und vorbereitete Geodaten | Aus Originalen neu herstellbar |
+| `feld/` | Referenzen, Stationen, Begehungen, Entscheidungen und Fotos | Deine Aufnahmen; vor Änderungen versionieren |
+| `messung/raw/` | Unveränderte Loggerexporte | Nicht mit bereinigten Werten überschreiben |
+| `messung/import/` | Messungen im vereinbarten Austauschformat | Auf Rohdatei und Import zurückführbar |
+| `auswertung/` | Klassifikation, Fehlermaße und Berichte | Eingabestand dokumentieren |
+| `laeufe/` | Konfiguration und Protokoll je Verarbeitung | Bei Fehlern zuerst hier nachsehen |
+| `upstream/` | Gesicherter verwendeter Quellcode | Dient der Wiederholbarkeit |
+
+Das Kursrepo enthält Texte, Vorlagen und Skripte. Große Geodaten und deine Messreihen liegen außerhalb von Git. Bei gemeinsamer Datenhaltung bleibt die Standortbasis für den Kandidaten lesbar; die eigenen Feldtabellen und Auswertungen liegen in seinem schreibbaren Arbeitsordner. Die Einrichtung des gemeinsamen Laufwerks ist eine Aufgabe der Betreuung. Zugangsdaten gehören nicht ins Kursrepo.
+
+Ein Standortpaket wird vor der Übergabe mit seinen Prüfsummen archiviert. Während deiner Untersuchung werden neue Stände zusätzlich abgelegt, damit eine Nachaufnahme frühere Ergebnisse nicht unbemerkt verändert.
+
+## Von den Daten zur Modelleingabe
+
+![ALS-Beobachtung, Klassifikation und Parametrisierung sind getrennte Schritte. Das Schema zeigt, welche Information jeweils hinzukommt.](../assets/beobachtung-modell.png)

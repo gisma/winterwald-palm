@@ -1,0 +1,90 @@
+{
+  "begehungen": [
+    "visit_id",
+    "date",
+    "unit_id",
+    "easting",
+    "northing",
+    "observation",
+    "question",
+    "photo_id",
+    "direction_deg",
+    "next_step"
+  ],
+  "referenzen": [
+    "reference_id",
+    "unit_id",
+    "class",
+    "role",
+    "block_id",
+    "easting",
+    "northing",
+    "position_uncertainty_m",
+    "date",
+    "phenology",
+    "confidence",
+    "basis",
+    "photo_id"
+  ],
+  "stationen": [
+    "deployment_id",
+    "station_id",
+    "sensor_id",
+    "variable",
+    "unit",
+    "easting",
+    "northing",
+    "height_agl_m",
+    "depth_m",
+    "start_utc",
+    "end_utc",
+    "role",
+    "shield",
+    "time_support",
+    "interval_seconds",
+    "terrain_position"
+  ],
+  "messungen": [
+    "timestamp_utc",
+    "deployment_id",
+    "value",
+    "qc",
+    "source_file"
+  ],
+  "forschungslogbuch": [
+    "decision_id",
+    "date",
+    "observation",
+    "question",
+    "decision",
+    "data_version",
+    "change",
+    "next_check"
+  ],
+  "zeitfenster": [
+    "window_id",
+    "role",
+    "start_utc",
+    "end_utc",
+    "reason"
+  ],
+  "vergleich": [
+    "timestamp_utc",
+    "deployment_id",
+    "variant",
+    "observed_c",
+    "simulated_c"
+  ],
+  "quellen": [
+    "asset_id",
+    "product",
+    "url",
+    "filename",
+    "acquisition_date",
+    "leaf_state",
+    "license",
+    "retrieved_utc",
+    "sha256",
+    "note"
+  ]
+}

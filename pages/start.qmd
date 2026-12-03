@@ -1,0 +1,39 @@
+---
+title: "Projekt einrichten"
+---
+
+
+Führe die Befehle im Ordner `winterwald-palm` aus. Du brauchst dafür zunächst nur Python 3; die Geodatenverarbeitung verwendet später R.
+
+```bash
+python3 scripts/kurs.py start
+python3 scripts/kurs.py status
+```
+
+Der erste Befehl erzeugt neben dem Kursrepo den Ordner `winterwald-palm-daten`. Vorhandene Tabellen bleiben erhalten. `status` nennt den absoluten Pfad und zeigt, welche Tabellen und Geodaten bereits vorhanden sind. Leere Tabellen bedeuten: Es wurden noch keine Aufnahmen eingetragen.
+
+<details><summary>Die Daten sollen auf einem anderen Laufwerk liegen</summary>
+
+```bash
+python3 scripts/kurs.py start --data-root /absoluter/pfad/winterwald-palm-daten
+```
+
+Ersetze nur den Pfad. Er muss auf einen Ordner außerhalb des Kursrepos zeigen. Der Befehl speichert ihn lokal in `config/local.json`; du musst die Datei nicht selbst bearbeiten. Unter Windows kannst du Python mit `py` starten und beispielsweise `D:/winterwald-palm-daten` verwenden. Diese Aufrufvariante ist hier nicht auf Windows geprüft.
+
+</details>
+
+## QGIS öffnen
+
+Öffne im angelegten Datenordner `basis/geodaten/winterwald.qgs`. Die Datei enthält zunächst **nur den Orientierungspunkt und den Kartenausschnitt**. Amtliche Luftbilder und ALS-Produkte sind noch nicht heruntergeladen. Die nächsten Schritte stehen unter [Daten](daten.qmd).
+
+<details><summary>Was liegt hinter dem Orientierungspunkt?</summary>
+
+Die Datei [standort.geojson](../assets/standort.geojson) enthält die Koordinate 7.361051 / 50.836765 als WGS84-Punkt. Du kannst sie direkt als Vektorlayer in QGIS öffnen. Sie stammt aus der gezeigten Kartenansicht und dient dazu, den richtigen Wald zu finden. Deine eingemessenen Stationen stehen später in einer anderen Tabelle.
+
+Die [Standortkonfiguration](../config/site.json) legt den technischen Beschaffungsausschnitt und Rastervorgaben fest. Das ist eine JSON-Textdatei für die Skripte. Du brauchst sie zum Einstieg weder zu öffnen noch zu verändern. Die Waldgrenze wird nach der Begehung separat festgelegt. Die Voreinstellungen sind noch keine fachlich bestätigte PALM-Domäne.
+
+</details>
+
+## Dateien wiederfinden
+
+Alle Befehle geben Ergebnis- und Fehlerpfade aus. Die [Ordnerübersicht](daten.qmd#ablage) erklärt, was dort liegt. Wenn ein Befehl abbricht, bleiben deine Eingaben erhalten. Das Protokoll enthält den Grund; fehlende reale Eingaben werden nicht durch Beispielwerte ersetzt.

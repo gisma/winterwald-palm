@@ -1,0 +1,20 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Orientierungspunkt aus Kartenansicht",
+        "surveyed": false,
+        "description": "Keine Waldgrenze und keine Sensorposition"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          7.361051,
+          50.836765
+        ]
+      }
+    }
+  ]
+}
