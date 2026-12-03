@@ -34,80 +34,56 @@
     "href": "pages/quellrepos.html",
     "title": "Quellrepos",
     "section": "",
-    "text": "Diese Seite richtet sich an die Betreuung. Der Kandidat muss keine Quellrepos zusammenführen oder ihre Skripte von Hand ändern.\nMetashapeTools ist kein Bestandteil des neuen Standardwegs. Die LiDAR-Verarbeitung aus envimetR wird nicht übernommen.",
-    "crumbs": [
-      "Quellrepos"
-    ]
+    "text": "Diese Seite richtet sich an die Betreuung. Der Kandidat muss keine Quellrepos zusammenführen oder ihre Skripte von Hand ändern.\nMetashapeTools ist kein Bestandteil des neuen Standardwegs. Die LiDAR-Verarbeitung aus envimetR wird nicht übernommen."
   },
   {
     "objectID": "pages/quellrepos.html#quellstände-festhalten",
     "href": "pages/quellrepos.html#quellstände-festhalten",
     "title": "Quellrepos",
     "section": "Quellstände festhalten",
-    "text": "Quellstände festhalten\nconfig/local.json enthält die lokalen Checkout-Pfade. Sie ist nicht versioniert. Die Beispieldatei zeigt ihre Struktur. start setzt zunächst die auf diesem Rechner vorhandenen Namen unter ~/dev ein.\npython3 scripts/kurs.py quellen-pruefen --lock --snapshot\npython3 scripts/kurs.py quellen-pruefen\nDer erste Aufruf schreibt upstream.lock.json und sichert die ausgewählten Quelldateien im externen Datenordner. Er ist eine bewusste Betreuungsaufgabe. Der zweite vergleicht den aktuellen Stand. Bei Abweichungen bricht die Verarbeitung ab, bis die Änderung geprüft und ein neuer Stand festgelegt wurde.\nEin Commit allein reicht beim TLS-Checkout nicht: Dort liegen relevante lokale, noch nicht veröffentlichte Ergänzungen. Das Manifest enthält deshalb zusätzlich Dateiprüfsummen und den Hinweis auf lokale Änderungen. Die Sicherung bewahrt diese Dateien auf. Sie ist kein veröffentlichter Upstream-Release. Vor einer Weitergabe werden die benötigten Änderungen als nachvollziehbarer Quellstand bereitgestellt; die Lizenzen bleiben erhalten.",
-    "crumbs": [
-      "Quellrepos"
-    ]
+    "text": "Quellstände festhalten\nconfig/local.json enthält die lokalen Checkout-Pfade. Sie ist nicht versioniert. Die Beispieldatei zeigt ihre Struktur. start setzt zunächst die auf diesem Rechner vorhandenen Namen unter ~/dev ein.\npython3 scripts/kurs.py quellen-pruefen --lock --snapshot\npython3 scripts/kurs.py quellen-pruefen\nDer erste Aufruf schreibt upstream.lock.json und sichert die ausgewählten Quelldateien im externen Datenordner. Er ist eine bewusste Betreuungsaufgabe. Der zweite vergleicht den aktuellen Stand. Bei Abweichungen bricht die Verarbeitung ab, bis die Änderung geprüft und ein neuer Stand festgelegt wurde.\nEin Commit allein reicht beim TLS-Checkout nicht: Dort liegen relevante lokale, noch nicht veröffentlichte Ergänzungen. Das Manifest enthält deshalb zusätzlich Dateiprüfsummen und den Hinweis auf lokale Änderungen. Die Sicherung bewahrt diese Dateien auf. Sie ist kein veröffentlichter Upstream-Release. Vor einer Weitergabe werden die benötigten Änderungen als nachvollziehbarer Quellstand bereitgestellt; die Lizenzen bleiben erhalten."
   },
   {
     "objectID": "pages/quellrepos.html#verarbeitung-anbinden",
     "href": "pages/quellrepos.html#verarbeitung-anbinden",
     "title": "Quellrepos",
     "section": "Verarbeitung anbinden",
-    "text": "Verarbeitung anbinden\nDie bisherigen Hungert-Skripte erwarten projektspezifische Dateien und historische Pflanzen-IDs. Sie werden nicht unverändert als allgemeiner Standortworkflow ausgeführt. Der Kursadapter verwendet einzelne geeignete TLS-Funktionen; weitere Schnittstellen werden am Standortprodukt geprüft. Die neuen Aufrufe ändern keine Quellrepos.\nFür den PALM-Export wird der aktuelle KlimaCheck-Vertrag verwendet: Gelände und Boden, Schichtdicke sowie kronen_lad.tif und optional kronen_bad.tif. Der Kurs schreibt keinen zweiten PALM-Treiber. Winterliche LAD/BAD und Antrieb müssen vor dem ersten physikalischen Vergleich fachlich festgelegt werden. Diese Standortanbindung ist noch offen.",
-    "crumbs": [
-      "Quellrepos"
-    ]
+    "text": "Verarbeitung anbinden\nDie bisherigen Hungert-Skripte erwarten projektspezifische Dateien und historische Pflanzen-IDs. Sie werden nicht unverändert als allgemeiner Standortworkflow ausgeführt. Der Kursadapter verwendet einzelne geeignete TLS-Funktionen; weitere Schnittstellen werden am Standortprodukt geprüft. Die neuen Aufrufe ändern keine Quellrepos.\nFür den PALM-Export wird der aktuelle KlimaCheck-Vertrag verwendet: Gelände und Boden, Schichtdicke sowie kronen_lad.tif und optional kronen_bad.tif. Der Kurs schreibt keinen zweiten PALM-Treiber. Winterliche LAD/BAD und Antrieb müssen vor dem ersten physikalischen Vergleich fachlich festgelegt werden. Diese Standortanbindung ist noch offen."
   },
   {
     "objectID": "pages/feldaufnahme.html",
     "href": "pages/feldaufnahme.html",
     "title": "Feldaufnahme",
     "section": "",
-    "text": "Die Feldtabellen werden beim Projektstart im Datenordner angelegt. Du kannst sie in einer Tabellenkalkulation öffnen. Speichere sie als UTF-8-CSV mit Komma als Trennzeichen; Dezimalzahlen verwenden einen Punkt. Die verlinkten Dateien sind leere Vorlagen zum Herunterladen, keine Aufnahmedaten.",
-    "crumbs": [
-      "Feldaufnahme"
-    ]
+    "text": "Die Feldtabellen werden beim Projektstart im Datenordner angelegt. Du kannst sie in einer Tabellenkalkulation öffnen. Speichere sie als UTF-8-CSV mit Komma als Trennzeichen; Dezimalzahlen verwenden einen Punkt. Die verlinkten Dateien sind leere Vorlagen zum Herunterladen, keine Aufnahmedaten."
   },
   {
     "objectID": "pages/feldaufnahme.html#bäume-und-flächen",
     "href": "pages/feldaufnahme.html#bäume-und-flächen",
     "title": "Feldaufnahme",
     "section": "Bäume und Flächen",
-    "text": "Bäume und Flächen\nreferenzen.csv herunterladen\n\n\n\n\n\n\n\nSpalte\nWas du einträgst\n\n\n\n\nreference_id\nEindeutige Aufnahme-ID, z. B. R001\n\n\nunit_id\nBaum oder räumliche Einheit, z. B. B017; bei erneutem Besuch unverändert\n\n\nclass\nnadel_immergruen, laub_sommergruen oder offen_niedrig\n\n\nrole\nentwicklung oder pruefung; nach vereinbartem Referenzplan\n\n\nblock_id\nRäumliche Gruppe aus dem Aufnahmeplan; derselbe Block bleibt in derselben Rolle\n\n\neasting, northing\nEingemessene Koordinaten in EPSG:25832, in Metern\n\n\nposition_uncertainty_m\nGeschätzte/ermittelte Positionsunsicherheit des verwendeten Verfahrens\n\n\ndate\nAufnahmedatum als JJJJ-MM-TT\n\n\nphenology\nBeobachteter Belaubungszustand\n\n\nconfidence, basis\nSicherheit der Ansprache und worauf sie beruht\n\n\nphoto_id\nDateiname oder eindeutige ID des zugehörigen Fotos\n\n\n\n\n\n\n\n\n\nHinweisWarum Baum-ID, Aufnahme-ID und räumlicher Block?\n\n\n\n\n\nDie Baum-ID verbindet wiederholte Besuche. Die Aufnahme-ID unterscheidet die einzelnen Beobachtungen. Der räumliche Block verhindert, dass eng benachbarte Referenzen beim RF-Training und seiner Prüfung als unabhängig behandelt werden. Welche Flächen zu einem Block gehören, wird im Aufnahmeplan festgelegt. Das Skript erkennt geteilte IDs, kann aber keine fachlich richtige räumliche Abgrenzung feststellen.\nBei unsicherer Ansprache erzwingst du keine Klasse: Halte die Beobachtung zunächst in begehungen.csv fest. Solche Einträge werden erst nach Klärung zu Trainingsreferenzen.",
-    "crumbs": [
-      "Feldaufnahme"
-    ]
+    "text": "Bäume und Flächen\nreferenzen.csv herunterladen\n\n\n\n\n\n\n\nSpalte\nWas du einträgst\n\n\n\n\nreference_id\nEindeutige Aufnahme-ID, z. B. R001\n\n\nunit_id\nBaum oder räumliche Einheit, z. B. B017; bei erneutem Besuch unverändert\n\n\nclass\nnadel_immergruen, laub_sommergruen oder offen_niedrig\n\n\nrole\nentwicklung oder pruefung; nach vereinbartem Referenzplan\n\n\nblock_id\nRäumliche Gruppe aus dem Aufnahmeplan; derselbe Block bleibt in derselben Rolle\n\n\neasting, northing\nEingemessene Koordinaten in EPSG:25832, in Metern\n\n\nposition_uncertainty_m\nGeschätzte/ermittelte Positionsunsicherheit des verwendeten Verfahrens\n\n\ndate\nAufnahmedatum als JJJJ-MM-TT\n\n\nphenology\nBeobachteter Belaubungszustand\n\n\nconfidence, basis\nSicherheit der Ansprache und worauf sie beruht\n\n\nphoto_id\nDateiname oder eindeutige ID des zugehörigen Fotos\n\n\n\n\n\n\n\n\n\nHinweisWarum Baum-ID, Aufnahme-ID und räumlicher Block?\n\n\n\n\n\nDie Baum-ID verbindet wiederholte Besuche. Die Aufnahme-ID unterscheidet die einzelnen Beobachtungen. Der räumliche Block verhindert, dass eng benachbarte Referenzen beim RF-Training und seiner Prüfung als unabhängig behandelt werden. Welche Flächen zu einem Block gehören, wird im Aufnahmeplan festgelegt. Das Skript erkennt geteilte IDs, kann aber keine fachlich richtige räumliche Abgrenzung feststellen.\nBei unsicherer Ansprache erzwingst du keine Klasse: Halte die Beobachtung zunächst in begehungen.csv fest. Solche Einträge werden erst nach Klärung zu Trainingsreferenzen."
   },
   {
     "objectID": "pages/feldaufnahme.html#stationen-und-sensoren",
     "href": "pages/feldaufnahme.html#stationen-und-sensoren",
     "title": "Feldaufnahme",
     "section": "Stationen und Sensoren",
-    "text": "Stationen und Sensoren\nstationen.csv herunterladen\nEine Zeile beschreibt einen Geräteeinsatz für eine Messgröße an einer Position. Wenn ein Sensor versetzt wird, erhält der neue Einsatz eine neue deployment_id. station_id bezeichnet den Ort, sensor_id das Gerät. So bleiben Gerätewechsel nachvollziehbar.\n\n\n\n\n\n\n\nSpalten\nEintrag\n\n\n\n\ndeployment_id, station_id, sensor_id\nEindeutige Einsatz-, Orts- und Gerätekennung\n\n\nvariable, unit\nFür den Temperaturvergleich: air_temperature, degC; übrige Messgrößen nach Geräteplan\n\n\neasting, northing\nKoordinaten in EPSG:25832\n\n\nheight_agl_m oder depth_m\nHöhe über lokalem Boden oder Tiefe; jeweils nur eine Spalte befüllen\n\n\nstart_utc, end_utc\nBeginn und optional Ende mit UTC-Versatz, z. B. 2027-01-05T10:00:00Z; dies ist nur ein Formatbeispiel\n\n\nrole\nbestand, freiflaeche oder vergleich\n\n\nshield\nTatsächlich verwendeter Strahlungsschutz\n\n\ntime_support\ninstant, interval_start, interval_center oder interval_end\n\n\ninterval_seconds\nAufzeichnungsintervall in Sekunden\n\n\nterrain_position\nDokumentierte Geländeposition am Messort\n\n\n\n\n\n\n\n\n\nHinweisWozu wird die Zeitunterstützung gebraucht?\n\n\n\n\n\nDer Zeitstempel kann einen Momentanwert oder ein Zeitintervall bezeichnen. Eine Temperatur um 12:00 Uhr ist nicht automatisch mit einem Stundenmittel von 11:00 bis 12:00 Uhr vergleichbar. Die Tabelle hält die Bedeutung des Loggerexports fest. Die Auswertung harmonisiert diese Unterschiede nicht stillschweigend.",
-    "crumbs": [
-      "Feldaufnahme"
-    ]
+    "text": "Stationen und Sensoren\nstationen.csv herunterladen\nEine Zeile beschreibt einen Geräteeinsatz für eine Messgröße an einer Position. Wenn ein Sensor versetzt wird, erhält der neue Einsatz eine neue deployment_id. station_id bezeichnet den Ort, sensor_id das Gerät. So bleiben Gerätewechsel nachvollziehbar.\n\n\n\n\n\n\n\nSpalten\nEintrag\n\n\n\n\ndeployment_id, station_id, sensor_id\nEindeutige Einsatz-, Orts- und Gerätekennung\n\n\nvariable, unit\nFür den Temperaturvergleich: air_temperature, degC; übrige Messgrößen nach Geräteplan\n\n\neasting, northing\nKoordinaten in EPSG:25832\n\n\nheight_agl_m oder depth_m\nHöhe über lokalem Boden oder Tiefe; jeweils nur eine Spalte befüllen\n\n\nstart_utc, end_utc\nBeginn und optional Ende mit UTC-Versatz, z. B. 2027-01-05T10:00:00Z; dies ist nur ein Formatbeispiel\n\n\nrole\nbestand, freiflaeche oder vergleich\n\n\nshield\nTatsächlich verwendeter Strahlungsschutz\n\n\ntime_support\ninstant, interval_start, interval_center oder interval_end\n\n\ninterval_seconds\nAufzeichnungsintervall in Sekunden\n\n\nterrain_position\nDokumentierte Geländeposition am Messort\n\n\n\n\n\n\n\n\n\nHinweisWozu wird die Zeitunterstützung gebraucht?\n\n\n\n\n\nDer Zeitstempel kann einen Momentanwert oder ein Zeitintervall bezeichnen. Eine Temperatur um 12:00 Uhr ist nicht automatisch mit einem Stundenmittel von 11:00 bis 12:00 Uhr vergleichbar. Die Tabelle hält die Bedeutung des Loggerexports fest. Die Auswertung harmonisiert diese Unterschiede nicht stillschweigend."
   },
   {
     "objectID": "pages/feldaufnahme.html#messdateien-übernehmen",
     "href": "pages/feldaufnahme.html#messdateien-übernehmen",
     "title": "Feldaufnahme",
     "section": "Messdateien übernehmen",
-    "text": "Messdateien übernehmen\nBewahre Loggerexporte in messung/raw/ auf. Die importierte Tabelle liegt in messung/import/messungen.csv. Vorlage.\ntimestamp_utc enthält den Zeitstempel mit UTC-Versatz, deployment_id den Einsatz, value den Zahlenwert, qc eines von ok, verdacht, verworfen und source_file den Rohdateinamen. Es wird nichts automatisch korrigiert. Der gerätespezifische Import ist noch offen, weil Sensoren und Loggerformat bisher nicht bekannt sind.",
-    "crumbs": [
-      "Feldaufnahme"
-    ]
+    "text": "Messdateien übernehmen\nBewahre Loggerexporte in messung/raw/ auf. Die importierte Tabelle liegt in messung/import/messungen.csv. Vorlage.\ntimestamp_utc enthält den Zeitstempel mit UTC-Versatz, deployment_id den Einsatz, value den Zahlenwert, qc eines von ok, verdacht, verworfen und source_file den Rohdateinamen. Es wird nichts automatisch korrigiert. Der gerätespezifische Import ist noch offen, weil Sensoren und Loggerformat bisher nicht bekannt sind."
   },
   {
     "objectID": "pages/feldaufnahme.html#aufnahmen-prüfen-und-änderungen-festhalten",
     "href": "pages/feldaufnahme.html#aufnahmen-prüfen-und-änderungen-festhalten",
     "title": "Feldaufnahme",
     "section": "Aufnahmen prüfen und Änderungen festhalten",
-    "text": "Aufnahmen prüfen und Änderungen festhalten\npython3 scripts/kurs.py feld-pruefen\nFehler nennt der Befehl mit Datei und Zeile. Der vollständige Bericht liegt in protokolle/feldpruefung.json. Er prüft beispielsweise doppelte IDs, Koordinaten, fehlende Zeitbezüge, vermischte Referenzrollen und Messungen außerhalb ihrer Einsatzzeit. Er bestätigt keine richtige Baumansprache.\nFür Begehungen: begehungen.csv. Für Entscheidungen nach einer Auswertung: forschungslogbuch.csv. Hier notierst du Beobachtung, Frage, Entscheidung, betroffenen Datenstand und die nächste Prüfung. Es gibt keine vorgeschriebene Zahl künstlich zu erzeugender Fragen.\n\n\n\n\n\n\nHinweisWelche räumlichen Unterschiede soll die Aufnahme erfassen?\n\n\n\n\n\n\n\n\nSchematischer Schnitt durch einen Siefen mit immergrünen und unbelaubten Kronen. Der Schnitt zeigt mögliche Zusammenhänge, keine vermessene Topographie des Standorts.\n\n\nDie tatsächliche Hanglage und die Vegetationsklassen erfasst du im Bestand. Der Schnitt begründet keine konkrete Station und keine bereits nachgewiesene Kaltluftströmung.",
-    "crumbs": [
-      "Feldaufnahme"
-    ]
+    "text": "Aufnahmen prüfen und Änderungen festhalten\npython3 scripts/kurs.py feld-pruefen\nFehler nennt der Befehl mit Datei und Zeile. Der vollständige Bericht liegt in protokolle/feldpruefung.json. Er prüft beispielsweise doppelte IDs, Koordinaten, fehlende Zeitbezüge, vermischte Referenzrollen und Messungen außerhalb ihrer Einsatzzeit. Er bestätigt keine richtige Baumansprache.\nFür Begehungen: begehungen.csv. Für Entscheidungen nach einer Auswertung: forschungslogbuch.csv. Hier notierst du Beobachtung, Frage, Entscheidung, betroffenen Datenstand und die nächste Prüfung. Es gibt keine vorgeschriebene Zahl künstlich zu erzeugender Fragen.\n\n\n\n\n\n\nHinweisWelche räumlichen Unterschiede soll die Aufnahme erfassen?\n\n\n\n\n\n\n\n\nSchematischer Schnitt durch einen Siefen mit immergrünen und unbelaubten Kronen. Der Schnitt zeigt mögliche Zusammenhänge, keine vermessene Topographie des Standorts.\n\n\nDie tatsächliche Hanglage und die Vegetationsklassen erfasst du im Bestand. Der Schnitt begründet keine konkrete Station und keine bereits nachgewiesene Kaltluftströmung."
   },
   {
     "objectID": "pages/daten.html",
@@ -164,40 +140,28 @@
     "href": "pages/auswertung.html",
     "title": "Auswertung",
     "section": "",
-    "text": "Für diesen Befehl sind mindestens zwei Temperatureinsätze mit role=vergleich, variable=air_temperature und unit=degC nötig. Die tatsächlichen Vergleichsbedingungen werden mit dem Geräteplan festgelegt. Die Auswertung setzt gemeinsame Zeitpunkte, gleiche Aufzeichnungsintervalle und gleiche Zeitunterstützung voraus.\npython3 scripts/kurs.py sensorvergleich\nErgebnis: auswertung/sensorvergleich.csv. Pro Einsatz stehen dort Anzahl gemeinsamer Werte, mittlere Differenz und mittlere absolute Differenz zum Gruppenmedian. Der Bericht in protokolle/sensorvergleich.json nennt die Eingabeprüfsummen. Eine Differenz zum Gruppenmedian ist keine Kalibrierung gegen ein Referenzthermometer. Der Befehl ändert keine Messwerte.",
-    "crumbs": [
-      "Auswertung"
-    ]
+    "text": "Für diesen Befehl sind mindestens zwei Temperatureinsätze mit role=vergleich, variable=air_temperature und unit=degC nötig. Die tatsächlichen Vergleichsbedingungen werden mit dem Geräteplan festgelegt. Die Auswertung setzt gemeinsame Zeitpunkte, gleiche Aufzeichnungsintervalle und gleiche Zeitunterstützung voraus.\npython3 scripts/kurs.py sensorvergleich\nErgebnis: auswertung/sensorvergleich.csv. Pro Einsatz stehen dort Anzahl gemeinsamer Werte, mittlere Differenz und mittlere absolute Differenz zum Gruppenmedian. Der Bericht in protokolle/sensorvergleich.json nennt die Eingabeprüfsummen. Eine Differenz zum Gruppenmedian ist keine Kalibrierung gegen ein Referenzthermometer. Der Befehl ändert keine Messwerte."
   },
   {
     "objectID": "pages/auswertung.html#sensoren-vergleichen",
     "href": "pages/auswertung.html#sensoren-vergleichen",
     "title": "Auswertung",
     "section": "",
-    "text": "Für diesen Befehl sind mindestens zwei Temperatureinsätze mit role=vergleich, variable=air_temperature und unit=degC nötig. Die tatsächlichen Vergleichsbedingungen werden mit dem Geräteplan festgelegt. Die Auswertung setzt gemeinsame Zeitpunkte, gleiche Aufzeichnungsintervalle und gleiche Zeitunterstützung voraus.\npython3 scripts/kurs.py sensorvergleich\nErgebnis: auswertung/sensorvergleich.csv. Pro Einsatz stehen dort Anzahl gemeinsamer Werte, mittlere Differenz und mittlere absolute Differenz zum Gruppenmedian. Der Bericht in protokolle/sensorvergleich.json nennt die Eingabeprüfsummen. Eine Differenz zum Gruppenmedian ist keine Kalibrierung gegen ein Referenzthermometer. Der Befehl ändert keine Messwerte.",
-    "crumbs": [
-      "Auswertung"
-    ]
+    "text": "Für diesen Befehl sind mindestens zwei Temperatureinsätze mit role=vergleich, variable=air_temperature und unit=degC nötig. Die tatsächlichen Vergleichsbedingungen werden mit dem Geräteplan festgelegt. Die Auswertung setzt gemeinsame Zeitpunkte, gleiche Aufzeichnungsintervalle und gleiche Zeitunterstützung voraus.\npython3 scripts/kurs.py sensorvergleich\nErgebnis: auswertung/sensorvergleich.csv. Pro Einsatz stehen dort Anzahl gemeinsamer Werte, mittlere Differenz und mittlere absolute Differenz zum Gruppenmedian. Der Bericht in protokolle/sensorvergleich.json nennt die Eingabeprüfsummen. Eine Differenz zum Gruppenmedian ist keine Kalibrierung gegen ein Referenzthermometer. Der Befehl ändert keine Messwerte."
   },
   {
     "objectID": "pages/auswertung.html#lufttemperatur-aus-messung-und-modell-vergleichen",
     "href": "pages/auswertung.html#lufttemperatur-aus-messung-und-modell-vergleichen",
     "title": "Auswertung",
     "section": "Lufttemperatur aus Messung und Modell vergleichen",
-    "text": "Lufttemperatur aus Messung und Modell vergleichen\nTrage die Zeitfenster in feld/zeitfenster.csv ein. Vorlage. role ist entwicklung oder pruefung; start_utc ist eingeschlossen, end_utc ausgeschlossen. Überlappende Fenster werden zurückgewiesen.\nDie Tabelle auswertung/vergleich.csv verbindet bereits zugeordnete Mess- und Modellwerte. Vorlage.\n\n\n\n\n\n\n\nSpalte\nBedeutung\n\n\n\n\ntimestamp_utc\nGemeinsamer Zeitpunkt nach dokumentierter Aggregation\n\n\ndeployment_id\nPassender Bestands-Temperatureinsatz\n\n\nvariant\nName der Waldvariante\n\n\nobserved_c\nGemessene Lufttemperatur in °C\n\n\nsimulated_c\nSimulierte Lufttemperatur in °C an passendem Ort und passender Höhe\n\n\n\npython3 scripts/kurs.py vergleichen\nDer Befehl verwendet ausschließlich die Prüfzeitfenster und gemeinsame Stations-/Zeitpaare aller Varianten. Er schreibt auswertung/temperaturfehler.csv mit MAE, RMSE und Bias je Station/Variante. protokolle/temperaturvergleich.json nennt die Abdeckung und den gleich gewichteten Mittelwert der Stations-MAE.\n\n\n\n\n\n\nHinweisWarum braucht die Tabelle schon zugeordnete Modellwerte?\n\n\n\n\n\nEin PALM-Rasterwert muss zuerst der Station, ihrer Höhe über dem lokalen Boden und der zeitlichen Mittelung zugeordnet werden. Potentielle Temperatur und Oberflächentemperatur sind keine Lufttemperaturmessung. Der standortspezifische NetCDF-Import ist noch nicht angeschlossen. Deshalb akzeptiert der Befehl ein ausdrücklich definiertes Austauschformat und behauptet keine automatische Mess-/Modellzuordnung.",
-    "crumbs": [
-      "Auswertung"
-    ]
+    "text": "Lufttemperatur aus Messung und Modell vergleichen\nTrage die Zeitfenster in feld/zeitfenster.csv ein. Vorlage. role ist entwicklung oder pruefung; start_utc ist eingeschlossen, end_utc ausgeschlossen. Überlappende Fenster werden zurückgewiesen.\nDie Tabelle auswertung/vergleich.csv verbindet bereits zugeordnete Mess- und Modellwerte. Vorlage.\n\n\n\n\n\n\n\nSpalte\nBedeutung\n\n\n\n\ntimestamp_utc\nGemeinsamer Zeitpunkt nach dokumentierter Aggregation\n\n\ndeployment_id\nPassender Bestands-Temperatureinsatz\n\n\nvariant\nName der Waldvariante\n\n\nobserved_c\nGemessene Lufttemperatur in °C\n\n\nsimulated_c\nSimulierte Lufttemperatur in °C an passendem Ort und passender Höhe\n\n\n\npython3 scripts/kurs.py vergleichen\nDer Befehl verwendet ausschließlich die Prüfzeitfenster und gemeinsame Stations-/Zeitpaare aller Varianten. Er schreibt auswertung/temperaturfehler.csv mit MAE, RMSE und Bias je Station/Variante. protokolle/temperaturvergleich.json nennt die Abdeckung und den gleich gewichteten Mittelwert der Stations-MAE.\n\n\n\n\n\n\nHinweisWarum braucht die Tabelle schon zugeordnete Modellwerte?\n\n\n\n\n\nEin PALM-Rasterwert muss zuerst der Station, ihrer Höhe über dem lokalen Boden und der zeitlichen Mittelung zugeordnet werden. Potentielle Temperatur und Oberflächentemperatur sind keine Lufttemperaturmessung. Der standortspezifische NetCDF-Import ist noch nicht angeschlossen. Deshalb akzeptiert der Befehl ein ausdrücklich definiertes Austauschformat und behauptet keine automatische Mess-/Modellzuordnung."
   },
   {
     "objectID": "pages/auswertung.html#als-und-random-forest",
     "href": "pages/auswertung.html#als-und-random-forest",
     "title": "Auswertung",
     "section": "ALS und Random Forest",
-    "text": "ALS und Random Forest\npython3 scripts/kurs.py geo\npython3 scripts/kurs.py rf\nDer aktuelle Adapter verarbeitet Punktreferenzen innerhalb eindeutig bestimmter ALS-Kronen. Referenzen außerhalb oder in mehreren Kronen werden mit einer Fehlermeldung zurückgewiesen. Die flächenhafte Klasse offen_niedrig ist damit noch nicht automatisiert.\nDie Betreuung richtet dafür die Quellstände ein. geo benötigt tatsächliche ALS-Dateien und RGBI-Luftbilder. rf benötigt zusätzlich zugeordnete Feldreferenzen. Jeder Aufruf erzeugt einen eigenen Laufordner mit Konfiguration und Protokoll. Die Verfahren und der jeweilige Prüfstand stehen unter Stand; technische Funktionsproben sind keine Gütenachweise am Standort.",
-    "crumbs": [
-      "Auswertung"
-    ]
+    "text": "ALS und Random Forest\npython3 scripts/kurs.py geo\npython3 scripts/kurs.py rf\nDer aktuelle Adapter verarbeitet Punktreferenzen innerhalb eindeutig bestimmter ALS-Kronen. Referenzen außerhalb oder in mehreren Kronen werden mit einer Fehlermeldung zurückgewiesen. Die flächenhafte Klasse offen_niedrig ist damit noch nicht automatisiert.\nDie Betreuung richtet dafür die Quellstände ein. geo benötigt tatsächliche ALS-Dateien und RGBI-Luftbilder. rf benötigt zusätzlich zugeordnete Feldreferenzen. Jeder Aufruf erzeugt einen eigenen Laufordner mit Konfiguration und Protokoll. Die Verfahren und der jeweilige Prüfstand stehen unter Stand; technische Funktionsproben sind keine Gütenachweise am Standort."
   },
   {
     "objectID": "pages/expose.html",

@@ -34,12 +34,12 @@ website:
       text: "Projekt einrichten"
     - href: pages/daten.qmd
       text: "Daten"
-    - href: pages/feldaufnahme.qmd
-      text: "Feldaufnahme"
-    - href: pages/auswertung.qmd
-      text: "Auswertung"
-    - href: pages/quellrepos.qmd
-      text: "Quellrepos"
+    # - href: pages/feldaufnahme.qmd
+    #   text: "Feldaufnahme"
+    # - href: pages/auswertung.qmd
+    #   text: "Auswertung"
+    # - href: pages/quellrepos.qmd
+    #   text: "Quellrepos"
     - href: pages/literatur.qmd
       text: "Literatur"
     - href: pages/stand.qmd
