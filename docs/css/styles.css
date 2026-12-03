@@ -1,8 +1,0 @@
-:root { --forest: #244b3c; }
-#title-block-header .quarto-title-banner { background: var(--forest); color: white; }
-#title-block-header .quarto-title-banner h1 { font-size: clamp(1.7rem, 3vw, 2.4rem); }
-main { font-size: 1rem; line-height: 1.65; }
-.sidebar-title { color: var(--forest); font-weight: 650; }
-td { vertical-align: top; }
-.figure img { max-width: 100%; }
-.callout { margin-block: 1.2rem; }

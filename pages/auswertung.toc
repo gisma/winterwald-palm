@@ -1,0 +1,5 @@
+\babel@toc {ngerman}{}\relax 
+\contentsline {subsection}{\nonumberline Sensoren vergleichen}{1}{subsection*.2}%
+\contentsline {subsection}{\nonumberline Lufttemperatur aus Messung und Modell vergleichen}{1}{subsection*.3}%
+\contentsline {subsection}{\nonumberline ALS und Random Forest}{2}{subsection*.4}%
+\providecommand \tocbasic@end@toc@file {}\tocbasic@end@toc@file 

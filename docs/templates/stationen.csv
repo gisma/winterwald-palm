@@ -1,1 +1,0 @@
-deployment_id,station_id,sensor_id,variable,unit,easting,northing,height_agl_m,depth_m,start_utc,end_utc,role,shield,time_support,interval_seconds,terrain_position
