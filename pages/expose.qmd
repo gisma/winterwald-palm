@@ -32,7 +32,7 @@ Die Arbeit untersucht einen Winterwald der Mittelbreiten. Im Mittelpunkt stehen 
 
 Der Bestand liegt bei **50.836765° N / 7.361051° E**, zwischen landwirtschaftlichen Flächen und der Bebauung Am Kirschbaum. Die Koordinate bezeichnet den Mittelpunkt aus der Kartenansicht, keinen eingemessenen Messpunkt. Du legst die Waldgrenze, den für die Arbeit geeigneten Ausschnitt und die Messflächen anhand des amtlichen Luftbilds und deiner Begehung fest.
 
-![Luftbildausschnitt zur Standortorientierung. [Amtliche Luftbilder im NRW-Open-Data-Portal](https://www.opengeodata.nrw.de/produkte/geobasis/lusat/akt/dop/).](../assets/standort-luftbild.png)
+![Luftbildausschnitt zur Standortorientierung. [GEOportal.NRW – Karte und Open-Data-Auswahl](https://www.geoportal.nrw/?activetab=map&openDownloadclient=true).](../assets/standort-luftbild.png)
 
 ## Hypothese
 
