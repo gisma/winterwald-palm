@@ -39,6 +39,8 @@ website:
       text: "Projekt einrichten"
     - href: pages/daten.qmd
       text: "Daten"
+    - href: pages/aufbereitung.qmd
+      text: "Daten aufbereiten"
     # - href: pages/feldaufnahme.qmd
     #   text: "Feldaufnahme"
     # - href: pages/auswertung.qmd
@@ -47,8 +49,8 @@ website:
     #   text: "Quellrepos"
     - href: pages/literatur.qmd
       text: "Literatur"
-    - href: pages/stand.qmd
-      text: "Stand"
+    # - href: pages/stand.qmd
+    #   text: "Stand"
 format:
   html:
     theme:

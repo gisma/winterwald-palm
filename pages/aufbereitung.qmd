@@ -1,0 +1,108 @@
+---
+title: "Daten aufbereiten"
+subtitle: "Die vorhandenen Verfahren im gemeinsamen R-Projekt anwenden"
+format-links: [html, pdf]
+body-classes: workshop-page
+format:
+  html:
+    toc: true
+    toc-depth: 2
+  pdf:
+    pdf-engine: lualatex
+    papersize: a4
+    toc: true
+    latex-auto-install: false
+---
+
+::: {.guide-intro}
+Die Arbeitsskripte im Ordner **R** verbinden Download, Waldstruktur, Klassifikation und Klimadaten. Du führst sie im selben RStudio-Projekt aus. Einstellungen stehen jeweils am Anfang des Skripts; Kommentare erklären Voraussetzungen, Verarbeitung und Ergebnisse. Die Betreuung unterstützt bei Datenauswahl, fachlichen Entscheidungen und Ergebnisprüfung.
+:::
+
+## 1 · Der Zusammenhang der Skripte
+
+| Skript unter **R** | Verwendet | Ergebnis |
+|---|---|---|
+| **02_geodaten_laden.R** | Standortausschnitt und amtliche NRW-Kataloge | Originale RGBI-Bilder und ALS-Punktwolken mit Downloadplan |
+| **03_klimadaten_laden.R** | Ausgewählte Stationen und Daten-Releases des Ecowitt-Hubs | Geprüfte Stationspakete, getrennt nach Datenstand |
+| **04_waldstruktur.R** | Heruntergeladene ALS- und RGBI-Dateien | Gelände, Kronenhöhen, Kronenumrisse, Rücklaufprofile und Merkmale |
+| **05_klassifikation.R** | Kronenmerkmale und eigene Referenzbäume | RF-Modell, räumliche Entwicklungsprüfung und klassifizierte Kronen |
+| **06_klimadaten_aufbereiten.R** | Hub-Tabellen, Messkanäle und dokumentierte Geräteeinsätze | Zuordnungsbericht und vorbereitete Lufttemperaturreihe |
+| **07_palm_uebergabe.R** | Gelände und fachlich festgelegte Winter-LAD/BAD-Raster | Geometrische NetCDF-Übergabe über den KlimaCheck-Export |
+
+Downloads und Ordneranlage sind unter [Daten](daten.qmd) beschrieben. Die folgenden Schritte beginnen mit den dort heruntergeladenen Originalen.
+
+## 2 · Gelände und Waldstruktur ableiten
+
+1. Öffne in RStudio **R/04_waldstruktur.R** und lies den kommentierten Ablauf.
+2. Kontrolliere, dass **R/02_geodaten_laden.R** mit der Aktion **pruefen** erfolgreich abgeschlossen wurde.
+3. Klicke in **04_waldstruktur.R** auf **Source**. Die Verarbeitung startet einen neuen Lauf. Bei großen Punktwolken kann sie länger dauern.
+4. Am Ende nennt die Konsole den Ergebnisordner. Dort liegen auch **config.json** mit Eingaben und Quellständen sowie **verarbeitung.log** mit dem Ablauf.
+5. Öffne die Ergebnisse in QGIS: **dem.tif**, **chm.tif** und **kronen.gpkg** aus dem Ergebnisordner in die Karte ziehen.
+
+### Was du kontrollierst
+
+**dem.tif** ist das aus Bodenpunkten abgeleitete Gelände. Prüfe die Form des Tälchens und auffällige Löcher oder Sprünge. **chm.tif** zeigt Höhen über diesem Gelände. Sind Bäume offensichtlich zu niedrig oder taucht eine Geländekante als Krone auf, muss zunächst die Höhennormalisierung geprüft werden.
+
+**kronen.gpkg** enthält automatisch abgegrenzte Kronenumrisse. Vergleiche sie mit dem Luftbild und deinen Aufnahmen: Werden benachbarte Bäume zusammengefasst? Wird eine große Krone mehrfach geteilt? Solche Abweichungen betreffen auch die Zuordnung der Referenzbäume.
+
+**struktur.tif** und **kronendeckung.tif** beschreiben Teilflächen. Die Rücklaufprofile liegen in **ruecklaufprofile.rds**, die Kronen- und Bildmerkmale in **merkmale.csv**. Rücklaufzahlen sind hier Strukturmerkmale; sie werden nicht als gemessene Blattflächendichte ausgegeben.
+
+### Welche vorhandenen Verfahren aufgerufen werden
+
+Die vertikale Rücklaufverteilung verwendet **pointsByZSlice** und **preprocess_voxels** aus **tls-tree-climate/src/new_utils.R**. Der Kursadapter verbindet sie mit der Geländeaufbereitung, Kronenabgrenzung und Merkmalsextraktion. Die verwendeten Quellteile und ihre Prüfsummen liegen mit im Projekt unter **quellen**.
+
+Für eine Wiederholung bleiben frühere Laufordner erhalten. Halte Parameteränderungen und den Anlass im Forschungslogbuch fest. Das Skript **05_klassifikation.R** findet den zuletzt erfolgreich erzeugten Geodatenlauf automatisch.
+
+## 3 · Referenzen zuordnen und klassifizieren
+
+Vor dem Training müssen deine Referenzbäume eingemessen und den Kronen eindeutig zugeordnet sein. Die Referenztabelle **feld/referenzen.csv** enthält die beobachtete Klasse, den räumlichen Block und die Rolle **entwicklung** oder **pruefung**. Die Rollen werden nach Aufnahmeplan getrennt.
+
+1. Prüfe die Lage der Referenzen gegenüber **kronen.gpkg** in QGIS.
+2. Öffne **R/05_klassifikation.R**. Lass **aktion <- "trainieren"** stehen und starte mit **Source**.
+3. Das Skript verwendet nur die Entwicklungsreferenzen. Die räumlichen Blöcke werden bei der internen Prüfung getrennt gehalten.
+4. Öffne anschließend **klassifikation.gpkg** aus dem genannten RF-Ergebnisordner in QGIS. In der Attributtabelle steht die vorhergesagte Klasse unter **class**. Über die Layereigenschaften kannst du die Kronen nach diesem Feld kategorisiert einfärben.
+5. Vergleiche die Verteilung mit deinen Beobachtungen. Halte auffällige Fehlzuordnungen und mögliche Ursachen fest.
+
+Das Training ruft die übernommene **ffs_train**-Funktion aus **envimetR** auf. Sie verbindet Merkmalsauswahl mit RF-Training und räumlicher Kreuzvalidierung. Das Original und die dokumentierte Anpassung an die verwendete R-Schnittstelle sind mitgeliefert.
+
+**entwicklung_cv.csv** beschreibt die interne Entwicklungsprüfung. Erst nach der Modellwahl stellst du im Skript auf **aktion <- "pruefen"** um. Dann werden die zurückgehaltenen Referenzen ausgewertet. Wenn du aufgrund dieses Ergebnisses das Modell veränderst, ist das im Forschungslogbuch festzuhalten und der unabhängige Prüfstand neu zu planen.
+
+Der erste Adapter arbeitet mit Baumreferenzen innerhalb eindeutig zugeordneter Kronen. Die flächenhafte Klassifikation offener Bereiche ist noch zu ergänzen.
+
+## 4 · Klimadaten mit der Aufstellungsdokumentation verbinden
+
+Der Cloud-Kanal beschreibt einen Messstrom; deine Aufstellungsdokumentation beschreibt den tatsächlichen Geräteeinsatz. **R/06_klimadaten_aufbereiten.R** verbindet beides.
+
+Führe zunächst die Aktion **uebersicht** aus. Sie zeigt die vorhandenen Kanäle und Einheiten. Trage anschließend in **zuordnung** eine Zeile je Verbindung aus Kanal und Geräteeinsatz ein:
+
+- **hub_station** und **kanal**: aus der ausgegebenen Übersicht;
+- **deployment_id**: Einsatzkennung aus **feld/stationen.csv**;
+- **einheit_code** und **zyklus**: gelieferte Einheit und Aufzeichnungsintervall;
+- **faktor** und **offset**: dokumentierte Umrechnung in °C; bei bereits in °C gelieferten Werten **1** und **0**.
+
+Die Zuordnung wird gemeinsam anhand von Gerät, Kanalbelegung und Aufstellungsdokumentation geprüft. Eine Kanalnummer allein reicht dafür nicht.
+
+Mit **aktion <- "vorbereiten"** erzeugst du einen neuen Laufordner mit **messungen.csv**, **kanalzuordnung.csv**, dem Hub-Datenstand und einer Kopie des verwendeten Skripts. Der Bericht nennt übernommene, fehlende und außerhalb des Einsatzzeitraums liegende Werte. Der Beginn eines Einsatzes ist eingeschlossen, sein Ende ausgeschlossen.
+
+Die Werte werden zunächst mit **qc=verdacht** übernommen. Nach der dokumentierten Messdatenprüfung kannst du den Status im Skript bewusst auf **ok** setzen und einen neuen Lauf erzeugen. Das Skript korrigiert keine Messwerte automatisch. Die zeitliche Anpassung an PALM-Ausgaben ist ein späterer Arbeitsschritt.
+
+## 5 · Übergabe an PALM
+
+Die Klassifikation liefert Baumklassen und Strukturmerkmale. Für die Wintervarianten müssen daraus noch begründete LAD-/BAD-Felder festgelegt und kalibriert werden. Die ältere TLS-Funktion zur LAD-Schätzung skaliert Rücklaufzahlen relativ zum Maximum; sie wird deshalb hier nicht ungeprüft als physikalische Wintermessung eingesetzt.
+
+**R/07_palm_uebergabe.R** verbindet bereits festgelegte LAD-/BAD-Raster mit dem Gelände aus Schritt 04:
+
+1. Installiere bei Bedarf über die Aktion **installieren** die benötigten Python-Pakete.
+2. Trage die Pfade zu den mehrbandigen LAD- und BAD-Rastern ein. Ein Band entspricht einer Schicht über Grund, die Dichte steht in m²/m³. Gitter und Ausschnitt müssen zum Gelände passen.
+3. Dokumentiere Herkunft, Parameterentscheidung und Kalibrierung unter **herkunft_dichten**. Trage Schichtdicke und Beginn des vorgesehenen Modellfalls ein.
+4. Nach fachlicher Prüfung der Parametrisierung setze **parameterisierung_geprueft <- TRUE** und führe **exportieren** aus.
+
+Die geometrische Übergabe nutzt die vorhandenen KlimaCheck-Funktionen für Kronenvolumen und NetCDF-Ausgabe. Sie prüft Rasterformen und Dichten, übernimmt den Gelände-Höhenbezug und übersetzt von Karten- in PALM-Orientierung.
+
+**geometrie.nc ist noch kein vollständiger PALM-Fall.** Boden- und Oberflächenparameter, meteorologischer Antrieb, Modellränder, die übrigen Baumvarianten und die Solverkonfiguration sind gesondert anzuschließen. Diese Grenze steht auch in der erzeugten Datei und ihrem Herkunftsbericht.
+
+## 6 · Prüfstand und Unterstützung
+
+Der verbundene Ablauf von synthetischen ALS-/RGBI-Rohdaten über TLS-Rücklaufprofile bis zur RF-Klassifikation und getrennten Referenzprüfung ist ausgeführt. Auch die Klimadatenzuordnung und die geometrische KlimaCheck-Übergabe sind an synthetischen Fällen geprüft. Das sind technische Funktionsprüfungen, keine Gütenachweise für den realen Wald.
+
+Die tatsächlichen Standortdaten, die reale Hub-Stationsauswahl und die Bedienung auf einem Windows-Rechner sind noch zu prüfen. Bei einem Abbruch halte Skript, Einstellung und Fehlermeldung fest; bei Verarbeitungsläufen gehört **verarbeitung.log** dazu. Die Betreuung prüft mit dir, ob Eingaben fehlen, ein technischer Fehler vorliegt oder eine fachliche Anpassung nötig ist.

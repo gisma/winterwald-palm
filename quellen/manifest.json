@@ -1,0 +1,166 @@
+{
+  "schema_version": 1,
+  "note": "Unveränderte Quellkopien aus lokalen Checkouts; Git-Commit ist keine Behauptung eines veröffentlichten Release. Dateiprüfsummen legen die verwendeten Inhalte fest.",
+  "sources": {
+    "tls": {
+      "origin": "https://github.com/gisma-courses/tls-tree-climate.git",
+      "commit": "4c5f92cea9bde97a39ff630caeed62d1557cfb47",
+      "checkout_dirty": true,
+      "files": {
+        "src/new_utils.R": {
+          "sha256": "04b06ed84f3880c3982c13ebd2ac0fe1ed6da3eeec34a6b67af1cba94fb9258b",
+          "differs_from_commit": false
+        },
+        "LICENSE": {
+          "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+          "differs_from_commit": false
+        }
+      }
+    },
+    "envimetR": {
+      "origin": "https://github.com/gisma/envimetR.git",
+      "commit": "893cc572a00123185ad4521d4de1dd41bf734662",
+      "checkout_dirty": true,
+      "files": {
+        "src/functions/funs_rs_classify.R": {
+          "sha256": "eecc42598a29c0347cc2f0d3e07b5348c27f923227f40fc41322a5af856ee8a2",
+          "differs_from_commit": false
+        },
+        "src/40_high_resolution data_model_training.R": {
+          "sha256": "30352f151b238c899ae9851d9389c0579199f84eae1bcd1342ed858e4c484af0",
+          "differs_from_commit": false
+        },
+        "LICENSE": {
+          "sha256": "3f1480a464bcd49c81c95e03c8df3cd9dc7db19578c87d079897c6248171e357",
+          "differs_from_commit": false
+        }
+      }
+    },
+    "klimacheck": {
+      "origin": "git@github.com:gisma/klimacheck.git",
+      "commit": "34c68157d2eb2f5c1f58c0da396a97fac3e0ec21",
+      "checkout_dirty": true,
+      "files": {
+        "LICENSE": {
+          "sha256": "8486a10c4393cee1c25392769ddd3b2d6c242d6ec7928e1414efff7dfb2f07ef",
+          "differs_from_commit": false
+        },
+        "core/klimacheck_core/palm_baum.py": {
+          "sha256": "d31d6dbb5ff6bc673fdd0c15ffcc3fbde89b2eaa129e63a84fe94ee55805d7da",
+          "differs_from_commit": false
+        },
+        "core/klimacheck_core/auftraege.py": {
+          "sha256": "5dd1388c6301937622bf3bd8fb2a4e9438089de418e8315ece2c43d331719c52",
+          "differs_from_commit": false
+        },
+        "core/klimacheck_core/komfort.py": {
+          "sha256": "f73160abbd90489aedbe06d84d9f34387692f8548a7cc88dbea814d2f5b71dba",
+          "differs_from_commit": false
+        },
+        "core/klimacheck_core/szenario.py": {
+          "sha256": "cffb266319e9464524be01dddc46710247ed33255883937de3664a2f8efbf71b",
+          "differs_from_commit": false
+        },
+        "core/klimacheck_core/laufzeit.py": {
+          "sha256": "3d975b60bc7d82e79eea9f8aa2cadf1b22df3ea71bb5a0fbbe02383e69b5182c",
+          "differs_from_commit": false
+        },
+        "core/klimacheck_core/modellexport.py": {
+          "sha256": "48d95f2bd970148b627312f1440d1030368f43df4475f8546aa8675f92a31891",
+          "differs_from_commit": false
+        },
+        "core/klimacheck_core/referenzzustand.py": {
+          "sha256": "9a5ad68770e27c67bf83f95ff4a054a1fee53c3676e1dcee21ff800ecee1e380",
+          "differs_from_commit": false
+        },
+        "core/klimacheck_core/meldungen.py": {
+          "sha256": "befc65a6c65e937036e2491ae5c5ac5e518019117ef62344a6b31a4dbbdd3543",
+          "differs_from_commit": false
+        },
+        "core/klimacheck_core/__init__.py": {
+          "sha256": "8dcb14b822ecad14b350ec4d064f1d3278f443d6ed74afd28fef6ae424df75de",
+          "differs_from_commit": false
+        },
+        "core/klimacheck_core/materialbestand.py": {
+          "sha256": "a9ccb28af6ae9ba4f17c8955382a5c0ca05fbaea357f75ee2342eb14d769661b",
+          "differs_from_commit": false
+        },
+        "core/klimacheck_core/kronenvolumen.py": {
+          "sha256": "d8bf102a6044d4f99947468ddc10ed68a80b30ea8f82a5fa51dd8395c1bc1b69",
+          "differs_from_commit": false
+        },
+        "core/klimacheck_core/standort.py": {
+          "sha256": "3f12094099f90f200ada2a0b679974e5f97d0ee7183ec6e3a3ee416037494437",
+          "differs_from_commit": true
+        },
+        "core/klimacheck_core/antrieb.py": {
+          "sha256": "ddb8b7e115e03e5688e9eecd8af956b90c4acfd563ae6de17306c46a8daa8fdc",
+          "differs_from_commit": false
+        },
+        "core/klimacheck_core/palm_treiber.py": {
+          "sha256": "af3ea6bfe0af3e7e20a6036052693bccb2040ffe9e7dc175686f7deb2618260d",
+          "differs_from_commit": false
+        },
+        "core/klimacheck_core/ablage.py": {
+          "sha256": "6b578d4d4dfcc8ab85a31bd1b27e8a0e88f986c9930160307b7060ef3158cc57",
+          "differs_from_commit": false
+        },
+        "core/klimacheck_core/szenario_paket.py": {
+          "sha256": "eb564afdf5809980b739b340c3342e785f13b9fe9ea212da6c38b59ff48ed49e",
+          "differs_from_commit": false
+        },
+        "core/klimacheck_core/schatten.py": {
+          "sha256": "b475b6b3f1c44ae150dbab3e459fd4be7c4242b8a73a9ae9166f985cf7956c8a",
+          "differs_from_commit": false
+        },
+        "core/klimacheck_core/fallrezept.py": {
+          "sha256": "670b288d612f61bb8a5140f30ac1da0ac4d7c3f7a6c06b9b6b7eeb6651ec8efc",
+          "differs_from_commit": false
+        },
+        "core/klimacheck_core/vegetation.py": {
+          "sha256": "ca0f9bbc49577fc3c3d47725c261d2804c4bb55536b9bd65806d7176cf9bbe85",
+          "differs_from_commit": false
+        },
+        "core/klimacheck_core/domain.py": {
+          "sha256": "1d75070bac0108e86c79ce92e86bc55555aebbdd3416d1cfdb5520e3c0dc8a3c",
+          "differs_from_commit": false
+        },
+        "core/klimacheck_core/laufkennzeichnung.py": {
+          "sha256": "3a032d97292b814647d2df4f7ceec0bac06cacb3878c34ff0951a2c41f6821cc",
+          "differs_from_commit": false
+        },
+        "core/klimacheck_core/referenzvergleich.py": {
+          "sha256": "cc6933d3be4e6eaf156febb9727698ac23435c6ce1d621a2a6a071168aaafad2",
+          "differs_from_commit": false
+        },
+        "core/klimacheck_core/ressourcen.py": {
+          "sha256": "0d0da9db67f9f0f2a0b2bf7612c21694de2d120081e232c387cd8c53b57b62a9",
+          "differs_from_commit": false
+        }
+      }
+    }
+  },
+  "adaptations": {
+    "envimetR/anpassung/ffs_train.R": {
+      "sha256": "fab12071767480351cb990dab9917c8146db1468a0e26ec6f28d6c5a152c0f70",
+      "based_on": "envimetR/src/functions/funs_rs_classify.R:ffs_train",
+      "changes": [
+        "verbose in caret::trainControl durch verboseIter ersetzt",
+        "ntree steuerbar gemacht",
+        "Clusterfreigabe auch im Fehlerfall; danach sequentielles foreach",
+        "Mit einem Kern sequentiell rechnen; kein unnötiger PSOCK-Prozess"
+      ]
+    },
+    "envimetR/anpassung/LICENSE": {
+      "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+      "based_on": "envimetR/src/functions/funs_rs_classify.R:ffs_train",
+      "changes": [
+        "verbose in caret::trainControl durch verboseIter ersetzt",
+        "ntree steuerbar gemacht",
+        "Clusterfreigabe auch im Fehlerfall; danach sequentielles foreach"
+      ]
+    }
+  },
+  "created_utc": "2026-12-03T22:22:10.232437+00:00",
+  "purpose": "Ausführbarer gemeinsamer Kursstand für TLS, RF und KlimaCheck; unveränderte Originale und dokumentierte RF-Anpassung."
+}

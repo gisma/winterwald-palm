@@ -59,4 +59,4 @@ python3 scripts/kurs.py rf
 
 Der aktuelle Adapter verarbeitet Punktreferenzen innerhalb eindeutig bestimmter ALS-Kronen. Referenzen außerhalb oder in mehreren Kronen werden mit einer Fehlermeldung zurückgewiesen. Die flächenhafte Klasse `offen_niedrig` ist damit noch nicht automatisiert.
 
-Die Betreuung richtet dafür die [Quellstände](quellrepos.qmd) ein. `geo` benötigt tatsächliche ALS-Dateien und RGBI-Luftbilder. `rf` benötigt zusätzlich zugeordnete Feldreferenzen. Jeder Aufruf erzeugt einen eigenen Laufordner mit Konfiguration und Protokoll. Die Verfahren und der jeweilige Prüfstand stehen unter [Stand](stand.qmd); technische Funktionsproben sind keine Gütenachweise am Standort.
+Die benötigten [Quellteile](quellrepos.qmd) sind mitgeliefert. Die kommentierten R-Aufrufe stehen unter [Daten aufbereiten](aufbereitung.qmd). `geo` benötigt tatsächliche ALS-Dateien und RGBI-Luftbilder. `rf` benötigt zusätzlich zugeordnete Feldreferenzen. Jeder Aufruf erzeugt einen eigenen Laufordner mit Konfiguration und Protokoll. Die Verfahren und der jeweilige Prüfstand stehen unter [Stand](stand.qmd); technische Funktionsproben sind keine Gütenachweise am Standort.

@@ -6,12 +6,13 @@ if (!file.exists("winterwald-palm.Rproj")) {
   stop("Zuerst winterwald-palm.Rproj in RStudio öffnen.", call. = FALSE)
 }
 
-pakete <- c("jsonlite", "sf", "terra", "lidR", "data.table")
+pakete <- c("jsonlite", "sf", "terra", "lidR", "data.table", "caret", "CAST", "randomForest", "foreach")
 # jsonlite: gespeicherte Projekteinstellungen lesen
 # sf: Punkte, Linien und Flächen bearbeiten
 # terra: Luftbilder und Höhenraster bearbeiten
 # lidR: Laserscans auswerten
 # data.table: die Rücklauftabellen aus dem TLS-Workflow bearbeiten
+# caret, CAST, randomForest, foreach: räumliche RF-Klassifikation aus envimetR
 
 # Persönliche Bibliothek statt eines schreibgeschützten Systemordners verwenden.
 bibliothek <- Sys.getenv("R_LIBS_USER")
@@ -45,5 +46,5 @@ if (file.exists("config/local.json")) {
   capture.output(sessionInfo(), file = bericht)
   cat("Versionsbericht gespeichert:\n", bericht, "\n")
 }
-cat("\nOK: Die fünf Geodaten-Pakete lassen sich laden.\n")
+cat("\nOK: Die neun Pakete für Geodaten und Klassifikation lassen sich laden.\n")
 cat("Als Nächstes: Anleitung Daten öffnen. Reale Standortdaten sind ein eigener Schritt.\n")

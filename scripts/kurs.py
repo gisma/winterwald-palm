@@ -136,7 +136,8 @@ def nrw_plan(args):
         if missing:raise ValueError(f'{product}: Kacheln fehlen im Katalog: {missing}. Kein vollständiger Downloadplan gespeichert.')
     plan={'schema_version':1,'created_utc':stamp(),'site_config_sha256':sha(ROOT/'config/site.json'),'bbox_utm32':site['acquisition_bbox_utm32'],'tiles':tiles,'resolved':bool(assets),'assets':assets,'note':'Aufnahmedatum aus Produktmetadaten nachtragen; Jahreszahl im DOP-Dateinamen ist kein exaktes Aufnahmedatum.'}
     write_json(base/'basis/metadaten/nrw-plan.json',plan)
-    print(json.dumps(plan,ensure_ascii=False,indent=2))
+    print('Downloadplan:',base/'basis/metadaten/nrw-plan.json')
+    for asset in assets:print(asset['product'].upper(),asset['tile'],asset['filename'])
 def nrw_download(args):
     base=data_root(args);p=base/'basis/metadaten/nrw-plan.json';plan=read_json(p)
     if not plan['assets']:raise ValueError('Plan enthält noch keine aus dem Katalog aufgelösten URLs. nrw-plan --online ausführen.')
@@ -157,6 +158,25 @@ def nrw_download(args):
         if not part.stat().st_size:raise ValueError(f'Leerer Download: {filename}')
         part.replace(p);record={**asset,'retrieved_utc':stamp(),'sha256':sha(p),'bytes':p.stat().st_size};records.append(record)
         write_json(manifest_path,records);print('Gespeichert:',filename)
+def nrw_check(args):
+    """Originaldateien mit dem vereinbarten Downloadplan und Manifest vergleichen."""
+    base=data_root(args)
+    plan=read_json(base/'basis/metadaten/nrw-plan.json')
+    if plan['site_config_sha256']!=sha(ROOT/'config/site.json'):
+        raise ValueError('Der Ausschnitt wurde verändert. Zuerst neu planen und die Auswahl prüfen.')
+    if not plan.get('resolved') or not plan.get('assets'):
+        raise ValueError('Es liegt noch kein aufgelöster Downloadplan vor. Schritt 02: planen.')
+    manifest=read_json(base/'basis/metadaten/downloads.json')
+    records={r['filename']:r for r in manifest}
+    for asset in plan['assets']:
+        filename=asset['filename'];record=records.get(filename)
+        path=base/'basis/raw'/asset['product']/filename
+        if not record or record.get('url')!=asset['url'] or not path.is_file():
+            raise ValueError('Datei oder Herkunft fehlt: '+filename+'. Schritt 02: laden.')
+        if path.stat().st_size!=record['bytes'] or sha(path)!=record['sha256']:
+            raise ValueError('Originaldatei weicht vom Download ab: '+filename)
+        print('Geprüft:',filename)
+    print('Die geplanten Originaldateien sind vollständig und unverändert vorhanden.')
 def field_findings(base):
     errors=[];notes=[];rows={}
     for name,columns in SCHEMA.items():
@@ -319,10 +339,11 @@ def geo(args):
     if args.command in ('rf','rf-pruefen'):
         errors,_,_=field_findings(base)
         if errors:raise ValueError('Vor RF zuerst feld-pruefen ausführen: '+'; '.join(errors))
-    if not (ROOT/'upstream.lock.json').exists():raise ValueError('Betreuung muss zuerst Quellstände festhalten')
-    sources(argparse.Namespace(lock=False,snapshot=False), required=('tls',) if args.command=='geo' else ('rf',))
+    # Keine privaten Git-Checkouts oder Rechnerpfade auf dem Kandidatenrechner voraussetzen.
+    from quellen import pruefen
+    provenance=pruefen(ROOT)
     run=base/'laeufe'/(stamp().replace(':','-')+'-'+uuid.uuid4().hex[:6]);run.mkdir(parents=True)
-    config={'data_root':str(base),'site':read_json(ROOT/'config/site.json'),'upstream_paths':local().get('upstream_paths',{}),'run_dir':str(run),'source_lock_sha256':sha(ROOT/'upstream.lock.json'),'site_config_sha256':sha(ROOT/'config/site.json'),'input_sha256':{str(p.relative_to(base)):sha(p) for p in (list((base/'basis/raw/als').glob('*.la[sz]'))+list((base/'basis/raw/dop').glob('*.jp2'))+[field_path(base,'referenzen')]) if p.is_file()}}
+    config={'data_root':str(base),'site':read_json(ROOT/'config/site.json'),'upstream_paths':{'tls':str(ROOT/'quellen/tls'),'rf':str(ROOT/'quellen/envimetR')},'run_dir':str(run),'source_provenance':provenance,'course_scripts_sha256':{name:sha(ROOT/name) for name in ('scripts/geo.R','scripts/kurs.py','scripts/quellen.py')},'site_config_sha256':sha(ROOT/'config/site.json'),'input_sha256':{str(p.relative_to(base)):sha(p) for p in (list((base/'basis/raw/als').glob('*.la[sz]'))+list((base/'basis/raw/dop').glob('*.jp2'))+[field_path(base,'referenzen')]) if p.is_file()}}
     write_json(run/'config.json',config)
     with (run/'verarbeitung.log').open('w') as log:
         proc=subprocess.run([local().get('rscript') or 'Rscript',str(ROOT/'scripts/geo.R'),args.command,str(run/'config.json')],stdout=log,stderr=subprocess.STDOUT)
@@ -342,13 +363,13 @@ def course_check(args):
     print(f'{len(qmd)} Quarto-Seiten: lokale Links und Literaturverweise geprüft.')
 def main(argv=None):
     parser=argparse.ArgumentParser(description=__doc__);sub=parser.add_subparsers(dest='command',required=True)
-    for cmd in ('start','status','nrw-plan','nrw-download','feld-pruefen','sensorvergleich','vergleichen','quellen-pruefen','geo','rf','rf-pruefen','kurs-pruefen'):
+    for cmd in ('start','status','nrw-plan','nrw-download','nrw-pruefen','feld-pruefen','sensorvergleich','vergleichen','quellen-pruefen','geo','rf','rf-pruefen','kurs-pruefen'):
         p=sub.add_parser(cmd);p.add_argument('--data-root')
         if cmd=='nrw-plan':
             p.add_argument('--online',action='store_true');p.add_argument('--als-index');p.add_argument('--dop-index')
         if cmd=='quellen-pruefen':p.add_argument('--lock',action='store_true');p.add_argument('--snapshot',action='store_true')
     args=parser.parse_args(argv)
-    functions={'start':start,'status':status,'nrw-plan':nrw_plan,'nrw-download':nrw_download,'feld-pruefen':field_check,'sensorvergleich':sensor_compare,'vergleichen':compare,'quellen-pruefen':sources,'geo':geo,'rf':geo,'rf-pruefen':geo,'kurs-pruefen':course_check}
+    functions={'start':start,'status':status,'nrw-plan':nrw_plan,'nrw-download':nrw_download,'nrw-pruefen':nrw_check,'feld-pruefen':field_check,'sensorvergleich':sensor_compare,'vergleichen':compare,'quellen-pruefen':sources,'geo':geo,'rf':geo,'rf-pruefen':geo,'kurs-pruefen':course_check}
     try:functions[args.command](args)
     except (ValueError,OSError,KeyError,json.JSONDecodeError) as e:print('ABBRUCH:',e,file=sys.stderr);return 2
     return 0

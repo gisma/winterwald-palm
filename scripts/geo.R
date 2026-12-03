@@ -102,14 +102,23 @@ if (mode == 'geo') {
     nz <- caret::nearZeroVar(dev[,predictors],saveMetrics=TRUE)
     predictors <- predictors[!nz$zeroVar]
     need(length(predictors)>=2,'Zu wenige veränderliche Merkmale')
-    ctrl <- trainControl(method='cv',index=idx,indexOut=groups,savePredictions='final',allowParallel=FALSE)
+    # Originalfunktion aus envimetR mit dokumentierter Kompatibilitätsanpassung.
+    source(file.path(cfg$upstream_paths$rf,'anpassung/ffs_train.R'))
     set.seed(2026)
-    selected <- CAST::ffs(dev[,predictors,drop=FALSE],dev$class,method='rf',metric='Kappa',trControl=ctrl,ntree=300,verbose=FALSE)
-    model <- selected
-    saveRDS(list(model=model,predictors=selected$selectedvars,geo=geo,source='RF/FFS/LLO nach envimetR; neuer Kursadapter'),file.path(out,'rf.rds'))
+    dev$ID <- dev$class
+    dev$FN <- dev$block_id
+    fitted <- ffs_train(trainingDF=dev,predictors=predictors,response='ID',spaceVar='FN',
+                        noLoc=length(groups),pVal=1,seed=2026,mtry=2,noClu=1,
+                        ntree=if(is.null(cfg$rf_ntree)) 300 else cfg$rf_ntree)
+    selected <- fitted[[1]]
+    model <- fitted[[2]]
+    saveRDS(list(model=model,predictors=names(model$trainingData)[names(model$trainingData)!='.outcome'],geo=geo,source='envimetR ffs_train; dokumentierte Kursanpassung'),file.path(out,'rf.rds'))
     write.csv(model$results,file.path(out,'entwicklung_cv.csv'),row.names=FALSE)
+    need(all(complete.cases(features[,predictors])), 'Kronenmerkmale enthalten Lücken; Bildabdeckung und Datenausschnitt vor der flächenhaften Vorhersage prüfen.')
     allpred <- predict(model,features[,predictors,drop=FALSE])
     write.csv(data.frame(crown_id=features$crown_id,class=allpred),file.path(out,'klassifikation.csv'),row.names=FALSE)
+    crowns$class <- as.character(allpred[match(crowns$crown_id,features$crown_id)])
+    st_write(crowns,file.path(out,'klassifikation.gpkg'),quiet=TRUE)
     write_json(list(run_dir=out),file.path(base,'basis/geodaten/rf-aktuell.json'))
   } else {
     rp <- file.path(base,'basis/geodaten/rf-aktuell.json');need(file.exists(rp),'Zuerst rf ausführen')

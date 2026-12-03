@@ -49,7 +49,7 @@ div.csl-indent {
 <script src="../site_libs/quarto-search/fuse.min.js"></script>
 <script src="../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../">
-<link href="../pages/literatur.html" rel="next">
+<link href="../pages/aufbereitung.html" rel="next">
 <link href="../pages/start.html" rel="prev">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
@@ -282,7 +282,7 @@ div.csl-indent {
   <div class="quarto-title-banner page-columns page-full">
     <div class="quarto-title column-body">
       <h1 class="title d-none d-lg-block">Daten</h1>
-            <p class="subtitle lead">Den Wald auf der Karte verstehen und die passenden Dateien übernehmen</p>
+            <p class="subtitle lead">Luftbilder, Laserscans und Wetterdaten für das Untersuchungsgebiet</p>
                       </div>
   </div>
     
@@ -339,14 +339,14 @@ div.csl-indent {
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../pages/literatur.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Literatur</span></a>
+  <a href="../pages/aufbereitung.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Daten aufbereiten</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../pages/stand.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Stand</span></a>
+  <a href="../pages/literatur.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Literatur</span></a>
   </div>
 </li>
     </ul>
@@ -361,8 +361,8 @@ div.csl-indent {
   <ul class="collapse">
   <li><a href="#den-standort-im-browser-ansehen" id="toc-den-standort-im-browser-ansehen" class="nav-link active" data-scroll-target="#den-standort-im-browser-ansehen">1 · Den Standort im Browser ansehen</a></li>
   <li><a href="#verstehen-welche-geodaten-du-benötigst" id="toc-verstehen-welche-geodaten-du-benötigst" class="nav-link" data-scroll-target="#verstehen-welche-geodaten-du-benötigst">2 · Verstehen, welche Geodaten du benötigst</a></li>
-  <li><a href="#die-übergebenen-geodaten-ablegen-und-öffnen" id="toc-die-übergebenen-geodaten-ablegen-und-öffnen" class="nav-link" data-scroll-target="#die-übergebenen-geodaten-ablegen-und-öffnen">3 · Die übergebenen Geodaten ablegen und öffnen</a></li>
-  <li><a href="#wetterdaten-ansehen-und-später-übernehmen" id="toc-wetterdaten-ansehen-und-später-übernehmen" class="nav-link" data-scroll-target="#wetterdaten-ansehen-und-später-übernehmen">4 · Wetterdaten ansehen und später übernehmen</a></li>
+  <li><a href="#geodaten-herunterladen-und-öffnen" id="toc-geodaten-herunterladen-und-öffnen" class="nav-link" data-scroll-target="#geodaten-herunterladen-und-öffnen">3 · Geodaten herunterladen und öffnen</a></li>
+  <li><a href="#klimadaten-herunterladen" id="toc-klimadaten-herunterladen" class="nav-link" data-scroll-target="#klimadaten-herunterladen">4 · Klimadaten herunterladen</a></li>
   <li><a href="#was-du-selbst-im-gelände-dokumentierst" id="toc-was-du-selbst-im-gelände-dokumentierst" class="nav-link" data-scroll-target="#was-du-selbst-im-gelände-dokumentierst">5 · Was du selbst im Gelände dokumentierst</a></li>
   <li><a href="#ablage" id="toc-ablage" class="nav-link" data-scroll-target="#ablage">6 · Deine Dateien wiederfinden</a></li>
   </ul>
@@ -377,23 +377,22 @@ div.csl-indent {
 
 
 <div class="guide-intro">
-<p><strong>Hier bringst du die Daten mit der Frage deiner Arbeit zusammen.</strong> Zuerst siehst du dir den Standort an. Danach unterscheidest du Luftbilder, Laserscans und Wetterreihen und lernst, wie du die bereitgestellten Dateien öffnest. Voraussetzung ist der abgeschlossene Abschnitt <a href="../pages/start.html">Projekt einrichten</a>.</p>
+<p>Für die Untersuchung benötigst du Luftbilder, Laserscans und Wetterdaten. Diese Seite erklärt ihren Zweck, die Ablage und das Öffnen in QGIS. Richte vorher die Programme und den Datenordner nach der Anleitung <a href="../pages/start.html">Projekt einrichten</a> ein.</p>
 </div>
-<p>Du musst nicht erst eine lange Liste von Dateiformaten lernen. Beginne mit diesen drei Fragen:</p>
 <div class="columns">
 <div class="column" style="width:33%;">
-<section id="wo-steht-welcher-wald" class="level3 data-card">
-<h3 class="anchored" data-anchor-id="wo-steht-welcher-wald">Wo steht welcher Wald?</h3>
+<section id="luftbild-und-feldaufnahme" class="level3 data-card">
+<h3 class="anchored" data-anchor-id="luftbild-und-feldaufnahme">Luftbild und Feldaufnahme</h3>
 <p>Das <strong>Luftbild</strong> zeigt die räumliche Anordnung von Kronen, Wegen und offenen Flächen. Deine <strong>Feldaufnahme</strong> prüft, was davon tatsächlich zum Bestand gehört.</p>
 </section>
 </div><div class="column" style="width:33%;">
-<section id="wie-ist-der-wald-aufgebaut" class="level3 data-card">
-<h3 class="anchored" data-anchor-id="wie-ist-der-wald-aufgebaut">Wie ist der Wald aufgebaut?</h3>
+<section id="waldstruktur" class="level3 data-card">
+<h3 class="anchored" data-anchor-id="waldstruktur">Waldstruktur</h3>
 <p>Der <strong>Laserscan</strong> enthält Höhenpunkte. Daraus werden unter anderem Gelände, Kronenhöhen und die vertikale Verteilung der Rückläufe abgeleitet.</p>
 </section>
 </div><div class="column" style="width:33%;">
-<section id="wie-kalt-ist-es-im-bestand" class="level3 data-card">
-<h3 class="anchored" data-anchor-id="wie-kalt-ist-es-im-bestand">Wie kalt ist es im Bestand?</h3>
+<section id="wetterdaten" class="level3 data-card">
+<h3 class="anchored" data-anchor-id="wetterdaten">Wetterdaten</h3>
 <p>Die <strong>Messstationen</strong> zeichnen Wettergrößen auf. Ihre Temperaturreihen dienen später zum Vergleich mit der Simulation.</p>
 </section>
 </div>
@@ -411,9 +410,9 @@ div.csl-indent {
 <li>Achte zunächst auf Wege, Waldgrenzen, Lichtungen und die Lage des Tälchens. Notiere zwei oder drei Merkmale, an denen du das Gebiet bei einer Begehung wiedererkennen würdest.</li>
 </ol>
 <p>Zur räumlichen Kontrolle: Der Orientierungspunkt liegt bei <strong>50.836765° nördlicher Breite, 7.361051° östlicher Länge</strong>. Das ist ein Anhaltspunkt für die Standortsuche, keine eingemessene Stationsposition. Die endgültige Untersuchungsfläche wird vor Ort abgegrenzt.</p>
-<p>Die Bezeichnungen im Portal können sich ändern. Wenn du nicht zur passenden Ansicht gelangst, verwende zunächst die Standortabbildung im Exposé und lass dir den Kartenausschnitt von der Betreuung zeigen. Aus der hier beschriebenen Bedienung wird kein erfolgreicher Standortdownload abgeleitet.</p>
+<p>Falls du den Ausschnitt im Portal nicht findest, verwende die Standortabbildung im Exposé zur Orientierung und kläre die Lage mit der Betreuung.</p>
 <div class="guide-check">
-<p><strong>Kontrolle:</strong> Du erkennst den im Exposé gezeigten Waldbereich wieder und kannst Wege und offene Flächen benennen. Eine Ansicht im Browser ist noch keine Datei auf deinem Rechner. Für die spätere Auswertung brauchst du zusätzlich die Originaldaten.</p>
+<p><strong>Kontrolle:</strong> Vergleiche Wege und Waldgrenzen mit der Abbildung im Exposé. Für die Auswertung benötigst du anschließend die Originaldateien aus Abschnitt 2.</p>
 </div>
 </section>
 </section>
@@ -429,42 +428,34 @@ div.csl-indent {
 <p>Bei einer Laserscan-Befliegung werden Entfernungen zur Oberfläche gemessen. Die gelieferten Punkte enthalten unter anderem eine Lage und eine Höhe. Viele solcher Punkte zusammen heißen <strong>Punktwolke</strong>. <strong>ALS</strong> steht für <em>Airborne Laser Scanning</em>, also Laserscanning aus der Luft.</p>
 <p>Für diese Arbeit brauchen wir die Punkte selbst, nicht nur eine fertige Höhenkarte. Originaldateien haben hier die Endung <strong>.laz</strong>. Daraus können wir beispielsweise ermitteln, wie hoch Rückläufe über dem Boden liegen und wie sie sich über die Bestandshöhe verteilen. Dichte, Erfassungszeit und vorhandene Punktklassen begrenzen, was daraus ableitbar ist <span class="citation" data-cites="nrwals nrwklassen">(<a href="#ref-nrwals" role="doc-biblioref">Bezirksregierung Köln, Geobasis NRW o.&nbsp;J.a</a>, <a href="#ref-nrwklassen" role="doc-biblioref">2020</a>)</span>.</p>
 </section>
-<section id="was-du-für-die-übergabe-bekommst" class="level3">
-<h3 class="anchored" data-anchor-id="was-du-für-die-übergabe-bekommst">Was du für die Übergabe bekommst</h3>
-<p>Die Betreuung legt gemeinsam mit dir den benötigten Ausschnitt fest. Im jetzigen technischen Beschaffungsausschnitt liegen zwei 1-km-Kacheln: <strong>384/5632 und 384/5633</strong>. Eine Kachel ist ein räumliches Teilstück der amtlichen Lieferung. Diese Nummern brauchst du zum Einstieg nicht selbst in Dateinamen umzusetzen.</p>
-<p>Zur Übergabe gehören:</p>
-<ul>
-<li>die <strong>RGBI-Luftbilder</strong>, damit du die Flächen im Untersuchungsgebiet ansehen und später Bildmerkmale verwenden kannst;</li>
-<li>die <strong>ALS-Punktwolken</strong>, aus denen Gelände und Waldstruktur abgeleitet werden;</li>
-<li>die <strong>Herkunftsangaben</strong>: Anbieter, räumlicher Ausschnitt, Aufnahmezeit soweit verfügbar, Abrufdatum und Bearbeitungsschritte.</li>
-</ul>
-<div class="callout callout-style-default callout-important callout-titled" title="Stand der Bereitstellung">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Wichtig</span>Stand der Bereitstellung
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Die Dateien für den realen Standort sind hier noch nicht als vollständig geprüftes Datenpaket bereitgestellt. Der automatische NRW-Download ist an gespeicherten Katalogbeispielen getestet; ein erfolgreicher Download und die Verarbeitung der echten Standortkacheln sind noch nachzuweisen. <strong>Mit Schritt 3 beginnst du, sobald die Betreuung dir die Dateien und ihre Zuordnung übergeben hat.</strong> Für die Standortorientierung kannst du schon jetzt Schritt 1 bearbeiten.</p>
-</div>
-</div>
+<section id="welche-dateien-du-herunterlädst" class="level3">
+<h3 class="anchored" data-anchor-id="welche-dateien-du-herunterlädst">Welche Dateien du herunterlädst</h3>
+<p>Der vorgesehene Ausschnitt umfasst die beiden 1-km-Kacheln <strong>384/5632 und 384/5633</strong>. Mit dem kommentierten Skript <strong>R/02_geodaten_laden.R</strong> lädst du die zugehörigen Luftbilder und Laserscans selbst vom NRW-Server. Es verwendet den in <strong>config/site.json</strong> festgelegten Ausschnitt.</p>
 </section>
 </section>
-<section id="die-übergebenen-geodaten-ablegen-und-öffnen" class="level2">
-<h2 class="anchored" data-anchor-id="die-übergebenen-geodaten-ablegen-und-öffnen">3 · Die übergebenen Geodaten ablegen und öffnen</h2>
-<section id="die-originaldateien-ablegen" class="level3">
-<h3 class="anchored" data-anchor-id="die-originaldateien-ablegen">Die Originaldateien ablegen</h3>
+<section id="geodaten-herunterladen-und-öffnen" class="level2">
+<h2 class="anchored" data-anchor-id="geodaten-herunterladen-und-öffnen">3 · Geodaten herunterladen und öffnen</h2>
+<section id="download-planen" class="level3">
+<h3 class="anchored" data-anchor-id="download-planen">Download planen</h3>
 <ol type="1">
-<li>Öffne im entpackten Projektordner <strong>Datenordner oeffnen.cmd</strong>. Der Explorer zeigt dir deinen Datenordner.</li>
-<li>Öffne <strong>basis</strong>, darin <strong>raw</strong>. <code>raw</code> bedeutet hier „unverarbeitete Originale“.</li>
-<li>Kopiere die übergebenen <strong>.jp2-Dateien</strong> in den Unterordner <strong>dop</strong>. DOP ist die Abkürzung für digitale Orthophotos.</li>
-<li>Kopiere die übergebenen <strong>.laz-Dateien</strong> in den Unterordner <strong>als</strong>.</li>
-<li>Lege die mitgelieferten Herkunftsangaben unter <strong>basis → metadaten</strong> ab.</li>
+<li>Öffne <strong>winterwald-palm.Rproj</strong> in RStudio.</li>
+<li>Öffne unter <strong>Files → R</strong> die Datei <strong>02_geodaten_laden.R</strong>. Im oberen Abschnitt sind Zweck, Voraussetzungen und Einstellungen kommentiert.</li>
+<li>Lass zunächst <strong>aktion &lt;- “planen”</strong> stehen und klicke auf <strong>Source</strong>.</li>
+<li>Die Konsole zeigt Produkte, Kacheln und Dateinamen. Es sollten ALS-Dateien mit der Endung <strong>.laz</strong> und RGBI-Luftbilder mit der Endung <strong>.jp2</strong> für beide Kacheln aufgeführt sein.</li>
+<li>Prüfe mit der Betreuung, ob der Ausschnitt zu deiner Untersuchung passt. Falls du ihn änderst, plane den Download danach neu.</li>
 </ol>
-<p>Wenn du eine ZIP mit diesen Daten erhältst, entpackst du sie zuerst in einen eigenen Zwischenordner und siehst dir ihren Inhalt an. Kopiere anschließend die zugeordneten Dateien an die oben genannten Stellen. Bestehende Dateien ersetzt du erst nach Rücksprache; neue Datenstände sollen nachvollziehbar bleiben.</p>
+<p>Das Skript liest die tatsächlichen Dateiadressen aus dem amtlichen Katalog. Es lädt in diesem Schritt noch keine großen Geodatendateien herunter. Der Plan wird unter <strong>basis → metadaten → nrw-plan.json</strong> gespeichert.</p>
+</section>
+<section id="dateien-herunterladen-und-prüfen" class="level3">
+<h3 class="anchored" data-anchor-id="dateien-herunterladen-und-prüfen">Dateien herunterladen und prüfen</h3>
+<ol type="1">
+<li>Ändere im selben Skript die Einstellung auf <strong>aktion &lt;- “laden”</strong>, speichere mit <strong>Strg + S</strong> und klicke auf <strong>Source</strong>.</li>
+<li>Warte, bis der Download abgeschlossen ist. Die Dateien können groß sein; starte währenddessen keinen zweiten Aufruf. Die Konsole nennt jede gespeicherte Datei.</li>
+<li>Stelle anschließend auf <strong>aktion &lt;- “pruefen”</strong> um und führe das Skript erneut aus. Es kontrolliert, ob alle geplanten Dateien vorhanden sind und mit ihren gespeicherten Prüfsummen übereinstimmen.</li>
+<li>Öffne <strong>Datenordner oeffnen.cmd</strong>. Unter <strong>basis → raw → dop</strong> liegen die Luftbilder, unter <strong>basis → raw → als</strong> die Laserscans.</li>
+</ol>
+<p>Ein erneuter Downloadaufruf überspringt bereits vorhandene, unveränderte Dateien. Abgebrochene Downloads können erneut gestartet werden. Falls eine vorhandene Originaldatei von der gespeicherten Prüfsumme abweicht, bricht das Skript ab; kläre dann die Ursache, bevor du Dateien ersetzt.</p>
+<p>Zur Datendokumentation gehören Anbieter, Ausschnitt, Aufnahmezeit, Abrufdatum und Verarbeitungsschritte. Downloadadressen, Abrufzeit und Prüfsummen speichert das Skript. <strong>Aufnahmezeit und Belaubung prüfst und ergänzt du anhand der Produktmetadaten.</strong> Der Zeitpunkt des Downloads ist nicht der Aufnahmezeitpunkt.</p>
 </section>
 <section id="ein-luftbild-in-qgis-anzeigen" class="level3">
 <h3 class="anchored" data-anchor-id="ein-luftbild-in-qgis-anzeigen">Ein Luftbild in QGIS anzeigen</h3>
@@ -480,7 +471,7 @@ div.csl-indent {
 <p><strong>Kontrolle:</strong> Das Luftbild erscheint in QGIS, und beim Zoomen erkennst du Strukturen des Waldes. Der Orientierungspunkt soll in derselben Umgebung liegen. Eine sinnvolle Bildschirmdarstellung bestätigt noch nicht, dass die vier Bildkanäle für die Klassifikation richtig zugeordnet sind.</p>
 </div>
 <div class="callout callout-style-default callout-note callout-titled" title="Die Karte ist grau, die Farben sind ungewöhnlich oder der Punkt liegt weit weg">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -489,18 +480,18 @@ div.csl-indent {
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-2" class="callout-2-contents callout-collapse collapse">
+<div id="callout-1" class="callout-1-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>Prüfe zuerst, ob du auf den <strong>Luftbild-Layer</strong> gezoomt hast und sein Häkchen links gesetzt ist. Ein RGBI-Bild kann wegen der zusätzlichen Bildkanäle zunächst ungewohnte Farben zeigen. Verstelle nicht versuchsweise Lage oder Koordinatensystem, um den Punkt passend zu ziehen. Notiere den Dateinamen und zeige der Betreuung die Darstellung. Die Bandzuordnung und das Koordinatensystem werden anhand der Lieferung geprüft.</p>
 <p>Ein rotes Ausrufezeichen am Layer bedeutet häufig, dass QGIS eine referenzierte Datei nicht mehr findet. Das passiert beispielsweise nach dem Verschieben oder Umbenennen der Bilddatei. Öffne sie erneut vom gespeicherten Ablageort aus.</p>
 </div>
 </div>
 </div>
-<p>Die <strong>.laz-Dateien</strong> werden im nächsten Auswertungsschritt mit R verarbeitet. Du musst jetzt noch keine Punktwolke rendern oder Baumsegmentierung ausführen. Zunächst soll klar sein, welche Dateien geliefert wurden und ob sie zum richtigen Wald gehören.</p>
+<p>Die <strong>.laz-Dateien</strong> werden im nächsten Auswertungsschritt mit R verarbeitet. Prüfe zunächst, ob die gelieferten Dateien den vereinbarten Ausschnitt abdecken.</p>
 </section>
 </section>
-<section id="wetterdaten-ansehen-und-später-übernehmen" class="level2">
-<h2 class="anchored" data-anchor-id="wetterdaten-ansehen-und-später-übernehmen">4 · Wetterdaten ansehen und später übernehmen</h2>
+<section id="klimadaten-herunterladen" class="level2">
+<h2 class="anchored" data-anchor-id="klimadaten-herunterladen">4 · Klimadaten herunterladen</h2>
 <section id="im-ecowitt-portal-orientieren" class="level3">
 <h3 class="anchored" data-anchor-id="im-ecowitt-portal-orientieren">Im Ecowitt-Portal orientieren</h3>
 <p>Die Stationen übertragen Messwerte in die Ecowitt-Cloud. Die Betreuung stellt dir den <a href="https://www.ecowitt.net/home/share?authorize=FD7E9Q">geteilten Ecowitt-Zugang zur Wetteransicht</a> bereit.</p>
@@ -510,66 +501,87 @@ div.csl-indent {
 <li>Prüfe bei einer Besprechung mit der Betreuung, welcher reale Messort hinter dieser Stationsbezeichnung steht. Eine Bezeichnung wie „Outdoor“ oder eine Kanalnummer erklärt noch nicht, wo ein Sensor hängt.</li>
 <li>Falls die geteilte Ansicht eine Anmeldung verlangt oder nicht lädt, melde dies der Betreuung. Du brauchst für den geplanten Datenbezug keine eigenen Ecowitt-API-Schlüssel.</li>
 </ol>
-<p>Das Ablesen dient hier nur dazu, die Anzeige zu verstehen. <strong>Du tippst keine Wetterreihen von der Website ab.</strong> Ein einzelner angezeigter Wert und eine zeitlich gemittelte Messreihe sind außerdem nicht automatisch dasselbe. Vor der Auswertung werden Zeitbezug und Messintervall geklärt.</p>
+<p>Für die Auswertung lädst du die Messreihen als Dateien herunter. Die Portalansicht dient zur Kontrolle von Station, Zeitpunkt und angezeigten Messgrößen.</p>
 </section>
-<section id="wie-die-dateien-zu-deinem-projekt-kommen" class="level3">
-<h3 class="anchored" data-anchor-id="wie-die-dateien-zu-deinem-projekt-kommen">Wie die Dateien zu deinem Projekt kommen</h3>
-<p>Die Betreuung betreibt dafür einen getrennten <strong>Ecowitt-Datenhub</strong>. Das ist die zentrale Sammlung der abgerufenen Messreihen. Dort werden die Stationen in getrennten Verzeichnissen archiviert. Dein Projekt erhält daraus gezielt die für diese Arbeit ausgewählten Stationen und Zeiträume.</p>
-<div class="callout callout-style-default callout-important callout-titled" title="Der Messreihendownload ist noch nicht für die Arbeit freigegeben">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Wichtig</span>Der Messreihendownload ist noch nicht für die Arbeit freigegeben
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Die tatsächlichen Stationen sind in der Kursauswahl noch nicht zugeordnet. Auch die Veröffentlichung und der erste reale Abruf des Datenhubs stehen noch aus. Die Betreuung muss dies zuerst einrichten und auf deinem Rechner den Downloadclient bereitstellen. Du musst dafür keine Paketdatei auswählen und keine Stations-ID in eine Konfigurationsdatei eintragen.</p>
-</div>
-</div>
-<p><strong>Nach dieser Übergabe</strong> gehst du so vor:</p>
+<section id="hub-client-einmal-installieren" class="level3">
+<h3 class="anchored" data-anchor-id="hub-client-einmal-installieren">Hub-Client einmal installieren</h3>
+<p>Der Ecowitt-Datenhub sammelt die Messreihen der Stationen. Du lädst daraus die benötigten Stationspakete selbst herunter. Der kommentierte Aufruf steht in <strong>R/03_klimadaten_laden.R</strong>.</p>
 <ol type="1">
-<li>Öffne im Explorer deinen entpackten Projektordner <strong>winterwald-palm</strong>.</li>
-<li>Doppelklicke auf <strong>Messdaten laden.cmd</strong>. Ein Textfenster öffnet sich.</li>
-<li>Warte auf die Ausgabe. Bei einem erfolgreichen Abruf stehen dort <strong>Datenstand</strong>, <strong>Stationen</strong> und <strong>Dateien</strong>. Lies nach, ob die genannten Stationen mit der vereinbarten Liste übereinstimmen.</li>
-<li>Notiere den angezeigten Datenstand für deine Auswertung. Ein Datenstand ist eine festgehaltene Fassung der Messsammlung. Ein späterer Abruf kann inzwischen ergänzte oder korrigierte Werte enthalten; deshalb wird die verwendete Fassung dokumentiert.</li>
-<li>Öffne <strong>Datenordner oeffnen.cmd</strong> und gehe zu <strong>messung → ecowitt</strong>. Die Hilfe hat die heruntergeladenen Dateien dort abgelegt. Unter <strong>snapshots</strong> liegen die gespeicherten Fassungen, darin unter <strong>stations</strong> je ein Ordner pro ausgewählter Station.</li>
+<li>Öffne die <a href="https://github.com/gisma/ecowitt-datenhub/releases">Releases des Ecowitt-Datenhubs</a>. Lade die mit der Betreuung vereinbarte <strong>ecowitt_datenhub-…whl</strong> aus einem <strong>Code-Release</strong> herunter. Die WHL-Datei enthält das Downloadprogramm; die Messreihen liegen getrennt in den Daten-Releases.</li>
+<li>Öffne in RStudio <strong>R/03_klimadaten_laden.R</strong> und setze <strong>aktion &lt;- “installieren”</strong>.</li>
+<li>Klicke auf <strong>Source</strong>. Wähle im Dateidialog die heruntergeladene WHL-Datei. Das Skript installiert den Client für das in der Einrichtung verwendete Python.</li>
+<li>Stelle danach wieder auf <strong>aktion &lt;- “laden”</strong> um.</li>
 </ol>
-<p>Die ursprünglichen Antworten des Wetterdienstes bleiben erhalten. Daraus erzeugte Tabellen liegen je Station unter <strong>tables</strong>. Sie sind noch keine fertig geprüften Modellvergleichsdaten. Die Zuordnung zu Messort, Sensorhöhe und Einsatzzeit wird zusätzlich benötigt. Die automatische Verbindung mit dem Stationskataster ist noch zu ergänzen.</p>
-<div class="callout callout-style-default callout-note callout-titled" title="Es wird eine Fehlermeldung statt eines Datenstands angezeigt">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Hinweis</span>Es wird eine Fehlermeldung statt eines Datenstands angezeigt
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-4" class="callout-4-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<p>Wenn dort steht, dass die Stationsauswahl fehlt oder der Hub-Client nicht installiert ist, fehlt noch ein Teil der Bereitstellung durch die Betreuung. Die Auswahl wird nicht durch einen Abruf aller Stationen ersetzt. Fotografiere die Meldung und gib sie weiter. Wenn ein Download unterwegs abbricht, starte ihn nach Klärung erneut; bearbeite keine unvollständigen Archive von Hand.</p>
-</div>
-</div>
-</div>
+<p>Der Hub-Client liegt bisher lokal als gebautes Paket vor; seine Veröffentlichung steht noch aus. Bis dahin kann die Betreuung dir dieselbe WHL-Datei bereitstellen. Installation, Auswahl und Download führst du selbst aus.</p>
 </section>
-</section>
-<section id="was-du-selbst-im-gelände-dokumentierst" class="level2">
-<h2 class="anchored" data-anchor-id="was-du-selbst-im-gelände-dokumentierst">5 · Was du selbst im Gelände dokumentierst</h2>
-<p><strong>Die Betreuung plant das Messnetz.</strong> Der momentane Aufbau ist provisorisch. Du übernimmst die Betreuung der vereinbarten Stationen und bringst sie gegebenenfalls nach dem abgestimmten Plan aus. Eigenmächtige Änderungen an Position oder Messhöhe würden die Vergleichbarkeit der Reihen beeinträchtigen; notwendige Anpassungen werden gemeinsam festgelegt und dokumentiert.</p>
-<p>Für jede tatsächliche Aufstellung hältst du fest: Standort, Gerätekennung, Beginn und Ende des Einsatzes, Messhöhe bzw. Messtiefe, Befestigung und Strahlungsschutz. Fotografiere den Sensor aus der Nähe und seine Umgebung. So lässt sich später erkennen, ob beispielsweise ein Ast den Sensor verdeckte oder ein Gerät umgehängt wurde.</p>
-<p>Diese Angaben sollen über <strong>QField</strong>, eine Karten- und Formular-App für die Feldaufnahme, erfasst werden. Das dazu passende Formularprojekt und die Anleitung für Übertragung, Offline-Nutzung und Rückgabe sind noch vorzubereiten. Die bisherige Orientierungskarte ist <strong>noch kein fertiges QField-Aufnahmeprojekt</strong>. Vor dem Feldeinsatz werden Karte und Formulare gemeinsam auf dem tatsächlich verwendeten Mobilgerät ausprobiert.</p>
-<p>Deine Beobachtungen zu Baumarten und Kronenzustand sind eine weitere eigene Aufnahme. Sie werden nicht aus den Wetterdaten ersetzt. Ihre Verwendung zum Trainieren oder unabhängigen Prüfen der Klassifikation wird im Aufnahmeplan getrennt festgelegt.</p>
-</section>
-<section id="ablage" class="level2">
-<h2 class="anchored" data-anchor-id="ablage">6 · Deine Dateien wiederfinden</h2>
-<p>Für den Einstieg brauchst du nur diese vier Orte. Du erreichst sie über <strong>Datenordner oeffnen.cmd</strong>:</p>
+<section id="stationen-und-zeitraum-auswählen" class="level3">
+<h3 class="anchored" data-anchor-id="stationen-und-zeitraum-auswählen">Stationen und Zeitraum auswählen</h3>
+<p>Im oberen Abschnitt von <strong>R/03_klimadaten_laden.R</strong> stehen die Einstellungen:</p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 50%">
 <col style="width: 50%">
 </colgroup>
+<thead>
+<tr class="header">
+<th>Einstellung</th>
+<th>Was du einträgst</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>stationen</strong></td>
+<td>Vereinbarte Hub-IDs, etwa <strong>c(“ID1”, “ID2”)</strong>. Das sind Platzhalter; verwende die tatsächlich eingerichteten IDs.</td>
+</tr>
+<tr class="even">
+<td><strong>jahre</strong></td>
+<td>Benötigte Jahre, etwa <strong>c(“2026”, “2027”)</strong>. <strong>character(0)</strong> lädt alle verfügbaren Jahre der ausgewählten Stationen.</td>
+</tr>
+<tr class="odd">
+<td><strong>datenstand</strong></td>
+<td>Zunächst <strong>“latest”</strong> oder den konkret vereinbarten Namen eines Daten-Releases.</td>
+</tr>
+<tr class="even">
+<td><strong>aktualisieren</strong></td>
+<td>Zunächst <strong>FALSE</strong>. <strong>TRUE</strong> wählt bewusst einen neuen Datenstand.</td>
+</tr>
+</tbody>
+</table>
+<p>Die tatsächlichen Stations-IDs für diese Arbeit sind noch zuzuordnen. Vereinbare sie mit der Betreuung, bevor du den Download startest. Eine leere Stationsliste führt zu einer Fehlermeldung und lädt nicht sämtliche Stationen.</p>
+</section>
+<section id="messreihen-laden-und-ergebnis-kontrollieren" class="level3">
+<h3 class="anchored" data-anchor-id="messreihen-laden-und-ergebnis-kontrollieren">Messreihen laden und Ergebnis kontrollieren</h3>
+<ol type="1">
+<li>Trage Stationen und Jahre ein, speichere das Skript und klicke auf <strong>Source</strong>.</li>
+<li>Die Abschlussmeldung nennt <strong>Stationen</strong>, <strong>Datenstand</strong> und unter <strong>Dateien</strong> den Speicherort. Kontrolliere Auswahl und Zeitraum anhand der heruntergeladenen Tabellen.</li>
+<li>Notiere den Datenstand im Forschungslogbuch. Ein erneuter Abruf derselben Auswahl verwendet diese Fassung. Wenn du später bewusst aktualisierst, bleiben frühere Fassungen erhalten.</li>
+<li>Öffne <strong>Datenordner oeffnen.cmd → messung → ecowitt</strong>. Die Pakete sind dort je Datenstand und Station abgelegt.</li>
+</ol>
+<p>Das Skript nutzt den Download- und Prüfcode des getrennten Hub-Repos. Ecowitt-API-Schlüssel brauchst du dafür nicht. Bei einer Fehlermeldung kopiere den Text aus der Konsole und bespreche ihn mit der Betreuung.</p>
+</section>
+<section id="messkanäle-den-stationseinsätzen-zuordnen" class="level3">
+<h3 class="anchored" data-anchor-id="messkanäle-den-stationseinsätzen-zuordnen">Messkanäle den Stationseinsätzen zuordnen</h3>
+<p>Mit <strong>R/06_klimadaten_aufbereiten.R</strong> setzt du die Arbeit nach dem Download fort:</p>
+<ol type="1">
+<li>Lass zunächst <strong>aktion &lt;- “uebersicht”</strong> stehen und führe das Skript aus. Es zeigt Stationen, Kanäle, Einheitencodes, Aufzeichnungsintervalle und Zeiträume der geladenen Tabellen.</li>
+<li>Ordne im Abschnitt <strong>zuordnung</strong> die Temperaturkanäle den dokumentierten Geräteeinsätzen aus <strong>feld/stationen.csv</strong> zu. Prüfe Sensor, Messhöhe, Einheit und Zeitbezug gemeinsam mit der Aufstellungsdokumentation.</li>
+<li>Stelle auf <strong>aktion &lt;- “vorbereiten”</strong> um. Das Skript schreibt die zugeordneten Messungen und einen Bericht in einen neuen Laufordner. Die heruntergeladenen Originale bleiben erhalten.</li>
+<li>Prüfe im Bericht, welche Werte außerhalb der Einsatzzeit liegen oder fehlen. Erst nach dieser Kontrolle übernimmst du die vorbereitete <strong>messungen.csv</strong> nach <strong>messung → import</strong>; eine vorhandene Fassung sicherst du vorher.</li>
+</ol>
+<p>Der erste Adapter verarbeitet Lufttemperatur in °C. Er interpoliert keine Lücken und fasst Zeitintervalle nicht automatisch zusammen. Neu übernommene Werte erhalten zunächst den Prüfstatus <strong>verdacht</strong>; die Freigabe für eine Auswertung wird nach der Datenprüfung dokumentiert. Die einzelnen Arbeitsschritte erläutert auch <a href="../pages/aufbereitung.html">Daten aufbereiten</a>.</p>
+</section>
+</section>
+<section id="was-du-selbst-im-gelände-dokumentierst" class="level2">
+<h2 class="anchored" data-anchor-id="was-du-selbst-im-gelände-dokumentierst">5 · Was du selbst im Gelände dokumentierst</h2>
+<p><strong>Die Betreuung plant das Messnetz.</strong> Der momentane Aufbau ist provisorisch. Du betreust die vereinbarten Stationen und bringst sie gegebenenfalls nach dem abgestimmten Plan aus. Änderungen an Position oder Messhöhe stimmst du mit der Betreuung ab und dokumentierst sie.</p>
+<p>Für jede tatsächliche Aufstellung hältst du fest: Standort, Gerätekennung, Beginn und Ende des Einsatzes, Messhöhe bzw. Messtiefe, Befestigung und Strahlungsschutz. Fotografiere den Sensor aus der Nähe und seine Umgebung. So lässt sich später erkennen, ob beispielsweise ein Ast den Sensor verdeckte oder ein Gerät umgehängt wurde.</p>
+<p>Diese Angaben erfasst du mit <strong>QField</strong>, einer Karten- und Formular-App für die Feldaufnahme. Das Formularprojekt wird noch vorbereitet und vor dem ersten Feldeinsatz gemeinsam auf deinem Mobilgerät getestet.</p>
+<p>Baumarten und Kronenzustand nimmst du ebenfalls vor Ort auf. Der Aufnahmeplan legt fest, welche Referenzen zum Trainieren und welche zum unabhängigen Prüfen der Klassifikation verwendet werden.</p>
+</section>
+<section id="ablage" class="level2">
+<h2 class="anchored" data-anchor-id="ablage">6 · Deine Dateien wiederfinden</h2>
+<p>Für den Einstieg brauchst du nur diese vier Orte. Du erreichst sie über <strong>Datenordner oeffnen.cmd</strong>:</p>
+<table class="caption-top table">
 <thead>
 <tr class="header">
 <th>Du suchst …</th>
@@ -582,24 +594,24 @@ div.csl-indent {
 <td><strong>basis → geodaten → winterwald.qgs</strong></td>
 </tr>
 <tr class="even">
-<td>die übergebenen Original-Luftbilder</td>
+<td>die heruntergeladenen Original-Luftbilder</td>
 <td><strong>basis → raw → dop</strong></td>
 </tr>
 <tr class="odd">
-<td>die übergebenen Original-Laserscans</td>
+<td>die heruntergeladenen Original-Laserscans</td>
 <td><strong>basis → raw → als</strong></td>
 </tr>
 <tr class="even">
-<td>die ausgewählten Wetterdaten nach ihrer Freigabe</td>
+<td>die heruntergeladenen Klimadaten</td>
 <td><strong>messung → ecowitt</strong></td>
 </tr>
 </tbody>
 </table>
 <p>Eigene Aufnahmen und Ergebnisse sicherst du regelmäßig auf dem mit der Betreuung vereinbarten Laufwerk. Das Hochladen der Kursunterlagen auf GitHub sichert diese außerhalb liegenden Dateien nicht mit. Originaldateien bleiben erhalten; spätere Bearbeitungen werden zusätzlich abgelegt.</p>
 <div class="guide-check">
-<p><strong>Für die nächste Besprechung:</strong> Zeige den Standort auf der Karte, erläutere in eigenen Worten den Unterschied zwischen Luftbild und Laserscan und bringe die Liste der bereits erhaltenen Dateien mit. Halte ausdrücklich fest, welche Daten noch fehlen. Eine leere Ablage wird nicht mit Beispieldaten als reale Aufnahme gefüllt.</p>
+<p><strong>Für die nächste Besprechung:</strong> Halte den Kartenausschnitt und eine Übersicht der erhaltenen und noch fehlenden Daten bereit. Notiere Abweichungen zwischen Luftbild, Laserscan und deinen Beobachtungen vor Ort.</p>
 </div>
-<p>Die technische Einrichtung von Download, Stationsauswahl und Quellprogrammen steht auf der <a href="../pages/betreuung.html">Seite für die Betreuung</a>. Die wissenschaftlichen Ziele und der weitere Ablauf stehen im <a href="../pages/expose.html">Exposé</a>.</p>
+<p>Mit den heruntergeladenen Dateien arbeitest du unter <a href="../pages/aufbereitung.html">Daten aufbereiten</a> weiter. Betrieb und Pflege der gemeinsamen Rechenbausteine stehen auf der <a href="../pages/betreuung.html">Betreuungsseite</a>.</p>
 
 
 
@@ -1041,8 +1053,8 @@ Bezirksregierung Köln, Geobasis NRW. 2020. <em>Nutzerinformationen für die 3D-
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="../pages/literatur.html" class="pagination-link" aria-label="Literatur">
-        <span class="nav-page-text">Literatur</span> <i class="bi bi-arrow-right-short"></i>
+      <a href="../pages/aufbereitung.html" class="pagination-link" aria-label="Daten aufbereiten">
+        <span class="nav-page-text">Daten aufbereiten</span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>

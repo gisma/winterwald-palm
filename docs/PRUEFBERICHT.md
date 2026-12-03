@@ -49,3 +49,61 @@ Zusätzliche fachlich relevante Prüfungen:
 - Beim Öffnen der alten minimalen QGIS-Datei stellte sich heraus, dass deren CRS nicht korrekt übernommen wurde. Die neue native QGIS-Vorlage wurde im Projektleser von QGIS 3.34 ohne grafische Sitzung geöffnet. Geprüft: Projekt-CRS EPSG:25832, Punktlayer gültig, ein Orientierungspunkt in EPSG:4326, transformierte Lage innerhalb von 1 m bei den dokumentierten UTM-Koordinaten und Punkt innerhalb des Startausschnitts. Der Datenpfad ist relativ. Bereits vorhandene Karten werden nicht stillschweigend ersetzt. Wiederholbar mit `QT_QPA_PLATFORM=offscreen /usr/bin/python3 tests/pruefe_qgis.py` bei installiertem PyQGIS.
 
 Noch erforderlich: Abnahme der Installations- und Bedienungsfolge auf einem echten Windows-Rechner, Installation der R-Pakete dort, Freigabe des realen NRW-Datenpakets, Veröffentlichung und Stationszuordnung des Datenhubs sowie QField-Formulare. Es werden weder ein erfolgreicher Live-Download noch eine fertig angeschlossene Auswertung behauptet.
+
+## Verbundene Repos und eigenständiger Arbeitsablauf · 03.12.2026
+
+Der Standardweg ist auf mitgelieferte Rechenbausteine unter **quellen/** umgestellt.
+Das Manifest nennt Ursprung, Git-Commit, Dateiprüfsummen und übernommene lokale
+Abweichungen. Die Originalrepos bleiben unverändert. TLS-, RF- und KlimaCheck-
+Lizenzen sind jeweils enthalten; diese Dateien werden nicht pauschal als MIT
+bezeichnet. Private Checkout-Pfade und der historische lokale Source-Lock sind
+keine Laufvoraussetzung mehr.
+
+Die nummerierten R-Skripte 02–07 verbinden den eigenständigen Download mit
+Waldstruktur, RF, Zuordnung der Klimadaten und einer geometrischen PALM-Übergabe.
+Die Kandidatenanleitung beschreibt diese Aufrufe; die Betreuung unterstützt bei
+Auswahl und Prüfung statt sämtliche Dateien fertig zu übergeben.
+
+Ausgeführt:
+
+- 19 Python-Prüffälle einschließlich Download → Manifest → Dateiprüfung,
+  Wiederverwendung vorhandener Dateien, Erkennung veränderter Quellteile und
+  geometrischer NetCDF-Übergabe an originale KlimaCheck-Funktionen.
+- Synthetischer R-Integrationstest über die tatsächlichen Python-Kursaufrufe:
+  ALS/RGBI → DGM/CHM und neun Kronen → TLS-Rücklaufprofile → übernommene
+  envimetR-FFS-Funktion und finales RF-Modell → drei unabhängige Prüfreferenzen.
+  Ergebnisordner: /tmp/winterwald-verbunden-02. Analytisch bekannte Bodenhöhe,
+  Kronenhöhe, Kronenzahl und Erhaltung der Rücklaufanzahl wurden geprüft.
+  Die künstlichen Klassen und internen Gütewerte sind kein empirischer Nachweis.
+- Die ältere RF-Funktion akzeptiert mit der vorhandenen caret-Version das Argument
+  verbose nicht. Die getrennt dokumentierte Anpassung verwendet verboseIter,
+  macht ntree steuerbar und vermeidet bei einem Kern einen unnötigen PSOCK-Cluster.
+  Original und Anpassung sind separat mit Prüfsummen enthalten.
+- R-Klimadatenprüfung: UTC-Versatz, ausgeschlossene Einsatz-Endgrenze, fehlende
+  Werte, abweichende Einheiten/Intervalle und doppelte Zuordnungen. Neu importierte
+  Werte bleiben zunächst verdächtig; es erfolgt keine automatische Kalibrierung.
+- Geometrische KlimaCheck-Übergabe: Nord-/Südorientierung, Dichtewerte, BAD,
+  vertikale Verlagerung bei unterschiedlichen Geländehöhen und Erhalt der absoluten
+  Bodenhöhe über zt + origin_z. Die Datei enthält ausdrücklich keine vollständige
+  Oberflächen-/Bodenbelegung, Wetterantriebe oder Solverkonfiguration.
+- Zusätzlich R/07_palm_uebergabe.R in einer getrennten Projektkopie unter einem
+  Pfad mit Leerzeichen tatsächlich ausgeführt: synthetische GeoTIFFs → binäre
+  R/Python-Schnittstelle → KlimaCheck-Writer → NetCDF und Herkunftsbericht.
+- Alle R-Arbeitsskripte syntaktisch und lokale Quarto-Quellenverweise geprüft.
+  Im gemeinsamen Projektordner wurde kein Quarto-Renderlauf gestartet.
+
+Wiederholbare Entwicklerprüfungen:
+
+~~~bash
+python3 -m unittest discover -s tests -v
+python3 scripts/quellen.py
+Rscript tests/integration_geo.R /tmp/winterwald-verbunden-neuer-ordner
+Rscript tests/integration_klima.R
+python3 scripts/kurs.py kurs-pruefen
+~~~
+
+Offen bleiben: echter vollständiger NRW-Standortdownload, veröffentlichter Hub
+und konkrete Stations-IDs, Abnahme des verbundenen Ablaufs unter Windows,
+QField-Projekt, fachlich begründete Winter-LAD/BAD-Erzeugung und Kalibrierung,
+flächenhafte offene Vegetation sowie vollständiger PALM-Fall und Solververgleich.
+Die geometrische Übergabeschnittstelle ersetzt diese Schritte nicht.

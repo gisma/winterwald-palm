@@ -20,41 +20,6 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
-/* CSS for syntax highlighting */
-html { -webkit-text-size-adjust: 100%; }
-pre > code.sourceCode { white-space: pre; position: relative; }
-pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
-pre > code.sourceCode > span:empty { height: 1.2em; }
-.sourceCode { overflow: visible; }
-code.sourceCode > span { color: inherit; text-decoration: inherit; }
-div.sourceCode { margin: 1em 0; }
-pre.sourceCode { margin: 0; }
-@media screen {
-div.sourceCode { overflow: auto; }
-}
-@media print {
-pre > code.sourceCode { white-space: pre-wrap; }
-pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
-}
-pre.numberSource code
-  { counter-reset: source-line 0; }
-pre.numberSource code > span
-  { position: relative; left: -4em; counter-increment: source-line; }
-pre.numberSource code > span > a:first-child::before
-  { content: counter(source-line);
-    position: relative; left: -1em; text-align: right; vertical-align: baseline;
-    border: none; display: inline-block;
-    -webkit-touch-callout: none; -webkit-user-select: none;
-    -khtml-user-select: none; -moz-user-select: none;
-    -ms-user-select: none; user-select: none;
-    padding: 0 4px; width: 4em;
-  }
-pre.numberSource { margin-left: 3em;  padding-left: 4px; }
-div.sourceCode
-  {   }
-@media screen {
-pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
-}
 </style>
 
 
@@ -351,14 +316,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../pages/literatur.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Literatur</span></a>
+  <a href="../pages/aufbereitung.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Daten aufbereiten</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../pages/stand.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Stand</span></a>
+  <a href="../pages/literatur.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Literatur</span></a>
   </div>
 </li>
     </ul>
@@ -371,8 +336,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <h2 id="toc-title">Inhalt</h2>
    
   <ul>
-  <li><a href="#quellstände-festhalten" id="toc-quellstände-festhalten" class="nav-link active" data-scroll-target="#quellstände-festhalten">Quellstände festhalten</a></li>
-  <li><a href="#verarbeitung-anbinden" id="toc-verarbeitung-anbinden" class="nav-link" data-scroll-target="#verarbeitung-anbinden">Verarbeitung anbinden</a></li>
+  <li><a href="#herkunft-und-anpassungen" id="toc-herkunft-und-anpassungen" class="nav-link active" data-scroll-target="#herkunft-und-anpassungen">Herkunft und Anpassungen</a></li>
+  <li><a href="#prüfbare-schnittstellen" id="toc-prüfbare-schnittstellen" class="nav-link" data-scroll-target="#prüfbare-schnittstellen">Prüfbare Schnittstellen</a></li>
   </ul>
 <div class="quarto-alternate-formats"><h2>Andere Formate</h2><ul><li><a href="quellrepos.pdf"><i class="bi bi-file-pdf"></i>PDF</a></li></ul></div></nav>
     </div>
@@ -384,7 +349,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 
 
-<p>Diese Seite richtet sich an die Betreuung. Der Kandidat muss keine Quellrepos zusammenführen oder ihre Skripte von Hand ändern.</p>
+<p>Die benötigten Rechenbausteine sind im Kursprojekt unter <strong>quellen/</strong> zusammengeführt. Der Kandidat arbeitet mit den nummerierten R-Skripten aus <a href="../pages/aufbereitung.html">Daten aufbereiten</a>; private Repo-Pfade sind dafür nicht erforderlich.</p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 50%">
@@ -393,41 +358,43 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <thead>
 <tr class="header">
 <th>Quelle</th>
-<th>Verwendung</th>
+<th>Tatsächliche Verwendung</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td><code>tls-tree-climate</code></td>
-<td>ALS-/TLS-Strukturverfahren; ausgewählte Funktionen werden aus dem festgelegten Quellstand geladen</td>
+<td><strong>tls-tree-climate</strong></td>
+<td>pointsByZSlice und preprocess_voxels für vertikale Rücklaufprofile</td>
 </tr>
 <tr class="even">
-<td><code>envimetR</code></td>
-<td>RF-Vorgehen mit räumlicher Prüfung und Merkmalsauswahl; neuer parametrisierter Kursaufruf statt Ausführung des alten Kontrollskripts</td>
+<td><strong>envimetR</strong></td>
+<td>ffs_train für RF, Merkmalsauswahl und räumliche Entwicklungsprüfung; dokumentierte Kompatibilitätsanpassung</td>
 </tr>
 <tr class="odd">
-<td><code>klimacheck-main</code></td>
-<td>Standortpaket und gemeinsamer PALM-Export einschließlich aufgelöster Kronenvolumen</td>
+<td><strong>KlimaCheck</strong></td>
+<td>Kronenvolumen-Funktionen und palm_treiber.schreibe_static für die geometrische NetCDF-Übergabe</td>
 </tr>
 <tr class="even">
-<td><code>metashape-qc-engine</code></td>
-<td>Optionaler Eingang für eigene UAV-Aufnahmen; amtliche Orthophotos benötigen diesen Herstellungsschritt nicht</td>
+<td><strong>ecowitt-datenhub</strong>, getrennt installiert</td>
+<td>Stationspakete gezielt laden und ihre Integrität prüfen</td>
+</tr>
+<tr class="odd">
+<td><strong>metashape-qc-engine</strong>, optional</td>
+<td>Herstellung eigener UAV-Produkte; kein Bestandteil der amtlichen NRW-Datenaufbereitung</td>
 </tr>
 </tbody>
 </table>
-<p>MetashapeTools ist kein Bestandteil des neuen Standardwegs. Die LiDAR-Verarbeitung aus envimetR wird nicht übernommen.</p>
-<section id="quellstände-festhalten" class="level2">
-<h2 class="anchored" data-anchor-id="quellstände-festhalten">Quellstände festhalten</h2>
-<p><code>config/local.json</code> enthält die lokalen Checkout-Pfade. Sie ist nicht versioniert. Die <a href="../config/local.example.json">Beispieldatei</a> zeigt ihre Struktur. <code>start</code> setzt zunächst die auf diesem Rechner vorhandenen Namen unter <code>~/dev</code> ein.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> scripts/kurs.py quellen-pruefen <span class="at">--lock</span> <span class="at">--snapshot</span></span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> scripts/kurs.py quellen-pruefen</span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Der erste Aufruf schreibt <code>upstream.lock.json</code> und sichert die ausgewählten Quelldateien im externen Datenordner. Er ist eine bewusste Betreuungsaufgabe. Der zweite vergleicht den aktuellen Stand. Bei Abweichungen bricht die Verarbeitung ab, bis die Änderung geprüft und ein neuer Stand festgelegt wurde.</p>
-<p>Ein Commit allein reicht beim TLS-Checkout nicht: Dort liegen relevante lokale, noch nicht veröffentlichte Ergänzungen. Das Manifest enthält deshalb zusätzlich Dateiprüfsummen und den Hinweis auf lokale Änderungen. Die Sicherung bewahrt diese Dateien auf. Sie ist kein veröffentlichter Upstream-Release. Vor einer Weitergabe werden die benötigten Änderungen als nachvollziehbarer Quellstand bereitgestellt; die Lizenzen bleiben erhalten.</p>
+<section id="herkunft-und-anpassungen" class="level2">
+<h2 class="anchored" data-anchor-id="herkunft-und-anpassungen">Herkunft und Anpassungen</h2>
+<p><strong>quellen/manifest.json</strong> nennt je Quelle den Git-Ursprung, Commit und Dateiprüfsummen. Übernommene lokale Änderungen sind ausdrücklich vermerkt und werden nicht als veröffentlichter Release bezeichnet. Die Originalrepos bleiben unverändert.</p>
+<p>Unter <strong>quellen/envimetR/src/functions/</strong> liegt das unveränderte RF-Original. <strong>quellen/envimetR/anpassung/ffs_train.R</strong> enthält die begrenzte Kursanpassung: aktuelle caret-Argumente, steuerbare Baumzahl und saubere sequentielle bzw. parallele Ausführung. Auswahl und unabhängige Prüfung bleiben getrennt.</p>
+<p>Die Quelldateien behalten ihre eigenen Lizenzen; Details stehen in <strong>quellen/README.md</strong>. Das Kurs-Lizenzdokument ersetzt diese nicht.</p>
 </section>
-<section id="verarbeitung-anbinden" class="level2">
-<h2 class="anchored" data-anchor-id="verarbeitung-anbinden">Verarbeitung anbinden</h2>
-<p>Die bisherigen Hungert-Skripte erwarten projektspezifische Dateien und historische Pflanzen-IDs. Sie werden nicht unverändert als allgemeiner Standortworkflow ausgeführt. Der Kursadapter verwendet einzelne geeignete TLS-Funktionen; weitere Schnittstellen werden am Standortprodukt geprüft. Die neuen Aufrufe ändern keine Quellrepos.</p>
-<p>Für den PALM-Export wird der aktuelle KlimaCheck-Vertrag verwendet: Gelände und Boden, Schichtdicke sowie <code>kronen_lad.tif</code> und optional <code>kronen_bad.tif</code>. Der Kurs schreibt keinen zweiten PALM-Treiber. Winterliche LAD/BAD und Antrieb müssen vor dem ersten physikalischen Vergleich fachlich festgelegt werden. Diese Standortanbindung ist noch offen.</p>
+<section id="prüfbare-schnittstellen" class="level2">
+<h2 class="anchored" data-anchor-id="prüfbare-schnittstellen">Prüfbare Schnittstellen</h2>
+<p>Der Standardlauf prüft die mitgelieferten Quellen vor Verwendung. Jeder Geo-/RF-Lauf speichert Quellenherkunft, Eingabe- und Adapterprüfsummen. Der Klimadaten-Schritt hält Hub-Datenstand, Kanalzuordnung und verwendetes Skript fest.</p>
+<p>Die älteren Hungert-Kontrollskripte erwarten projektspezifische Dateien und historische Pflanzen-IDs. Sie werden nicht als allgemeines Siefen-Kontrollskript gestartet. Geeignete Funktionen werden gezielt verbunden.</p>
+<p>Rücklaufprofile werden nicht als gemessene LAD ausgegeben. Die Winter-LAD/BAD müssen fachlich festgelegt und kalibriert werden. Die vorhandene KlimaCheck-Geometrieausgabe ist angeschlossen; vollständige Boden-/Oberflächenparameter, Antrieb, vier Baumvarianten und Solverlauf bleiben weitere Integrationsschritte.</p>
 
 
 </section>

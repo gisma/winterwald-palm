@@ -33,23 +33,11 @@ py -3.13 scripts/einrichten.py --rscript "C:\Program Files\R\R-VERSION\bin\Rscri
 
 `R-VERSION` ist hier ein Platzhalter und wird durch den installierten Ordnernamen ersetzt. Der Pfad wird vor dem Speichern mit `--version` geprüft. Es reicht nicht, einen beliebigen Dateinamen einzutragen. Für ein anderes Datenlaufwerk entsprechend `--data-root "D:\Winterwald-Daten"` hinzufügen. Dies ändert die Zuordnung; es verschiebt keine bestehenden Dateien. Vorhandene Daten müssen gesondert erhalten und übertragen werden.
 
-## NRW-Geodaten bereitstellen
+## Den eigenständigen Geodatenbezug begleiten
 
-Die Kandidatenanleitung erklärt den Zweck der Daten und ihre Ablage. Die Beschaffung ist erst nach Prüfung der echten Lieferung freigegeben. Der aktuelle Adapter benötigt RGBI-JP2 und klassifizierte ALS-LAZ im vorgesehenen Ausschnitt. Die Auswahl im GUI-Portal ersetzt die Prüfung der Originaldateien nicht.
+Der Kandidat führt **R/02_geodaten_laden.R** selbst aus: planen, Auswahl kontrollieren, herunterladen und Dateien prüfen. Die Betreuung unterstützt bei Ausschnitt, Produktwahl, Aufnahmezeit und Belaubung. Sie übernimmt nicht routinemäßig den Download.
 
-Im Projektordner:
-
-```powershell
-py -3.13 scripts/kurs.py nrw-plan --online
-```
-
-Anschließend im externen Datenordner `basis/metadaten/nrw-plan.json` prüfen: Produkte, räumliche Abdeckung und Downloadadressen. Der Plan löst Dateinamen aus dem amtlichen Katalog auf, aber bestätigt noch keine Aufnahmezeit oder Belaubung. Erst danach:
-
-```powershell
-py -3.13 scripts/kurs.py nrw-download
-```
-
-Originale liegen unter `basis/raw/als` und `basis/raw/dop`, Herkunft und Prüfsummen unter `basis/metadaten`. Die Katalogauswertung ist mit lokalen Beispielen getestet. Ein echter vollständiger Standortdownload und dessen fachliche Eignung sind noch nachzuweisen. Aufnahmezeit, Bandbelegung, Punktklassen und Lagebezug anhand der Lieferung prüfen und dokumentieren. Eine manuelle Übergabe derselben Originalprodukte mit Herkunftsangaben ist möglich.
+Katalogauswertung und Dateiprüfung sind mit lokalen Beispielen getestet. Ein echter vollständiger Standortdownload und dessen fachliche Eignung sind noch nachzuweisen. Aufnahmezeit, Bandbelegung, Punktklassen und Lagebezug werden anhand der Lieferung geprüft und dokumentiert. Die Anleitung steht unter [Daten](daten.qmd), der verbundene Verarbeitungsweg unter [Daten aufbereiten](aufbereitung.qmd).
 
 ## Ecowitt-Datenhub separat betreiben
 
@@ -61,8 +49,8 @@ Vor der Freigabe:
 2. Jede tatsächlich verwendete Station im Hub zuordnen. Öffentliche Stations-IDs, Gerätezuordnung und Kanalbelegung prüfen; die tatsächliche Messposition und Sensorhöhe kommen aus der Aufstellungsdokumentation.
 3. Einen realen Abruf durchführen und das Ergebnis mit der Ecowitt-Ansicht und bekannten Aufzeichnungszeiten vergleichen. Rohantworten, Tagesgrenzen und Einheiten prüfen. Tests mit künstlichen Antworten belegen noch keinen funktionierenden Live-Abruf.
 4. Im Hub einen Datenstand veröffentlichen. Die Stationen sind darin getrennt archiviert.
-5. Den lokal gebauten oder als Code-Release bereitgestellten Hub-Client auf dem Rechner des Kandidaten installieren. Der Client muss zu genau dem Python passen, das `Messdaten laden.cmd` aufruft: hier Python 3.13.
-6. Im Kursprojekt die Datei `config/ecowitt-hub.json` mit der vereinbarten Auswahl ergänzen. Das übernimmt die Betreuung; der Kandidat muss keine IDs erraten.
+5. Den lokal gebauten oder als Code-Release bereitgestellten Hub-Client zur eigenen Installation durch den Kandidaten bereitstellen. Der Client muss zu genau dem Python passen, das `Messdaten laden.cmd` aufruft: hier Python 3.13.
+6. Die tatsächlichen Stations-IDs und Jahre mit dem Kandidaten vereinbaren. Er trägt sie in **R/03_klimadaten_laden.R** ein. Für den alternativen CMD-Aufruf legt **config/ecowitt-hub.json** die Voreinstellung fest.
 
 Beispiel **mit frei erfundenen Stations-IDs**, die vor Verwendung durch tatsächlich eingerichtete IDs ersetzt werden müssen:
 
@@ -100,21 +88,17 @@ Mehrere `--station`-Argumente wählen mehrere Stationen. Eine leere Auswahl läd
 py -3.13 scripts/messdaten.py --aktualisieren
 ```
 
-Die Paketordner und Prüfsummen verwaltet der Client. Sie werden nicht von Hand angelegt. Die automatische Zuordnung von Messkanälen zu Stationseinsätzen, Sensorhöhen und dem Modellvergleich ist noch nicht angeschlossen. Ein erfolgreicher Paketdownload bestätigt diese Zuordnung nicht.
+Die Paketordner und Prüfsummen verwaltet der Client. Sie werden nicht von Hand angelegt. R/06_klimadaten_aufbereiten.R verbindet ausdrücklich ausgewählte Temperaturkanäle mit dokumentierten Geräteeinsätzen. Die tatsächliche Kanalbelegung, Einheit und Zeitunterstützung müssen dazu anhand der Geräte geprüft werden. Der Modellvergleich benötigt zusätzlich die räumlich und zeitlich passenden PALM-Ausgaben.
 
-## Quellprogramme für die Waldverarbeitung anschließen
+Im Projektdatenordner liegen die heruntergeladenen Fassungen unter `messung/ecowitt/snapshots/`. Innerhalb einer Fassung enthält `stations/` je einen Stationsordner mit `raw/` für die ursprünglichen Dienstantworten und `tables/` für die daraus abgeleiteten UTC-Tagestabellen. Die festgehaltene Auswahl liegt unter `messung/ecowitt/selections/`.
 
-Ein frischer Kandidatenrechner besitzt die lokalen TLS-, RF- und KlimaCheck-Checkouts der Betreuung nicht. Die Projekteinrichtung erfindet deshalb keine Pfade unter `~/dev`. Vor dem ersten Aufruf des Geodaten- oder RF-Adapters müssen die tatsächlich verwendeten Quellstände bereitgestellt, ihre Pfade in der lokalen Konfiguration gesetzt und Commit, lokale Abweichungen sowie Dateiprüfsummen festgehalten werden.
+## Gemeinsame Rechenbausteine pflegen
 
-Das bisherige `upstream.lock.json` dokumentiert einen lokalen Entwicklungsstand. Es ist keine Zusicherung, dass eine beliebige frisch heruntergeladene Version dieselbe Implementierung enthält. Die Herkunft darf bei der Übergabe nicht umgedeutet werden. Quellrepos werden durch die Kursaufrufe nicht verändert. [Quellrepos und vorhandene Bausteine](quellrepos.qmd) beschreiben die Zuordnung.
+Die für den Standardweg benötigten Quellteile sind im Kursprojekt unter **quellen/** zusammengeführt. Dort liegen TLS, envimetR und der KlimaCheck-Kern einschließlich ihrer Lizenzen. **quellen/manifest.json** dokumentiert Herkunft, Commit, Dateiprüfsummen und übernommene lokale Abweichungen. Die Verarbeitung prüft diese Dateien vor Verwendung; sie benötigt keine privaten Checkout-Pfade und kein Git auf dem Rechner des Kandidaten.
 
-Nach Bereitstellung und fachlicher Prüfung der tatsächlichen Quellpfade:
+Für Aktualisierungen Originalquellen, Anpassungen und Manifest gemeinsam prüfen. Die dokumentierte RF-Anpassung liegt getrennt vom unveränderten Original. Eine neue Kursfassung wird erst nach dem synthetischen Integrationslauf und der Windows-Abnahme weitergegeben. Der historische lokale Quellstand in **upstream.lock.json** dient weiterhin der Nachvollziehbarkeit der früheren Entwicklung, steuert aber nicht mehr den neuen Standardlauf.
 
-```powershell
-py -3.13 scripts/kurs.py quellen-pruefen --lock --snapshot
-```
-
-Der Befehl legt den gewählten Stand neu fest. Daher gehört er in die Hand der Betreuung. Erst anschließend die realen Standortdaten verarbeiten und Ergebnisse kontrollieren. Die Pakete für RF/FFS werden im zugehörigen späteren Arbeitsschritt zusätzlich eingerichtet. Der Geodateneinstieg installiert sie nicht vorsorglich mit.
+Die Rollen der Quellen und die fachlichen Grenzen stehen unter [Quellrepos](quellrepos.qmd). Die Originalrepos werden durch die Kursaufrufe nicht verändert. Die geometrische PALM-Übergabe verwendet den vorhandenen KlimaCheck-Writer; sie ersetzt weder die Winterparametrisierung noch den vollständigen Fallaufbau.
 
 ## Messnetz und QField vorbereiten
 

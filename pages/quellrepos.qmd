@@ -13,32 +13,28 @@ format:
 ---
 
 
-Diese Seite richtet sich an die Betreuung. Der Kandidat muss keine Quellrepos zusammenführen oder ihre Skripte von Hand ändern.
+Die benötigten Rechenbausteine sind im Kursprojekt unter **quellen/** zusammengeführt. Der Kandidat arbeitet mit den nummerierten R-Skripten aus [Daten aufbereiten](aufbereitung.qmd); private Repo-Pfade sind dafür nicht erforderlich.
 
-| Quelle | Verwendung |
+| Quelle | Tatsächliche Verwendung |
 |---|---|
-| `tls-tree-climate` | ALS-/TLS-Strukturverfahren; ausgewählte Funktionen werden aus dem festgelegten Quellstand geladen |
-| `envimetR` | RF-Vorgehen mit räumlicher Prüfung und Merkmalsauswahl; neuer parametrisierter Kursaufruf statt Ausführung des alten Kontrollskripts |
-| `klimacheck-main` | Standortpaket und gemeinsamer PALM-Export einschließlich aufgelöster Kronenvolumen |
-| `metashape-qc-engine` | Optionaler Eingang für eigene UAV-Aufnahmen; amtliche Orthophotos benötigen diesen Herstellungsschritt nicht |
+| **tls-tree-climate** | pointsByZSlice und preprocess_voxels für vertikale Rücklaufprofile |
+| **envimetR** | ffs_train für RF, Merkmalsauswahl und räumliche Entwicklungsprüfung; dokumentierte Kompatibilitätsanpassung |
+| **KlimaCheck** | Kronenvolumen-Funktionen und palm_treiber.schreibe_static für die geometrische NetCDF-Übergabe |
+| **ecowitt-datenhub**, getrennt installiert | Stationspakete gezielt laden und ihre Integrität prüfen |
+| **metashape-qc-engine**, optional | Herstellung eigener UAV-Produkte; kein Bestandteil der amtlichen NRW-Datenaufbereitung |
 
-MetashapeTools ist kein Bestandteil des neuen Standardwegs. Die LiDAR-Verarbeitung aus envimetR wird nicht übernommen.
+## Herkunft und Anpassungen
 
-## Quellstände festhalten
+**quellen/manifest.json** nennt je Quelle den Git-Ursprung, Commit und Dateiprüfsummen. Übernommene lokale Änderungen sind ausdrücklich vermerkt und werden nicht als veröffentlichter Release bezeichnet. Die Originalrepos bleiben unverändert.
 
-`config/local.json` enthält die lokalen Checkout-Pfade. Sie ist nicht versioniert. Die [Beispieldatei](../config/local.example.json) zeigt ihre Struktur. `start` setzt zunächst die auf diesem Rechner vorhandenen Namen unter `~/dev` ein.
+Unter **quellen/envimetR/src/functions/** liegt das unveränderte RF-Original. **quellen/envimetR/anpassung/ffs_train.R** enthält die begrenzte Kursanpassung: aktuelle caret-Argumente, steuerbare Baumzahl und saubere sequentielle bzw. parallele Ausführung. Auswahl und unabhängige Prüfung bleiben getrennt.
 
-```bash
-python3 scripts/kurs.py quellen-pruefen --lock --snapshot
-python3 scripts/kurs.py quellen-pruefen
-```
+Die Quelldateien behalten ihre eigenen Lizenzen; Details stehen in **quellen/README.md**. Das Kurs-Lizenzdokument ersetzt diese nicht.
 
-Der erste Aufruf schreibt `upstream.lock.json` und sichert die ausgewählten Quelldateien im externen Datenordner. Er ist eine bewusste Betreuungsaufgabe. Der zweite vergleicht den aktuellen Stand. Bei Abweichungen bricht die Verarbeitung ab, bis die Änderung geprüft und ein neuer Stand festgelegt wurde.
+## Prüfbare Schnittstellen
 
-Ein Commit allein reicht beim TLS-Checkout nicht: Dort liegen relevante lokale, noch nicht veröffentlichte Ergänzungen. Das Manifest enthält deshalb zusätzlich Dateiprüfsummen und den Hinweis auf lokale Änderungen. Die Sicherung bewahrt diese Dateien auf. Sie ist kein veröffentlichter Upstream-Release. Vor einer Weitergabe werden die benötigten Änderungen als nachvollziehbarer Quellstand bereitgestellt; die Lizenzen bleiben erhalten.
+Der Standardlauf prüft die mitgelieferten Quellen vor Verwendung. Jeder Geo-/RF-Lauf speichert Quellenherkunft, Eingabe- und Adapterprüfsummen. Der Klimadaten-Schritt hält Hub-Datenstand, Kanalzuordnung und verwendetes Skript fest.
 
-## Verarbeitung anbinden
+Die älteren Hungert-Kontrollskripte erwarten projektspezifische Dateien und historische Pflanzen-IDs. Sie werden nicht als allgemeines Siefen-Kontrollskript gestartet. Geeignete Funktionen werden gezielt verbunden.
 
-Die bisherigen Hungert-Skripte erwarten projektspezifische Dateien und historische Pflanzen-IDs. Sie werden nicht unverändert als allgemeiner Standortworkflow ausgeführt. Der Kursadapter verwendet einzelne geeignete TLS-Funktionen; weitere Schnittstellen werden am Standortprodukt geprüft. Die neuen Aufrufe ändern keine Quellrepos.
-
-Für den PALM-Export wird der aktuelle KlimaCheck-Vertrag verwendet: Gelände und Boden, Schichtdicke sowie `kronen_lad.tif` und optional `kronen_bad.tif`. Der Kurs schreibt keinen zweiten PALM-Treiber. Winterliche LAD/BAD und Antrieb müssen vor dem ersten physikalischen Vergleich fachlich festgelegt werden. Diese Standortanbindung ist noch offen.
+Rücklaufprofile werden nicht als gemessene LAD ausgegeben. Die Winter-LAD/BAD müssen fachlich festgelegt und kalibriert werden. Die vorhandene KlimaCheck-Geometrieausgabe ist angeschlossen; vollständige Boden-/Oberflächenparameter, Antrieb, vier Baumvarianten und Solverlauf bleiben weitere Integrationsschritte.

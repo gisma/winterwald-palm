@@ -1,6 +1,6 @@
 ---
 title: "Daten"
-subtitle: "Den Wald auf der Karte verstehen und die passenden Dateien übernehmen"
+subtitle: "Luftbilder, Laserscans und Wetterdaten für das Untersuchungsgebiet"
 format-links: [html, pdf]
 body-classes: workshop-page
 format:
@@ -16,27 +16,25 @@ format:
 ---
 
 ::: {.guide-intro}
-**Hier bringst du die Daten mit der Frage deiner Arbeit zusammen.** Zuerst siehst du dir den Standort an. Danach unterscheidest du Luftbilder, Laserscans und Wetterreihen und lernst, wie du die bereitgestellten Dateien öffnest. Voraussetzung ist der abgeschlossene Abschnitt [Projekt einrichten](start.qmd).
+Für die Untersuchung benötigst du Luftbilder, Laserscans und Wetterdaten. Diese Seite erklärt ihren Zweck, die Ablage und das Öffnen in QGIS. Richte vorher die Programme und den Datenordner nach der Anleitung [Projekt einrichten](start.qmd) ein.
 :::
-
-Du musst nicht erst eine lange Liste von Dateiformaten lernen. Beginne mit diesen drei Fragen:
 
 ::: {.columns}
 ::: {.column width="33%"}
 ::: {.data-card}
-### Wo steht welcher Wald?
+### Luftbild und Feldaufnahme
 Das **Luftbild** zeigt die räumliche Anordnung von Kronen, Wegen und offenen Flächen. Deine **Feldaufnahme** prüft, was davon tatsächlich zum Bestand gehört.
 :::
 :::
 ::: {.column width="33%"}
 ::: {.data-card}
-### Wie ist der Wald aufgebaut?
+### Waldstruktur
 Der **Laserscan** enthält Höhenpunkte. Daraus werden unter anderem Gelände, Kronenhöhen und die vertikale Verteilung der Rückläufe abgeleitet.
 :::
 :::
 ::: {.column width="33%"}
 ::: {.data-card}
-### Wie kalt ist es im Bestand?
+### Wetterdaten
 Die **Messstationen** zeichnen Wettergrößen auf. Ihre Temperaturreihen dienen später zum Vergleich mit der Simulation.
 :::
 :::
@@ -56,10 +54,10 @@ Ein dunkler Bereich im Luftbild beweist beispielsweise noch keinen Nadelbaum: Au
 
 Zur räumlichen Kontrolle: Der Orientierungspunkt liegt bei **50.836765° nördlicher Breite, 7.361051° östlicher Länge**. Das ist ein Anhaltspunkt für die Standortsuche, keine eingemessene Stationsposition. Die endgültige Untersuchungsfläche wird vor Ort abgegrenzt.
 
-Die Bezeichnungen im Portal können sich ändern. Wenn du nicht zur passenden Ansicht gelangst, verwende zunächst die Standortabbildung im Exposé und lass dir den Kartenausschnitt von der Betreuung zeigen. Aus der hier beschriebenen Bedienung wird kein erfolgreicher Standortdownload abgeleitet.
+Falls du den Ausschnitt im Portal nicht findest, verwende die Standortabbildung im Exposé zur Orientierung und kläre die Lage mit der Betreuung.
 
 ::: {.guide-check}
-**Kontrolle:** Du erkennst den im Exposé gezeigten Waldbereich wieder und kannst Wege und offene Flächen benennen. Eine Ansicht im Browser ist noch keine Datei auf deinem Rechner. Für die spätere Auswertung brauchst du zusätzlich die Originaldaten.
+**Kontrolle:** Vergleiche Wege und Waldgrenzen mit der Abbildung im Exposé. Für die Auswertung benötigst du anschließend die Originaldateien aus Abschnitt 2.
 :::
 
 ## 2 · Verstehen, welche Geodaten du benötigst
@@ -76,31 +74,32 @@ Bei einer Laserscan-Befliegung werden Entfernungen zur Oberfläche gemessen. Die
 
 Für diese Arbeit brauchen wir die Punkte selbst, nicht nur eine fertige Höhenkarte. Originaldateien haben hier die Endung **.laz**. Daraus können wir beispielsweise ermitteln, wie hoch Rückläufe über dem Boden liegen und wie sie sich über die Bestandshöhe verteilen. Dichte, Erfassungszeit und vorhandene Punktklassen begrenzen, was daraus ableitbar ist [@nrwals; @nrwklassen].
 
-### Was du für die Übergabe bekommst
+### Welche Dateien du herunterlädst
 
-Die Betreuung legt gemeinsam mit dir den benötigten Ausschnitt fest. Im jetzigen technischen Beschaffungsausschnitt liegen zwei 1-km-Kacheln: **384/5632 und 384/5633**. Eine Kachel ist ein räumliches Teilstück der amtlichen Lieferung. Diese Nummern brauchst du zum Einstieg nicht selbst in Dateinamen umzusetzen.
+Der vorgesehene Ausschnitt umfasst die beiden 1-km-Kacheln **384/5632 und 384/5633**. Mit dem kommentierten Skript **R/02_geodaten_laden.R** lädst du die zugehörigen Luftbilder und Laserscans selbst vom NRW-Server. Es verwendet den in **config/site.json** festgelegten Ausschnitt.
 
-Zur Übergabe gehören:
+## 3 · Geodaten herunterladen und öffnen
 
-- die **RGBI-Luftbilder**, damit du die Flächen im Untersuchungsgebiet ansehen und später Bildmerkmale verwenden kannst;
-- die **ALS-Punktwolken**, aus denen Gelände und Waldstruktur abgeleitet werden;
-- die **Herkunftsangaben**: Anbieter, räumlicher Ausschnitt, Aufnahmezeit soweit verfügbar, Abrufdatum und Bearbeitungsschritte.
+### Download planen
 
-::: {.callout-important title="Stand der Bereitstellung"}
-Die Dateien für den realen Standort sind hier noch nicht als vollständig geprüftes Datenpaket bereitgestellt. Der automatische NRW-Download ist an gespeicherten Katalogbeispielen getestet; ein erfolgreicher Download und die Verarbeitung der echten Standortkacheln sind noch nachzuweisen. **Mit Schritt 3 beginnst du, sobald die Betreuung dir die Dateien und ihre Zuordnung übergeben hat.** Für die Standortorientierung kannst du schon jetzt Schritt 1 bearbeiten.
-:::
+1. Öffne **winterwald-palm.Rproj** in RStudio.
+2. Öffne unter **Files → R** die Datei **02_geodaten_laden.R**. Im oberen Abschnitt sind Zweck, Voraussetzungen und Einstellungen kommentiert.
+3. Lass zunächst **aktion <- "planen"** stehen und klicke auf **Source**.
+4. Die Konsole zeigt Produkte, Kacheln und Dateinamen. Es sollten ALS-Dateien mit der Endung **.laz** und RGBI-Luftbilder mit der Endung **.jp2** für beide Kacheln aufgeführt sein.
+5. Prüfe mit der Betreuung, ob der Ausschnitt zu deiner Untersuchung passt. Falls du ihn änderst, plane den Download danach neu.
 
-## 3 · Die übergebenen Geodaten ablegen und öffnen
+Das Skript liest die tatsächlichen Dateiadressen aus dem amtlichen Katalog. Es lädt in diesem Schritt noch keine großen Geodatendateien herunter. Der Plan wird unter **basis → metadaten → nrw-plan.json** gespeichert.
 
-### Die Originaldateien ablegen
+### Dateien herunterladen und prüfen
 
-1. Öffne im entpackten Projektordner **Datenordner oeffnen.cmd**. Der Explorer zeigt dir deinen Datenordner.
-2. Öffne **basis**, darin **raw**. `raw` bedeutet hier „unverarbeitete Originale“.
-3. Kopiere die übergebenen **.jp2-Dateien** in den Unterordner **dop**. DOP ist die Abkürzung für digitale Orthophotos.
-4. Kopiere die übergebenen **.laz-Dateien** in den Unterordner **als**.
-5. Lege die mitgelieferten Herkunftsangaben unter **basis → metadaten** ab.
+1. Ändere im selben Skript die Einstellung auf **aktion <- "laden"**, speichere mit **Strg + S** und klicke auf **Source**.
+2. Warte, bis der Download abgeschlossen ist. Die Dateien können groß sein; starte währenddessen keinen zweiten Aufruf. Die Konsole nennt jede gespeicherte Datei.
+3. Stelle anschließend auf **aktion <- "pruefen"** um und führe das Skript erneut aus. Es kontrolliert, ob alle geplanten Dateien vorhanden sind und mit ihren gespeicherten Prüfsummen übereinstimmen.
+4. Öffne **Datenordner oeffnen.cmd**. Unter **basis → raw → dop** liegen die Luftbilder, unter **basis → raw → als** die Laserscans.
 
-Wenn du eine ZIP mit diesen Daten erhältst, entpackst du sie zuerst in einen eigenen Zwischenordner und siehst dir ihren Inhalt an. Kopiere anschließend die zugeordneten Dateien an die oben genannten Stellen. Bestehende Dateien ersetzt du erst nach Rücksprache; neue Datenstände sollen nachvollziehbar bleiben.
+Ein erneuter Downloadaufruf überspringt bereits vorhandene, unveränderte Dateien. Abgebrochene Downloads können erneut gestartet werden. Falls eine vorhandene Originaldatei von der gespeicherten Prüfsumme abweicht, bricht das Skript ab; kläre dann die Ursache, bevor du Dateien ersetzt.
+
+Zur Datendokumentation gehören Anbieter, Ausschnitt, Aufnahmezeit, Abrufdatum und Verarbeitungsschritte. Downloadadressen, Abrufzeit und Prüfsummen speichert das Skript. **Aufnahmezeit und Belaubung prüfst und ergänzt du anhand der Produktmetadaten.** Der Zeitpunkt des Downloads ist nicht der Aufnahmezeitpunkt.
 
 ### Ein Luftbild in QGIS anzeigen
 
@@ -121,9 +120,9 @@ Prüfe zuerst, ob du auf den **Luftbild-Layer** gezoomt hast und sein Häkchen l
 Ein rotes Ausrufezeichen am Layer bedeutet häufig, dass QGIS eine referenzierte Datei nicht mehr findet. Das passiert beispielsweise nach dem Verschieben oder Umbenennen der Bilddatei. Öffne sie erneut vom gespeicherten Ablageort aus.
 :::
 
-Die **.laz-Dateien** werden im nächsten Auswertungsschritt mit R verarbeitet. Du musst jetzt noch keine Punktwolke rendern oder Baumsegmentierung ausführen. Zunächst soll klar sein, welche Dateien geliefert wurden und ob sie zum richtigen Wald gehören.
+Die **.laz-Dateien** werden im nächsten Auswertungsschritt mit R verarbeitet. Prüfe zunächst, ob die gelieferten Dateien den vereinbarten Ausschnitt abdecken.
 
-## 4 · Wetterdaten ansehen und später übernehmen
+## 4 · Klimadaten herunterladen
 
 ### Im Ecowitt-Portal orientieren
 
@@ -134,39 +133,61 @@ Die Stationen übertragen Messwerte in die Ecowitt-Cloud. Die Betreuung stellt d
 3. Prüfe bei einer Besprechung mit der Betreuung, welcher reale Messort hinter dieser Stationsbezeichnung steht. Eine Bezeichnung wie „Outdoor“ oder eine Kanalnummer erklärt noch nicht, wo ein Sensor hängt.
 4. Falls die geteilte Ansicht eine Anmeldung verlangt oder nicht lädt, melde dies der Betreuung. Du brauchst für den geplanten Datenbezug keine eigenen Ecowitt-API-Schlüssel.
 
-Das Ablesen dient hier nur dazu, die Anzeige zu verstehen. **Du tippst keine Wetterreihen von der Website ab.** Ein einzelner angezeigter Wert und eine zeitlich gemittelte Messreihe sind außerdem nicht automatisch dasselbe. Vor der Auswertung werden Zeitbezug und Messintervall geklärt.
+Für die Auswertung lädst du die Messreihen als Dateien herunter. Die Portalansicht dient zur Kontrolle von Station, Zeitpunkt und angezeigten Messgrößen.
 
-### Wie die Dateien zu deinem Projekt kommen
+### Hub-Client einmal installieren
 
-Die Betreuung betreibt dafür einen getrennten **Ecowitt-Datenhub**. Das ist die zentrale Sammlung der abgerufenen Messreihen. Dort werden die Stationen in getrennten Verzeichnissen archiviert. Dein Projekt erhält daraus gezielt die für diese Arbeit ausgewählten Stationen und Zeiträume.
+Der Ecowitt-Datenhub sammelt die Messreihen der Stationen. Du lädst daraus die benötigten Stationspakete selbst herunter. Der kommentierte Aufruf steht in **R/03_klimadaten_laden.R**.
 
-::: {.callout-important title="Der Messreihendownload ist noch nicht für die Arbeit freigegeben"}
-Die tatsächlichen Stationen sind in der Kursauswahl noch nicht zugeordnet. Auch die Veröffentlichung und der erste reale Abruf des Datenhubs stehen noch aus. Die Betreuung muss dies zuerst einrichten und auf deinem Rechner den Downloadclient bereitstellen. Du musst dafür keine Paketdatei auswählen und keine Stations-ID in eine Konfigurationsdatei eintragen.
-:::
+1. Öffne die [Releases des Ecowitt-Datenhubs](https://github.com/gisma/ecowitt-datenhub/releases). Lade die mit der Betreuung vereinbarte **ecowitt_datenhub-…whl** aus einem **Code-Release** herunter. Die WHL-Datei enthält das Downloadprogramm; die Messreihen liegen getrennt in den Daten-Releases.
+2. Öffne in RStudio **R/03_klimadaten_laden.R** und setze **aktion <- "installieren"**.
+3. Klicke auf **Source**. Wähle im Dateidialog die heruntergeladene WHL-Datei. Das Skript installiert den Client für das in der Einrichtung verwendete Python.
+4. Stelle danach wieder auf **aktion <- "laden"** um.
 
-**Nach dieser Übergabe** gehst du so vor:
+Der Hub-Client liegt bisher lokal als gebautes Paket vor; seine Veröffentlichung steht noch aus. Bis dahin kann die Betreuung dir dieselbe WHL-Datei bereitstellen. Installation, Auswahl und Download führst du selbst aus.
 
-1. Öffne im Explorer deinen entpackten Projektordner **winterwald-palm**.
-2. Doppelklicke auf **Messdaten laden.cmd**. Ein Textfenster öffnet sich.
-3. Warte auf die Ausgabe. Bei einem erfolgreichen Abruf stehen dort **Datenstand**, **Stationen** und **Dateien**. Lies nach, ob die genannten Stationen mit der vereinbarten Liste übereinstimmen.
-4. Notiere den angezeigten Datenstand für deine Auswertung. Ein Datenstand ist eine festgehaltene Fassung der Messsammlung. Ein späterer Abruf kann inzwischen ergänzte oder korrigierte Werte enthalten; deshalb wird die verwendete Fassung dokumentiert.
-5. Öffne **Datenordner oeffnen.cmd** und gehe zu **messung → ecowitt**. Die Hilfe hat die heruntergeladenen Dateien dort abgelegt. Unter **snapshots** liegen die gespeicherten Fassungen, darin unter **stations** je ein Ordner pro ausgewählter Station.
+### Stationen und Zeitraum auswählen
 
-Die ursprünglichen Antworten des Wetterdienstes bleiben erhalten. Daraus erzeugte Tabellen liegen je Station unter **tables**. Sie sind noch keine fertig geprüften Modellvergleichsdaten. Die Zuordnung zu Messort, Sensorhöhe und Einsatzzeit wird zusätzlich benötigt. Die automatische Verbindung mit dem Stationskataster ist noch zu ergänzen.
+Im oberen Abschnitt von **R/03_klimadaten_laden.R** stehen die Einstellungen:
 
-::: {.callout-note collapse="true" title="Es wird eine Fehlermeldung statt eines Datenstands angezeigt"}
-Wenn dort steht, dass die Stationsauswahl fehlt oder der Hub-Client nicht installiert ist, fehlt noch ein Teil der Bereitstellung durch die Betreuung. Die Auswahl wird nicht durch einen Abruf aller Stationen ersetzt. Fotografiere die Meldung und gib sie weiter. Wenn ein Download unterwegs abbricht, starte ihn nach Klärung erneut; bearbeite keine unvollständigen Archive von Hand.
-:::
+| Einstellung | Was du einträgst |
+|---|---|
+| **stationen** | Vereinbarte Hub-IDs, etwa **c("ID1", "ID2")**. Das sind Platzhalter; verwende die tatsächlich eingerichteten IDs. |
+| **jahre** | Benötigte Jahre, etwa **c("2026", "2027")**. **character(0)** lädt alle verfügbaren Jahre der ausgewählten Stationen. |
+| **datenstand** | Zunächst **"latest"** oder den konkret vereinbarten Namen eines Daten-Releases. |
+| **aktualisieren** | Zunächst **FALSE**. **TRUE** wählt bewusst einen neuen Datenstand. |
+
+Die tatsächlichen Stations-IDs für diese Arbeit sind noch zuzuordnen. Vereinbare sie mit der Betreuung, bevor du den Download startest. Eine leere Stationsliste führt zu einer Fehlermeldung und lädt nicht sämtliche Stationen.
+
+### Messreihen laden und Ergebnis kontrollieren
+
+1. Trage Stationen und Jahre ein, speichere das Skript und klicke auf **Source**.
+2. Die Abschlussmeldung nennt **Stationen**, **Datenstand** und unter **Dateien** den Speicherort. Kontrolliere Auswahl und Zeitraum anhand der heruntergeladenen Tabellen.
+3. Notiere den Datenstand im Forschungslogbuch. Ein erneuter Abruf derselben Auswahl verwendet diese Fassung. Wenn du später bewusst aktualisierst, bleiben frühere Fassungen erhalten.
+4. Öffne **Datenordner oeffnen.cmd → messung → ecowitt**. Die Pakete sind dort je Datenstand und Station abgelegt.
+
+Das Skript nutzt den Download- und Prüfcode des getrennten Hub-Repos. Ecowitt-API-Schlüssel brauchst du dafür nicht. Bei einer Fehlermeldung kopiere den Text aus der Konsole und bespreche ihn mit der Betreuung.
+
+### Messkanäle den Stationseinsätzen zuordnen
+
+Mit **R/06_klimadaten_aufbereiten.R** setzt du die Arbeit nach dem Download fort:
+
+1. Lass zunächst **aktion <- "uebersicht"** stehen und führe das Skript aus. Es zeigt Stationen, Kanäle, Einheitencodes, Aufzeichnungsintervalle und Zeiträume der geladenen Tabellen.
+2. Ordne im Abschnitt **zuordnung** die Temperaturkanäle den dokumentierten Geräteeinsätzen aus **feld/stationen.csv** zu. Prüfe Sensor, Messhöhe, Einheit und Zeitbezug gemeinsam mit der Aufstellungsdokumentation.
+3. Stelle auf **aktion <- "vorbereiten"** um. Das Skript schreibt die zugeordneten Messungen und einen Bericht in einen neuen Laufordner. Die heruntergeladenen Originale bleiben erhalten.
+4. Prüfe im Bericht, welche Werte außerhalb der Einsatzzeit liegen oder fehlen. Erst nach dieser Kontrolle übernimmst du die vorbereitete **messungen.csv** nach **messung → import**; eine vorhandene Fassung sicherst du vorher.
+
+Der erste Adapter verarbeitet Lufttemperatur in °C. Er interpoliert keine Lücken und fasst Zeitintervalle nicht automatisch zusammen. Neu übernommene Werte erhalten zunächst den Prüfstatus **verdacht**; die Freigabe für eine Auswertung wird nach der Datenprüfung dokumentiert. Die einzelnen Arbeitsschritte erläutert auch [Daten aufbereiten](aufbereitung.qmd).
 
 ## 5 · Was du selbst im Gelände dokumentierst
 
-**Die Betreuung plant das Messnetz.** Der momentane Aufbau ist provisorisch. Du übernimmst die Betreuung der vereinbarten Stationen und bringst sie gegebenenfalls nach dem abgestimmten Plan aus. Eigenmächtige Änderungen an Position oder Messhöhe würden die Vergleichbarkeit der Reihen beeinträchtigen; notwendige Anpassungen werden gemeinsam festgelegt und dokumentiert.
+**Die Betreuung plant das Messnetz.** Der momentane Aufbau ist provisorisch. Du betreust die vereinbarten Stationen und bringst sie gegebenenfalls nach dem abgestimmten Plan aus. Änderungen an Position oder Messhöhe stimmst du mit der Betreuung ab und dokumentierst sie.
 
 Für jede tatsächliche Aufstellung hältst du fest: Standort, Gerätekennung, Beginn und Ende des Einsatzes, Messhöhe bzw. Messtiefe, Befestigung und Strahlungsschutz. Fotografiere den Sensor aus der Nähe und seine Umgebung. So lässt sich später erkennen, ob beispielsweise ein Ast den Sensor verdeckte oder ein Gerät umgehängt wurde.
 
-Diese Angaben sollen über **QField**, eine Karten- und Formular-App für die Feldaufnahme, erfasst werden. Das dazu passende Formularprojekt und die Anleitung für Übertragung, Offline-Nutzung und Rückgabe sind noch vorzubereiten. Die bisherige Orientierungskarte ist **noch kein fertiges QField-Aufnahmeprojekt**. Vor dem Feldeinsatz werden Karte und Formulare gemeinsam auf dem tatsächlich verwendeten Mobilgerät ausprobiert.
+Diese Angaben erfasst du mit **QField**, einer Karten- und Formular-App für die Feldaufnahme. Das Formularprojekt wird noch vorbereitet und vor dem ersten Feldeinsatz gemeinsam auf deinem Mobilgerät getestet.
 
-Deine Beobachtungen zu Baumarten und Kronenzustand sind eine weitere eigene Aufnahme. Sie werden nicht aus den Wetterdaten ersetzt. Ihre Verwendung zum Trainieren oder unabhängigen Prüfen der Klassifikation wird im Aufnahmeplan getrennt festgelegt.
+Baumarten und Kronenzustand nimmst du ebenfalls vor Ort auf. Der Aufnahmeplan legt fest, welche Referenzen zum Trainieren und welche zum unabhängigen Prüfen der Klassifikation verwendet werden.
 
 ## 6 · Deine Dateien wiederfinden {#ablage}
 
@@ -175,14 +196,14 @@ Für den Einstieg brauchst du nur diese vier Orte. Du erreichst sie über **Date
 | Du suchst … | Öffne im Datenordner … |
 |---|---|
 | die QGIS-Karte | **basis → geodaten → winterwald.qgs** |
-| die übergebenen Original-Luftbilder | **basis → raw → dop** |
-| die übergebenen Original-Laserscans | **basis → raw → als** |
-| die ausgewählten Wetterdaten nach ihrer Freigabe | **messung → ecowitt** |
+| die heruntergeladenen Original-Luftbilder | **basis → raw → dop** |
+| die heruntergeladenen Original-Laserscans | **basis → raw → als** |
+| die heruntergeladenen Klimadaten | **messung → ecowitt** |
 
 Eigene Aufnahmen und Ergebnisse sicherst du regelmäßig auf dem mit der Betreuung vereinbarten Laufwerk. Das Hochladen der Kursunterlagen auf GitHub sichert diese außerhalb liegenden Dateien nicht mit. Originaldateien bleiben erhalten; spätere Bearbeitungen werden zusätzlich abgelegt.
 
 ::: {.guide-check}
-**Für die nächste Besprechung:** Zeige den Standort auf der Karte, erläutere in eigenen Worten den Unterschied zwischen Luftbild und Laserscan und bringe die Liste der bereits erhaltenen Dateien mit. Halte ausdrücklich fest, welche Daten noch fehlen. Eine leere Ablage wird nicht mit Beispieldaten als reale Aufnahme gefüllt.
+**Für die nächste Besprechung:** Halte den Kartenausschnitt und eine Übersicht der erhaltenen und noch fehlenden Daten bereit. Notiere Abweichungen zwischen Luftbild, Laserscan und deinen Beobachtungen vor Ort.
 :::
 
-Die technische Einrichtung von Download, Stationsauswahl und Quellprogrammen steht auf der [Seite für die Betreuung](betreuung.qmd). Die wissenschaftlichen Ziele und der weitere Ablauf stehen im [Exposé](expose.qmd).
+Mit den heruntergeladenen Dateien arbeitest du unter [Daten aufbereiten](aufbereitung.qmd) weiter. Betrieb und Pflege der gemeinsamen Rechenbausteine stehen auf der [Betreuungsseite](betreuung.qmd).

@@ -13,7 +13,7 @@ format:
 ---
 
 
-## Deutsch: Waldstruktur und Winterklima
+## Waldstruktur und Winterklima
 
 **Biodiversitäts-Exploratorien: Strukturvielfalt und Mikroklima.** Der direkteste Einstieg in die Verbindung von Waldaufnahme, Laserscanning und Temperatur. Die Zusammenfassung behandelt Struktur und tägliche Temperaturschwankung; ihr Untersuchungsbezug ist die Vegetationsperiode. Für diese Arbeit hilft sie bei der Wahl der Strukturmerkmale, liefert aber keine Winterparametrisierung. [Quelle öffnen](https://www.biodiversity-exploratories.de/de/praxis-wissen/wald-wissen/kurzgefasst/detail/strukturvielfalt-und-mikroklima-wie-beeinflusst-die-waldbewirtschaftung-die-waldinnentemperatur/) [@exploratorien].
 
@@ -21,7 +21,7 @@ format:
 
 **WSL: Baumkronen schützen Waldlebewesen vor Klimaerwärmung.** Kurzer Einstieg in den Unterschied zwischen Freiland- und Waldtemperatur. Geeignet zur Orientierung; für die saisonale Begründung anschließend Zellweger et al. lesen. [Quelle öffnen](https://www.wsl.ch/de/news/baumkronen-schuetzen-waldlebewesen-vor-klimaerwaermung/) [@wsl2020].
 
-## Deutsch: Messnetz und Daten
+## Messnetz und Daten
 
 **GEO-NET/RVR: Leitfaden für den Aufbau eines regionalen Klimamessnetzes (2023).** Konkret relevant sind Abschnitt 3.2 zur Sensorik, 3.3 zur Kalibrierung, 3.4 zu Standortwahl und Stationsmetadaten sowie 3.6 zu Datenmanagement und Prüfung. Die Nummern beziehen sich auf die Kapitel; PDF-Seite und gedruckte Seitenzahl unterscheiden sich. Der Leitfaden behandelt ein regionales Messnetz, keine fertige Waldversuchsanordnung. [PDF öffnen](https://www.rvr.ruhr/fileadmin/user_upload/01_RVR_Home/02_Themen/Umwelt_Oekologie/Klima/Dokumente/RVR_Leitfaden_Stadtklimamessnetze_rev01.pdf) [@rvr2023].
 

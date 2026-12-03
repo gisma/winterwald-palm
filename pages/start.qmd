@@ -16,12 +16,12 @@ format:
 ---
 
 ::: {.guide-intro}
-Du beginnst hier, wenn du bisher weder mit R noch mit Python gearbeitet hast. Wir richten zuerst die Programme ein und öffnen anschließend das Winterwald-Projekt. **Am Ende hast du einen eigenen Arbeitsordner, kannst R-Code ausführen und die Standortkarte öffnen.** Wald- und Wetterdaten kommen im nächsten Abschnitt hinzu.
+Diese Anleitung führt durch die Installation der Programme und die Einrichtung des Winterwald-Projekts. **Anschließend kannst du die Standortkarte öffnen und die vorbereiteten R-Skripte ausführen.** Vorkenntnisse in R oder Python werden nicht vorausgesetzt.
 :::
 
 Die Anleitung beschreibt einen Windows-11-Rechner. Auf einem verwalteten Hochschulrechner übernimmt gegebenenfalls die IT die Installation. Vorhandene Programme brauchst du nicht zu deinstallieren. Schließe eine angefangene Installation ab, bevor du mit der nächsten beginnst.
 
-## 1 · Zuerst verstehen, was du installierst
+## 1 · Benötigte Programme
 
 Du brauchst vier Programme. Sie übernehmen unterschiedliche Aufgaben:
 
@@ -32,7 +32,7 @@ Du brauchst vier Programme. Sie übernehmen unterschiedliche Aufgaben:
 | **Python** | Führt die vorbereiteten Hilfen aus, etwa zum Anlegen des Datenordners oder später zum Laden der Wetterdaten. |
 | **QGIS** | Zeigt Karten und Luftbilder. Hier kontrollierst du, ob Daten räumlich zusammenpassen. Später wird daraus die Karte für die Feldaufnahme mit QField vorbereitet. |
 
-**Ein Skript** ist eine Textdatei mit Anweisungen für ein Programm. Du wirst zunächst vorhandene Skripte öffnen und bewusst ausführen. Du musst dafür noch keines selbst schreiben.
+Die vorbereiteten R-Arbeitsschritte stehen in **Skripten**, also Textdateien mit ausführbaren Anweisungen. Du öffnest sie in RStudio und führst sie von dort aus.
 
 Ein **Projekt** ist hier ein Ordner mit zusammengehörigen Anleitungen und Skripten. Wenn später „Projektordner“ steht, ist genau dieser Ordner gemeint. Deine großen Geodaten und eigenen Aufnahmen bekommen daneben einen zweiten Ordner.
 
@@ -40,9 +40,9 @@ Ein **Projekt** ist hier ein Ordner mit zusammengehörigen Anleitungen und Skrip
 
 ### Einen Platz auf deinem Rechner anlegen
 
-1. Drücke die **Windows-Taste und E gleichzeitig**. Damit öffnest du den Datei-Explorer, also das Fenster für Dateien und Ordner.
-2. Klicke oben in die Adresszeile. Dort steht der gerade geöffnete Ordner. Alternativ drückst du **Strg + L**.
-3. Tippe `%USERPROFILE%` und drücke **Enter**. Windows öffnet deinen persönlichen Benutzerordner; du musst deinen Benutzernamen nicht kennen oder einsetzen.
+1. Öffne den Datei-Explorer mit **Windows + E**.
+2. Klicke oben in die Adresszeile oder drücke **Strg + L**.
+3. Gib `%USERPROFILE%` ein und drücke **Enter**. Damit öffnest du deinen persönlichen Benutzerordner.
 4. Klicke mit der rechten Maustaste auf eine freie Stelle im Fenster und wähle **Neu → Ordner**. Nenne ihn `Winterwald` und öffne ihn per Doppelklick.
 
 Wir verwenden diesen lokalen Ordner, damit du nicht aus einem E-Mail-Anhang oder einer ZIP-Datei heraus arbeitest. Soll das Projekt auf einem Hochschullaufwerk liegen, vereinbare den Ort vor diesem Schritt mit der Betreuung.
@@ -50,7 +50,7 @@ Wir verwenden diesen lokalen Ordner, damit du nicht aus einem E-Mail-Anhang oder
 ### Die Projektdateien holen
 
 1. Öffne [winterwald-palm auf GitHub](https://github.com/gisma/winterwald-palm) im Browser.
-2. Klicke auf **Code**, anschließend auf **Download ZIP**. Ein ZIP ist ein zusammengepackter Ordner. Der Browser speichert ihn normalerweise unter **Downloads**.
+2. Klicke auf **Code**, anschließend auf **Download ZIP**. Die ZIP-Datei landet normalerweise unter **Downloads**.
 3. Öffne im Datei-Explorer **Downloads**. Klicke die heruntergeladene ZIP-Datei mit der rechten Maustaste an und wähle **Alle extrahieren…**.
 4. Wähle als Ziel deinen gerade angelegten Ordner `Winterwald`. Zum Eingeben des Ziels kannst du `%USERPROFILE%\Winterwald` verwenden. Klicke auf **Extrahieren**.
 5. Öffne `Winterwald`. Darin liegt normalerweise ein Ordner namens `winterwald-palm-main`. Markiere ihn, drücke **F2** und benenne ihn in `winterwald-palm` um.
@@ -77,7 +77,7 @@ Windows zeigt auch den Inhalt einer ZIP wie einen Ordner an. Die Dateien sind da
 3. Öffne anschließend im Explorer **Downloads** und doppelklicke auf die heruntergeladene R-Installationsdatei.
 4. Wähle die Sprache und folge den Installationsfenstern. Bei Installationsordner und Komponenten kannst du die Vorgaben beibehalten. Schließe mit **Fertigstellen / Finish** ab.
 
-Notiere die installierte Versionsnummer. Wir halten sie später zusammen mit den Paketversionen fest; eine erfolgreiche Installation allein bestätigt noch keinen vollständigen Wald-Workflow. Angaben zur Windows-Ausgabe stehen auf der [R-Downloadseite](https://cran.r-project.org/bin/windows/base/).
+Die installierte R-Version wird später zusammen mit den Paketversionen im Einrichtungsbericht gespeichert.
 
 ### RStudio Desktop installieren
 
@@ -100,14 +100,14 @@ R antwortet:
 [1] 2
 ```
 
-Die Zahl in eckigen Klammern gehört zur Ausgabe von R. Das Ergebnis deiner Rechnung ist `2`. **Die Zeichen `>` und `[1]` schreibst du nicht mit.** Die [RStudio-Einführung von Posit](https://docs.posit.co/ide/user/ide/get-started/) beschreibt diese Arbeitsbereiche ebenfalls.
+Gib nur den Befehl ein; `>` und `[1]` gehören zur Konsole bzw. zur Ausgabe. Die [RStudio-Einführung von Posit](https://docs.posit.co/ide/user/ide/get-started/) erläutert die Arbeitsbereiche.
 
 ::: {.guide-check}
-**Kontrolle:** RStudio ist geöffnet und die Rechnung ergibt `2`. Du hast damit geprüft, dass R und RStudio zusammenarbeiten. Lass RStudio für die nächsten Schritte geöffnet.
+**Kontrolle:** Die Ausgabe `[1] 2` bestätigt, dass R in RStudio ausgeführt wird.
 :::
 
 ::: {.callout-note collapse="true" title="RStudio findet R nicht oder lässt sich nicht öffnen"}
-Prüfe zuerst über das Windows-Startmenü, ob **R** tatsächlich installiert ist. RStudio ersetzt R nicht. War RStudio während der R-Installation geöffnet, schließe es und öffne es erneut. Wenn die Auswahl einer R-Version weiterhin scheitert, notiere die Meldung und die installierte R-Version für die Betreuung. Installiere nicht mehrere zufällige Versionen hintereinander.
+Prüfe im Windows-Startmenü, ob **R** installiert ist. Starte RStudio nach einer R-Installation neu. Falls der Fehler bleibt, gib die Meldung und die installierte R-Version an die Betreuung weiter.
 :::
 
 ## 4 · Python installieren und den Datenordner anlegen
@@ -152,7 +152,7 @@ Die Hilfe legt neben dem Projektordner einen zweiten Ordner namens **winterwald-
 - **winterwald-palm** – Anleitungen, Skripte und die RStudio-Projektdatei.
 - **winterwald-palm-daten** – deine Karten, Aufnahmen und Auswertungen.
 
-Im Projektordner öffnet **Datenordner oeffnen.cmd** den gespeicherten Datenordner für dich. Du brauchst seinen Pfad nicht abzutippen. Ein erneuter Aufruf von **Projekt einrichten.cmd** erhält vorhandene Tabellen und die bereits angelegte Karte.
+Mit **Datenordner oeffnen.cmd** im Projektordner erreichst du diesen Datenordner auch später direkt. Ein erneuter Aufruf von **Projekt einrichten.cmd** erhält vorhandene Tabellen und die bereits angelegte Karte.
 :::
 
 ::: {.callout-note collapse="true" title="Im Fenster steht NOCH OFFEN oder eine Fehlermeldung"}
@@ -204,23 +204,23 @@ Beim nächsten Arbeiten öffnest du wieder **winterwald-palm.Rproj**. Du brauchs
 
 ## 7 · Die Werkzeuge für Geodaten in R ergänzen
 
-R bringt nicht alle Karten- und Laserscan-Funktionen mit. Solche Erweiterungen heißen **Pakete**. Im Projekt liegt ein lesbares Skript, das die fünf für den Geodateneinstieg benötigten Pakete installiert und anschließend prüft, ob sie geladen werden können.
+R bringt nicht alle Karten- und Laserscan-Funktionen mit. Solche Erweiterungen heißen **Pakete**. Im Projekt liegt ein lesbares Skript, das die neun für Geodaten und Klassifikation benötigten Pakete installiert und anschließend prüft, ob sie geladen werden können.
 
 1. Öffne in RStudio unter **Files → R** die Datei **01_pakete.R**.
-2. Lies den Anfang. Dort stehen die Paketnamen und ihr Zweck: `jsonlite` für Einstellungen, `sf` für Kartenobjekte, `terra` für Bild- und Höhenraster, `lidR` für Laserscans und `data.table` für Rücklauftabellen.
+2. Lies den Anfang. Dort stehen die Paketnamen und ihr Zweck: `jsonlite` für Einstellungen, `sf` für Kartenobjekte, `terra` für Bild- und Höhenraster, `lidR` für Laserscans, `data.table` für Rücklauftabellen sowie `caret`, `CAST`, `randomForest` und `foreach` für die Klassifikation.
 3. Stelle sicher, dass der Rechner Internetzugang hat. Klicke auf **Source**.
 4. Warte. Während Downloads oder Installation laufen, kann viel Text erscheinen. Starte die Datei nicht mehrfach. Solange R beschäftigt ist, erscheint in der Console noch kein neues `>`.
-5. Bei Erfolg endet die Ausgabe mit **OK: Die fünf Geodaten-Pakete lassen sich laden**. Davor steht eine Tabelle mit Paketnamen und Versionen.
+5. Bei Erfolg endet die Ausgabe mit **OK: Die neun Pakete für Geodaten und Klassifikation lassen sich laden**. Davor steht eine Tabelle mit Paketnamen und Versionen.
 
 Das Skript verwendet deine persönliche Paketablage. Unter Windows fordert es fertige Pakete an. Falls für deine R-Version kein passendes Paket angeboten wird, stoppt die Anleitung hier: Gib der Betreuung die erste Fehlermeldung. Ein Wechsel zu anderen R-Versionen oder eine zusätzliche Entwicklungsumgebung wird gemeinsam entschieden. Hinweise zur Paketinstallation liefert die [R-Dokumentation zu install.packages](https://stat.ethz.ch/R-manual/R-devel/library/utils/html/install.packages.html).
 
 ::: {.guide-check}
-**Kontrolle:** Die Abschlussmeldung ist sichtbar. Im Datenordner liegt unter **protokolle** die Datei **R-einrichtung.txt** mit den verwendeten Versionen. Diese Datei kann die Betreuung bei einem Problem prüfen. Sie enthält noch keine Messergebnisse.
+**Kontrolle:** Die Abschlussmeldung ist sichtbar. Unter **protokolle → R-einrichtung.txt** im Datenordner sind die verwendeten Versionen dokumentiert. Bei Installationsproblemen gib diese Datei an die Betreuung weiter.
 :::
 
 ## 8 · Deinen erreichten Stand festhalten
 
-Prüfe die folgenden fünf Punkte in Ruhe:
+Zum Abschluss prüfen:
 
 - Der entpackte Projektordner und der Datenordner liegen nebeneinander.
 - RStudio rechnet `1 + 1` und öffnet **winterwald-palm.Rproj**.
@@ -230,4 +230,4 @@ Prüfe die folgenden fünf Punkte in Ruhe:
 
 Ist ein Punkt noch offen, notiere **den Schritt, deine Aktion und die genaue Meldung**. Ein Bildschirmfoto des Fehlers ist ebenfalls hilfreich. So kann die Betreuung an derselben Stelle helfen.
 
-**Als Nächstes öffnest du [Daten](daten.qmd).** Dort lernst du zuerst, wofür Luftbild, Laserscan und Wetterreihe gebraucht werden. Anschließend kommen die verfügbaren Dateien an ihren Platz. Die Einrichtung des Ecowitt-Datenhubs und der Quellprogramme übernimmt die Betreuung; dafür gibt es eine [separate technische Anleitung](betreuung.qmd).
+**Als Nächstes öffnest du [Daten](daten.qmd).** Dort lernst du zuerst, wofür Luftbild, Laserscan und Wetterreihe gebraucht werden. Anschließend kommen die verfügbaren Dateien an ihren Platz. Die kommentierten Skripte für Download und Aufbereitung führst du selbst aus. Die benötigten TLS-, RF- und KlimaCheck-Quellteile sind im Projekt enthalten; eigene Kopien dieser Repos musst du nicht einrichten. Die Betreuung unterstützt bei Datenauswahl, Parametern und Ergebnisprüfung.
