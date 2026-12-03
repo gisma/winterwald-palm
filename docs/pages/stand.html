@@ -357,7 +357,7 @@ ul.task-list li input[type="checkbox"] {
   <ul>
   <li><a href="#für-den-realen-standort-fehlen" id="toc-für-den-realen-standort-fehlen" class="nav-link active" data-scroll-target="#für-den-realen-standort-fehlen">Für den realen Standort fehlen</a></li>
   </ul>
-</nav>
+<div class="quarto-alternate-formats"><h2>Andere Formate</h2><ul><li><a href="stand.pdf"><i class="bi bi-file-pdf"></i>PDF</a></li></ul></div></nav>
     </div>
 <!-- main -->
 <main class="content quarto-banner-title-block" id="quarto-document-content">
@@ -418,7 +418,7 @@ ul.task-list li input[type="checkbox"] {
 </tr>
 <tr class="even">
 <td>ALS/RF</td>
-<td>Neuer R-Adapter; Prüfstand steht zusätzlich im technischen Prüfbericht</td>
+<td>Durchgängiger synthetischer Test bestanden: DGM/CHM, neun Kronen, TLS-Rücklaufprofile, RF/FFS und getrennte Prüfreferenzen. Der aktuelle RF-Adapter ordnet Punktreferenzen eindeutig ALS-Kronen zu; eine flächenhafte Klassifikation offener Bereiche fehlt noch.</td>
 </tr>
 <tr class="odd">
 <td>PALM</td>
@@ -429,25 +429,12 @@ ul.task-list li input[type="checkbox"] {
 <section id="für-den-realen-standort-fehlen" class="level2">
 <h2 class="anchored" data-anchor-id="für-den-realen-standort-fehlen">Für den realen Standort fehlen</h2>
 <p>Amtliche Kacheln einschließlich Aufnahmeangaben; bestätigte Waldgrenze und Aufnahmeplan; Geräte-/Loggerangaben; eigene Referenzen und Messreihen; festgelegte Winterparameter und unabhängiger Prüfzeitraum. Diese Angaben werden nicht mit erfundenen Daten aufgefüllt.</p>
-<p>Die technischen Tests verwenden ausdrücklich synthetische Daten. Sie prüfen Rechen- und Datenlogik, nicht die Modellgüte im Wald. Der Prüfbericht wird nach den ausführbaren Prüfungen ergänzt.</p>
+<p>Die technischen Tests verwenden ausdrücklich synthetische Daten. Sie prüfen Rechen- und Datenlogik, nicht die Modellgüte im Wald. Die neun Python-Tests und der R-Integrationstest sind bestanden. <a href="../PRUEFBERICHT.md">Technischer Prüfbericht</a>.</p>
 
 
 </section>
 
 </main> <!-- /main -->
-<script>
-document.addEventListener('DOMContentLoaded', () => {
-  const offset = document.querySelector('meta[name="quarto:offset"]')?.content || './';
-  const name = (location.pathname.split('/').pop() || 'index.html').replace(/\.html$/, '.pdf');
-  const link = document.createElement('a');
-  link.href = offset + 'downloads/pdf/' + name;
-  link.textContent = 'PDF herunterladen';
-  link.className = 'page-pdf-link';
-  const margin = document.getElementById('quarto-margin-sidebar');
-  if (margin) margin.prepend(link);
-  else document.querySelector('main')?.prepend(link);
-});
-</script>
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right

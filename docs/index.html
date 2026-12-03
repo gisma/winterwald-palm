@@ -351,9 +351,9 @@ ul.task-list li input[type="checkbox"] {
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
         
-    </div>
+    <div class="quarto-alternate-formats"><h2>Andere Formate</h2><ul><li><a href="index.pdf"><i class="bi bi-file-pdf"></i>PDF</a></li></ul></div></div>
 <!-- main -->
 <main class="content quarto-banner-title-block" id="quarto-document-content">
 
@@ -362,7 +362,7 @@ ul.task-list li input[type="checkbox"] {
 
 
 
-<p><a href="./pages/expose.html"><strong>Exposé öffnen</strong></a> · <a href="downloads/expose.docx">Word-Datei herunterladen und bearbeiten</a></p>
+<p><a href="./pages/expose.html"><strong>Exposé öffnen</strong></a> · <a href="pages/expose.docx">Word-Datei herunterladen und bearbeiten</a></p>
 <p>Hier steht die Aufgabenstellung für deine Arbeit. Nach der ersten Begehung ergänzt du Bestandsbeschreibung, Flächenauswahl und Messplan. Die anderen Seiten unterstützen die Durchführung; sie ersetzen diese Entscheidungen nicht.</p>
 <table class="caption-top table">
 <thead>
@@ -407,19 +407,6 @@ ul.task-list li input[type="checkbox"] {
 
 
 </main> <!-- /main -->
-<script>
-document.addEventListener('DOMContentLoaded', () => {
-  const offset = document.querySelector('meta[name="quarto:offset"]')?.content || './';
-  const name = (location.pathname.split('/').pop() || 'index.html').replace(/\.html$/, '.pdf');
-  const link = document.createElement('a');
-  link.href = offset + 'downloads/pdf/' + name;
-  link.textContent = 'PDF herunterladen';
-  link.className = 'page-pdf-link';
-  const margin = document.getElementById('quarto-margin-sidebar');
-  if (margin) margin.prepend(link);
-  else document.querySelector('main')?.prepend(link);
-});
-</script>
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right

@@ -12,7 +12,7 @@ project:
     - config/site.json
     - config/local.example.json
     - references.bib
-    - downloads/**
+    - PRUEFBERICHT.md
 lang: de
 bibliography: references.bib
 website:
@@ -56,7 +56,6 @@ format:
     code-overflow: wrap
     link-external-newwindow: true
     title-block-banner: true
-    include-after-body: css/pdf-link.html
 execute:
   eval: false
   echo: true

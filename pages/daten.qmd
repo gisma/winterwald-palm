@@ -1,5 +1,15 @@
 ---
 title: "Daten"
+format-links: [html, pdf]
+format:
+  html:
+    toc: true
+  pdf:
+    pdf-engine: lualatex
+    papersize: a4
+    toc: true
+    toc-depth: 2
+    latex-auto-install: false
 ---
 
 
@@ -14,7 +24,8 @@ python3 scripts/kurs.py nrw-download
 
 `nrw-plan` erzeugt `basis/metadaten/nrw-plan.json`. Kontrolliere dort die gefundenen Produkte. `nrw-download` lädt anschließend die Dateien in `basis/raw/als` und `basis/raw/dop`. Bereits heruntergeladene Dateien werden anhand ihrer Prüfsumme geprüft und nicht erneut geladen. Dateigrößen können erheblich sein.
 
-<details><summary>Warum diese beiden Datenprodukte?</summary>
+::: {.callout-note collapse="true" icon="false" title="Warum diese beiden Datenprodukte?"}
+
 
 **RGBI-Orthophoto:** räumlich entzerrtes Luftbild mit Rot, Grün, Blau und Nahinfrarot. Es liefert die Bildmerkmale für die Vegetationsklassifikation. NRW beschreibt 10 cm Bodenauflösung und komprimierte JPEG2000-Dateien [@nrwdop]. [Amtlicher DOP-Katalog](https://www.opengeodata.nrw.de/produkte/geobasis/lusat/akt/dop/dop_jp2_f10/).
 
@@ -22,15 +33,16 @@ python3 scripts/kurs.py nrw-download
 
 Aufnahmezeit und Belaubung können voneinander und von deiner Feldaufnahme abweichen. Die Jahreszahl im Dateinamen oder das Veröffentlichungsdatum reichen nicht aus, um diese Passung zu bestätigen. Trage die Aufnahmeangaben aus den Metadaten in `feld/quellen.csv` ein.
 
-</details>
+:::
 
-<details><summary>Der Download scheitert oder der Rechner hat kein Internet</summary>
+::: {.callout-note collapse="true" icon="false" title="Der Download scheitert oder der Rechner hat kein Internet"}
+
 
 Der aktuelle Aufbau konnte die NRW-Dateien in dieser Sitzung nicht herunterladen. Das Skript ist mit gespeicherten Katalogbeispielen geprüft; ein echter Download steht noch aus. Du kannst die Originaldateien auch aus den verlinkten amtlichen Katalogen in die beiden Rohdatenordner übernehmen. Eine solche Datei wird beim automatischen Download nicht ungeprüft überschrieben. Die Betreuung ergänzt anschließend Herkunft und Prüfsumme.
 
 Für den Katalogtest ohne Internet: `nrw-plan --als-index /pfad/als.html --dop-index /pfad/dop.html`. Die Dateien müssen gespeicherte HTML-Verzeichnisse der amtlichen Produkte sein.
 
-</details>
+:::
 
 ## Ablage {#ablage}
 

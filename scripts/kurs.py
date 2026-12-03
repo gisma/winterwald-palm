@@ -293,12 +293,13 @@ def source_state():
         result[key]={'available':True,'commit':head,'dirty':dirty,'files':{str(f.relative_to(p)):sha(f) for f in files}}
     return result
 
-def sources(args):
+def sources(args, required=None):
     state=source_state();lock=ROOT/'upstream.lock.json'
     if args.lock:write_json(lock,{'created_utc':stamp(),'sources':state});print('Quellstände festgehalten:',lock)
     elif lock.exists():
         expected=read_json(lock)['sources']
-        if state!=expected:raise ValueError('Quellstände weichen von upstream.lock.json ab. Betreuung: Änderungen prüfen und neuen Stand festlegen.')
+        keys=required or tuple(expected)
+        if any(state.get(key)!=expected.get(key) for key in keys):raise ValueError('Quellstände weichen von upstream.lock.json ab. Betreuung: Änderungen prüfen und neuen Stand festlegen.')
         print('Quellstände stimmen mit upstream.lock.json überein.')
     else:raise ValueError('Noch kein upstream.lock.json. Betreuung: quellen-pruefen --lock')
     if args.snapshot:
@@ -320,7 +321,7 @@ def geo(args):
         errors,_,_=field_findings(base)
         if errors:raise ValueError('Vor RF zuerst feld-pruefen ausführen: '+'; '.join(errors))
     if not (ROOT/'upstream.lock.json').exists():raise ValueError('Betreuung muss zuerst Quellstände festhalten')
-    sources(argparse.Namespace(lock=False,snapshot=False))
+    sources(argparse.Namespace(lock=False,snapshot=False), required=('tls',) if args.command=='geo' else ('rf',))
     run=base/'laeufe'/(stamp().replace(':','-')+'-'+uuid.uuid4().hex[:6]);run.mkdir(parents=True)
     config={'data_root':str(base),'site':read_json(ROOT/'config/site.json'),'upstream_paths':local()['upstream_paths'],'run_dir':str(run),'source_lock_sha256':sha(ROOT/'upstream.lock.json'),'site_config_sha256':sha(ROOT/'config/site.json'),'input_sha256':{str(p.relative_to(base)):sha(p) for p in (list((base/'basis/raw/als').glob('*.la[sz]'))+list((base/'basis/raw/dop').glob('*.jp2'))+[field_path(base,'referenzen')]) if p.is_file()}}
     write_json(run/'config.json',config)
@@ -337,7 +338,7 @@ def course_check(args):
         for target in re.findall(r'\]\(([^ )]+)',text):
             if ':' in target or target.startswith('#'):continue
             path=target.split('#')[0]
-            if path and not (p.parent/path).exists():errors.append(f'{p.name}: Link fehlt: {target}')
+            if path and not (p.parent/path).exists() and not (Path(str(p.parent/path)).with_suffix('.qmd').exists() and Path(path).suffix in ('.pdf','.docx')):errors.append(f'{p.name}: Link fehlt: {target}')
     if errors:raise ValueError('\n'.join(errors))
     print(f'{len(qmd)} Quarto-Seiten: lokale Links und Literaturverweise geprüft.')
 def main(argv=None):

@@ -1,5 +1,15 @@
 ---
 title: "Literatur"
+format-links: [html, pdf]
+format:
+  html:
+    toc: true
+  pdf:
+    pdf-engine: lualatex
+    papersize: a4
+    toc: true
+    toc-depth: 2
+    latex-auto-install: false
 ---
 
 

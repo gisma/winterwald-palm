@@ -1,5 +1,15 @@
 ---
 title: "Feldaufnahme"
+format-links: [html, pdf]
+format:
+  html:
+    toc: true
+  pdf:
+    pdf-engine: lualatex
+    papersize: a4
+    toc: true
+    toc-depth: 2
+    latex-auto-install: false
 ---
 
 
@@ -23,13 +33,14 @@ Die Feldtabellen werden beim [Projektstart](start.qmd) im Datenordner angelegt. 
 | `confidence`, `basis` | Sicherheit der Ansprache und worauf sie beruht |
 | `photo_id` | Dateiname oder eindeutige ID des zugehörigen Fotos |
 
-<details><summary>Warum Baum-ID, Aufnahme-ID und räumlicher Block?</summary>
+::: {.callout-note collapse="true" icon="false" title="Warum Baum-ID, Aufnahme-ID und räumlicher Block?"}
+
 
 Die Baum-ID verbindet wiederholte Besuche. Die Aufnahme-ID unterscheidet die einzelnen Beobachtungen. Der räumliche Block verhindert, dass eng benachbarte Referenzen beim RF-Training und seiner Prüfung als unabhängig behandelt werden. Welche Flächen zu einem Block gehören, wird im Aufnahmeplan festgelegt. Das Skript erkennt geteilte IDs, kann aber keine fachlich richtige räumliche Abgrenzung feststellen.
 
 Bei unsicherer Ansprache erzwingst du keine Klasse: Halte die Beobachtung zunächst in [begehungen.csv](../templates/begehungen.csv) fest. Solche Einträge werden erst nach Klärung zu Trainingsreferenzen.
 
-</details>
+:::
 
 ## Stationen und Sensoren
 
@@ -50,11 +61,12 @@ Eine Zeile beschreibt **einen Geräteeinsatz für eine Messgröße an einer Posi
 | `interval_seconds` | Aufzeichnungsintervall in Sekunden |
 | `terrain_position` | Dokumentierte Geländeposition am Messort |
 
-<details><summary>Wozu wird die Zeitunterstützung gebraucht?</summary>
+::: {.callout-note collapse="true" icon="false" title="Wozu wird die Zeitunterstützung gebraucht?"}
+
 
 Der Zeitstempel kann einen Momentanwert oder ein Zeitintervall bezeichnen. Eine Temperatur um 12:00 Uhr ist nicht automatisch mit einem Stundenmittel von 11:00 bis 12:00 Uhr vergleichbar. Die Tabelle hält die Bedeutung des Loggerexports fest. Die Auswertung harmonisiert diese Unterschiede nicht stillschweigend.
 
-</details>
+:::
 
 ## Messdateien übernehmen
 
@@ -72,10 +84,11 @@ Fehler nennt der Befehl mit Datei und Zeile. Der vollständige Bericht liegt in 
 
 Für Begehungen: [begehungen.csv](../templates/begehungen.csv). Für Entscheidungen nach einer Auswertung: [forschungslogbuch.csv](../templates/forschungslogbuch.csv). Hier notierst du Beobachtung, Frage, Entscheidung, betroffenen Datenstand und die nächste Prüfung. Es gibt keine vorgeschriebene Zahl künstlich zu erzeugender Fragen.
 
-<details><summary>Welche räumlichen Unterschiede soll die Aufnahme erfassen?</summary>
+::: {.callout-note collapse="true" icon="false" title="Welche räumlichen Unterschiede soll die Aufnahme erfassen?"}
+
 
 ![Schematischer Schnitt durch einen Siefen mit immergrünen und unbelaubten Kronen. Der Schnitt zeigt mögliche Zusammenhänge, keine vermessene Topographie des Standorts.](../assets/siefen-schnitt.png)
 
 Die tatsächliche Hanglage und die Vegetationsklassen erfasst du im Bestand. Der Schnitt begründet keine konkrete Station und keine bereits nachgewiesene Kaltluftströmung.
 
-</details>
+:::

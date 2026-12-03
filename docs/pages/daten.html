@@ -415,7 +415,7 @@ div.csl-indent {
   <li><a href="#ablage" id="toc-ablage" class="nav-link" data-scroll-target="#ablage">Ablage</a></li>
   <li><a href="#von-den-daten-zur-modelleingabe" id="toc-von-den-daten-zur-modelleingabe" class="nav-link" data-scroll-target="#von-den-daten-zur-modelleingabe">Von den Daten zur Modelleingabe</a></li>
   </ul>
-</nav>
+<div class="quarto-alternate-formats"><h2>Andere Formate</h2><ul><li><a href="daten.pdf"><i class="bi bi-file-pdf"></i>PDF</a></li></ul></div></nav>
     </div>
 <!-- main -->
 <main class="content quarto-banner-title-block" id="quarto-document-content">
@@ -431,21 +431,41 @@ div.csl-indent {
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> scripts/kurs.py nrw-plan <span class="at">--online</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> scripts/kurs.py nrw-download</span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
 <p><code>nrw-plan</code> erzeugt <code>basis/metadaten/nrw-plan.json</code>. Kontrolliere dort die gefundenen Produkte. <code>nrw-download</code> lädt anschließend die Dateien in <code>basis/raw/als</code> und <code>basis/raw/dop</code>. Bereits heruntergeladene Dateien werden anhand ihrer Prüfsumme geprüft und nicht erneut geladen. Dateigrößen können erheblich sein.</p>
-<details>
-<summary>
-Warum diese beiden Datenprodukte?
-</summary>
+<div class="callout callout-style-default callout-note no-icon callout-titled" title="Warum diese beiden Datenprodukte?">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Hinweis</span>Warum diese beiden Datenprodukte?
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-1" class="callout-1-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
 <p><strong>RGBI-Orthophoto:</strong> räumlich entzerrtes Luftbild mit Rot, Grün, Blau und Nahinfrarot. Es liefert die Bildmerkmale für die Vegetationsklassifikation. NRW beschreibt 10 cm Bodenauflösung und komprimierte JPEG2000-Dateien <span class="citation" data-cites="nrwdop">(<a href="#ref-nrwdop" role="doc-biblioref">Bezirksregierung Köln, Geobasis NRW o.&nbsp;J.b</a>)</span>. <a href="https://www.opengeodata.nrw.de/produkte/geobasis/lusat/akt/dop/dop_jp2_f10/">Amtlicher DOP-Katalog</a>.</p>
 <p><strong>ALS-Punktwolke:</strong> Laserrückläufe mit Position, Höhe und weiteren Attributen im LAZ-Format. Sie liefert Gelände und Waldstruktur. Ein fertiges Oberflächenraster enthält die vertikale Rücklaufverteilung nicht mehr. Die tatsächlich vorhandenen Klassen und Rücklaufattribute werden pro Lieferung geprüft <span class="citation" data-cites="nrwals nrwklassen">(<a href="#ref-nrwals" role="doc-biblioref">Bezirksregierung Köln, Geobasis NRW o.&nbsp;J.a</a>, <a href="#ref-nrwklassen" role="doc-biblioref">2020</a>)</span>. <a href="https://www.opengeodata.nrw.de/produkte/geobasis/hm/3dm_l_las/3dm_l_las/">Amtlicher ALS-Katalog</a>.</p>
 <p>Aufnahmezeit und Belaubung können voneinander und von deiner Feldaufnahme abweichen. Die Jahreszahl im Dateinamen oder das Veröffentlichungsdatum reichen nicht aus, um diese Passung zu bestätigen. Trage die Aufnahmeangaben aus den Metadaten in <code>feld/quellen.csv</code> ein.</p>
-</details>
-<details>
-<summary>
-Der Download scheitert oder der Rechner hat kein Internet
-</summary>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-note no-icon callout-titled" title="Der Download scheitert oder der Rechner hat kein Internet">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Hinweis</span>Der Download scheitert oder der Rechner hat kein Internet
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-2" class="callout-2-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
 <p>Der aktuelle Aufbau konnte die NRW-Dateien in dieser Sitzung nicht herunterladen. Das Skript ist mit gespeicherten Katalogbeispielen geprüft; ein echter Download steht noch aus. Du kannst die Originaldateien auch aus den verlinkten amtlichen Katalogen in die beiden Rohdatenordner übernehmen. Eine solche Datei wird beim automatischen Download nicht ungeprüft überschrieben. Die Betreuung ergänzt anschließend Herkunft und Prüfsumme.</p>
 <p>Für den Katalogtest ohne Internet: <code>nrw-plan --als-index /pfad/als.html --dop-index /pfad/dop.html</code>. Die Dateien müssen gespeicherte HTML-Verzeichnisse der amtlichen Produkte sein.</p>
-</details>
+</div>
+</div>
+</div>
 </section>
 <section id="ablage" class="level2">
 <h2 class="anchored" data-anchor-id="ablage">Ablage</h2>
@@ -537,19 +557,6 @@ Bezirksregierung Köln, Geobasis NRW. 2020. <em>Nutzerinformationen für die 3D-
 ———. o.&nbsp;J.b. <span>„Digitale Orthophotos“</span>. Zugegriffen 3. Dezember 2026. <a href="https://www.bezreg-koeln.nrw.de/geobasis-nrw/produkte-und-dienste/luftbild-und-satellitenbildinformationen/aktuelle-luftbild-und-0">https://www.bezreg-koeln.nrw.de/geobasis-nrw/produkte-und-dienste/luftbild-und-satellitenbildinformationen/aktuelle-luftbild-und-0</a>.
 </div>
 </div></section></div></main> <!-- /main -->
-<script>
-document.addEventListener('DOMContentLoaded', () => {
-  const offset = document.querySelector('meta[name="quarto:offset"]')?.content || './';
-  const name = (location.pathname.split('/').pop() || 'index.html').replace(/\.html$/, '.pdf');
-  const link = document.createElement('a');
-  link.href = offset + 'downloads/pdf/' + name;
-  link.textContent = 'PDF herunterladen';
-  link.className = 'page-pdf-link';
-  const margin = document.getElementById('quarto-margin-sidebar');
-  if (margin) margin.prepend(link);
-  else document.querySelector('main')?.prepend(link);
-});
-</script>
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right

@@ -394,7 +394,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#quellstände-festhalten" id="toc-quellstände-festhalten" class="nav-link active" data-scroll-target="#quellstände-festhalten">Quellstände festhalten</a></li>
   <li><a href="#verarbeitung-anbinden" id="toc-verarbeitung-anbinden" class="nav-link" data-scroll-target="#verarbeitung-anbinden">Verarbeitung anbinden</a></li>
   </ul>
-</nav>
+<div class="quarto-alternate-formats"><h2>Andere Formate</h2><ul><li><a href="quellrepos.pdf"><i class="bi bi-file-pdf"></i>PDF</a></li></ul></div></nav>
     </div>
 <!-- main -->
 <main class="content quarto-banner-title-block" id="quarto-document-content">
@@ -453,19 +453,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 
 </main> <!-- /main -->
-<script>
-document.addEventListener('DOMContentLoaded', () => {
-  const offset = document.querySelector('meta[name="quarto:offset"]')?.content || './';
-  const name = (location.pathname.split('/').pop() || 'index.html').replace(/\.html$/, '.pdf');
-  const link = document.createElement('a');
-  link.href = offset + 'downloads/pdf/' + name;
-  link.textContent = 'PDF herunterladen';
-  link.className = 'page-pdf-link';
-  const margin = document.getElementById('quarto-margin-sidebar');
-  if (margin) margin.prepend(link);
-  else document.querySelector('main')?.prepend(link);
-});
-</script>
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right

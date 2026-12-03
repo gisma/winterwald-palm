@@ -1,5 +1,15 @@
 ---
 title: "Auswertung"
+format-links: [html, pdf]
+format:
+  html:
+    toc: true
+  pdf:
+    pdf-engine: lualatex
+    papersize: a4
+    toc: true
+    toc-depth: 2
+    latex-auto-install: false
 ---
 
 
@@ -33,11 +43,12 @@ python3 scripts/kurs.py vergleichen
 
 Der Befehl verwendet ausschließlich die Prüfzeitfenster und gemeinsame Stations-/Zeitpaare aller Varianten. Er schreibt `auswertung/temperaturfehler.csv` mit MAE, RMSE und Bias je Station/Variante. `protokolle/temperaturvergleich.json` nennt die Abdeckung und den gleich gewichteten Mittelwert der Stations-MAE.
 
-<details><summary>Warum braucht die Tabelle schon zugeordnete Modellwerte?</summary>
+::: {.callout-note collapse="true" icon="false" title="Warum braucht die Tabelle schon zugeordnete Modellwerte?"}
+
 
 Ein PALM-Rasterwert muss zuerst der Station, ihrer Höhe über dem lokalen Boden und der zeitlichen Mittelung zugeordnet werden. Potentielle Temperatur und Oberflächentemperatur sind keine Lufttemperaturmessung. Der standortspezifische NetCDF-Import ist noch nicht angeschlossen. Deshalb akzeptiert der Befehl ein ausdrücklich definiertes Austauschformat und behauptet keine automatische Mess-/Modellzuordnung.
 
-</details>
+:::
 
 ## ALS und Random Forest
 
@@ -45,5 +56,7 @@ Ein PALM-Rasterwert muss zuerst der Station, ihrer Höhe über dem lokalen Boden
 python3 scripts/kurs.py geo
 python3 scripts/kurs.py rf
 ```
+
+Der aktuelle Adapter verarbeitet Punktreferenzen innerhalb eindeutig bestimmter ALS-Kronen. Referenzen außerhalb oder in mehreren Kronen werden mit einer Fehlermeldung zurückgewiesen. Die flächenhafte Klasse `offen_niedrig` ist damit noch nicht automatisiert.
 
 Die Betreuung richtet dafür die [Quellstände](quellrepos.qmd) ein. `geo` benötigt tatsächliche ALS-Dateien und RGBI-Luftbilder. `rf` benötigt zusätzlich zugeordnete Feldreferenzen. Jeder Aufruf erzeugt einen eigenen Laufordner mit Konfiguration und Protokoll. Die Verfahren und der jeweilige Prüfstand stehen unter [Stand](stand.qmd); technische Funktionsproben sind keine Gütenachweise am Standort.

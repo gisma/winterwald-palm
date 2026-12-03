@@ -395,7 +395,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#lufttemperatur-aus-messung-und-modell-vergleichen" id="toc-lufttemperatur-aus-messung-und-modell-vergleichen" class="nav-link" data-scroll-target="#lufttemperatur-aus-messung-und-modell-vergleichen">Lufttemperatur aus Messung und Modell vergleichen</a></li>
   <li><a href="#als-und-random-forest" id="toc-als-und-random-forest" class="nav-link" data-scroll-target="#als-und-random-forest">ALS und Random Forest</a></li>
   </ul>
-</nav>
+<div class="quarto-alternate-formats"><h2>Andere Formate</h2><ul><li><a href="auswertung.pdf"><i class="bi bi-file-pdf"></i>PDF</a></li></ul></div></nav>
     </div>
 <!-- main -->
 <main class="content quarto-banner-title-block" id="quarto-document-content">
@@ -451,36 +451,34 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </table>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> scripts/kurs.py vergleichen</span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Der Befehl verwendet ausschließlich die Prüfzeitfenster und gemeinsame Stations-/Zeitpaare aller Varianten. Er schreibt <code>auswertung/temperaturfehler.csv</code> mit MAE, RMSE und Bias je Station/Variante. <code>protokolle/temperaturvergleich.json</code> nennt die Abdeckung und den gleich gewichteten Mittelwert der Stations-MAE.</p>
-<details>
-<summary>
-Warum braucht die Tabelle schon zugeordnete Modellwerte?
-</summary>
+<div class="callout callout-style-default callout-note no-icon callout-titled" title="Warum braucht die Tabelle schon zugeordnete Modellwerte?">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Hinweis</span>Warum braucht die Tabelle schon zugeordnete Modellwerte?
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-1" class="callout-1-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
 <p>Ein PALM-Rasterwert muss zuerst der Station, ihrer Höhe über dem lokalen Boden und der zeitlichen Mittelung zugeordnet werden. Potentielle Temperatur und Oberflächentemperatur sind keine Lufttemperaturmessung. Der standortspezifische NetCDF-Import ist noch nicht angeschlossen. Deshalb akzeptiert der Befehl ein ausdrücklich definiertes Austauschformat und behauptet keine automatische Mess-/Modellzuordnung.</p>
-</details>
+</div>
+</div>
+</div>
 </section>
 <section id="als-und-random-forest" class="level2">
 <h2 class="anchored" data-anchor-id="als-und-random-forest">ALS und Random Forest</h2>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> scripts/kurs.py geo</span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> scripts/kurs.py rf</span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Der aktuelle Adapter verarbeitet Punktreferenzen innerhalb eindeutig bestimmter ALS-Kronen. Referenzen außerhalb oder in mehreren Kronen werden mit einer Fehlermeldung zurückgewiesen. Die flächenhafte Klasse <code>offen_niedrig</code> ist damit noch nicht automatisiert.</p>
 <p>Die Betreuung richtet dafür die <a href="../pages/quellrepos.html">Quellstände</a> ein. <code>geo</code> benötigt tatsächliche ALS-Dateien und RGBI-Luftbilder. <code>rf</code> benötigt zusätzlich zugeordnete Feldreferenzen. Jeder Aufruf erzeugt einen eigenen Laufordner mit Konfiguration und Protokoll. Die Verfahren und der jeweilige Prüfstand stehen unter <a href="../pages/stand.html">Stand</a>; technische Funktionsproben sind keine Gütenachweise am Standort.</p>
 
 
 </section>
 
 </main> <!-- /main -->
-<script>
-document.addEventListener('DOMContentLoaded', () => {
-  const offset = document.querySelector('meta[name="quarto:offset"]')?.content || './';
-  const name = (location.pathname.split('/').pop() || 'index.html').replace(/\.html$/, '.pdf');
-  const link = document.createElement('a');
-  link.href = offset + 'downloads/pdf/' + name;
-  link.textContent = 'PDF herunterladen';
-  link.className = 'page-pdf-link';
-  const margin = document.getElementById('quarto-margin-sidebar');
-  if (margin) margin.prepend(link);
-  else document.querySelector('main')?.prepend(link);
-});
-</script>
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right

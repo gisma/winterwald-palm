@@ -10,22 +10,22 @@ Kursrepo für das Qualifikationsprojekt von Chris Reudenbach. Die Aufgabenstellu
 ```bash
 python3 scripts/kurs.py start
 python3 scripts/kurs.py status
-quarto render
+quarto render --to all
 ```
 
 `start` legt standardmäßig neben dem Repo `winterwald-palm-daten` an. Ein anderer Ort wird mit `start --data-root /absoluter/pfad` gesetzt und nur in der ignorierten `config/local.json` gespeichert. Geodaten und Messungen gehören nicht ins Kursrepo.
 
-Die Website liegt nach dem Rendern in `docs/index.html`. Eine bearbeitbare Word-Fassung des Exposés liegt nach `python3 scripts/paket.py` in `export/expose.docx`. Die Quarto-Quelle bleibt `pages/expose.qmd`.
+Die Website liegt nach dem Rendern in `docs/index.html`. Die PDF-Dateien stehen neben den HTML-Seiten in `docs/`; die Word-Fassung liegt in `docs/pages/expose.docx`. Alle Formate werden in den YAML-Köpfen deklariert, wie in den vorhandenen Kursrepos. Die Quarto-Quelle bleibt `pages/expose.qmd`.
 
 Prüfungen:
 
 ```bash
 python3 -m unittest discover -s tests -v
 python3 scripts/kurs.py kurs-pruefen
-quarto render
+quarto render --to all
 ```
 
-Bei einem schreibgeschützten Quarto-Cache: `env XDG_CACHE_HOME=/tmp/winterwald-quarto-cache quarto render`. Dieser Cachepfad ist nur eine lokale Buildhilfe.
+Bei einem schreibgeschützten Quarto-Cache: `env XDG_CACHE_HOME=/tmp/winterwald-quarto-cache quarto render --to all`. Dieser Cachepfad ist nur eine lokale Buildhilfe.
 
 Der Quarto-Stil folgt `a_gis_rs_2026` und `geo-mar-mod-2026`: deutsche Seiten, feste Navigation, Cerulean/Lumen. Das Repo wurde unter `~/dev/winterwald-palm` angelegt, weil `~/edu/gisma-courses` hier schreibgeschützt ist. Nach einem Umzug den Datenpfad erneut mit `start --data-root ...` setzen. Es ist kein Remote und keine Veröffentlichung eingerichtet.
 

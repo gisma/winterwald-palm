@@ -1,9 +1,19 @@
 ---
 title: "Winterliches Bestandsklima in einem Siefen"
 subtitle: "Exposé und technische Unterstützung"
+format-links: [html, pdf]
+format:
+  html:
+    toc: true
+  pdf:
+    pdf-engine: lualatex
+    papersize: a4
+    toc: true
+    toc-depth: 2
+    latex-auto-install: false
 ---
 
-[**Exposé öffnen**](pages/expose.qmd) · [Word-Datei herunterladen und bearbeiten](downloads/expose.docx)
+[**Exposé öffnen**](pages/expose.qmd) · [Word-Datei herunterladen und bearbeiten](pages/expose.docx)
 
 Hier steht die Aufgabenstellung für deine Arbeit. Nach der ersten Begehung ergänzt du Bestandsbeschreibung, Flächenauswahl und Messplan. Die anderen Seiten unterstützen die Durchführung; sie ersetzen diese Entscheidungen nicht.
 

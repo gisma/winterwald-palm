@@ -1,5 +1,18 @@
 ---
 title: "Exposé"
+format-links: [html, pdf, docx]
+format:
+  html:
+    toc: true
+  pdf:
+    pdf-engine: lualatex
+    papersize: a4
+    toc: true
+    toc-depth: 2
+    latex-auto-install: false
+  docx:
+    toc: true
+    toc-depth: 2
 ---
 
 

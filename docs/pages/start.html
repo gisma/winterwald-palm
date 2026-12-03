@@ -394,7 +394,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#qgis-öffnen" id="toc-qgis-öffnen" class="nav-link active" data-scroll-target="#qgis-öffnen">QGIS öffnen</a></li>
   <li><a href="#dateien-wiederfinden" id="toc-dateien-wiederfinden" class="nav-link" data-scroll-target="#dateien-wiederfinden">Dateien wiederfinden</a></li>
   </ul>
-</nav>
+<div class="quarto-alternate-formats"><h2>Andere Formate</h2><ul><li><a href="start.pdf"><i class="bi bi-file-pdf"></i>PDF</a></li></ul></div></nav>
     </div>
 <!-- main -->
 <main class="content quarto-banner-title-block" id="quarto-document-content">
@@ -408,23 +408,43 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> scripts/kurs.py start</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> scripts/kurs.py status</span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Der erste Befehl erzeugt neben dem Kursrepo den Ordner <code>winterwald-palm-daten</code>. Vorhandene Tabellen bleiben erhalten. <code>status</code> nennt den absoluten Pfad und zeigt, welche Tabellen und Geodaten bereits vorhanden sind. Leere Tabellen bedeuten: Es wurden noch keine Aufnahmen eingetragen.</p>
-<details>
-<summary>
-Die Daten sollen auf einem anderen Laufwerk liegen
-</summary>
+<div class="callout callout-style-default callout-note no-icon callout-titled" title="Die Daten sollen auf einem anderen Laufwerk liegen">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Hinweis</span>Die Daten sollen auf einem anderen Laufwerk liegen
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-1" class="callout-1-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> scripts/kurs.py start <span class="at">--data-root</span> /absoluter/pfad/winterwald-palm-daten</span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Ersetze nur den Pfad. Er muss auf einen Ordner außerhalb des Kursrepos zeigen. Der Befehl speichert ihn lokal in <code>config/local.json</code>; du musst die Datei nicht selbst bearbeiten. Unter Windows kannst du Python mit <code>py</code> starten und beispielsweise <code>D:/winterwald-palm-daten</code> verwenden. Diese Aufrufvariante ist hier nicht auf Windows geprüft.</p>
-</details>
+</div>
+</div>
+</div>
 <section id="qgis-öffnen" class="level2">
 <h2 class="anchored" data-anchor-id="qgis-öffnen">QGIS öffnen</h2>
 <p>Öffne im angelegten Datenordner <code>basis/geodaten/winterwald.qgs</code>. Die Datei enthält zunächst <strong>nur den Orientierungspunkt und den Kartenausschnitt</strong>. Amtliche Luftbilder und ALS-Produkte sind noch nicht heruntergeladen. Die nächsten Schritte stehen unter <a href="../pages/daten.html">Daten</a>.</p>
-<details>
-<summary>
-Was liegt hinter dem Orientierungspunkt?
-</summary>
+<div class="callout callout-style-default callout-note no-icon callout-titled" title="Was liegt hinter dem Orientierungspunkt?">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Hinweis</span>Was liegt hinter dem Orientierungspunkt?
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-2" class="callout-2-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
 <p>Die Datei <a href="../assets/standort.geojson">standort.geojson</a> enthält die Koordinate 7.361051 / 50.836765 als WGS84-Punkt. Du kannst sie direkt als Vektorlayer in QGIS öffnen. Sie stammt aus der gezeigten Kartenansicht und dient dazu, den richtigen Wald zu finden. Deine eingemessenen Stationen stehen später in einer anderen Tabelle.</p>
 <p>Die <a href="../config/site.json">Standortkonfiguration</a> legt den technischen Beschaffungsausschnitt und Rastervorgaben fest. Das ist eine JSON-Textdatei für die Skripte. Du brauchst sie zum Einstieg weder zu öffnen noch zu verändern. Die Waldgrenze wird nach der Begehung separat festgelegt. Die Voreinstellungen sind noch keine fachlich bestätigte PALM-Domäne.</p>
-</details>
+</div>
+</div>
+</div>
 </section>
 <section id="dateien-wiederfinden" class="level2">
 <h2 class="anchored" data-anchor-id="dateien-wiederfinden">Dateien wiederfinden</h2>
@@ -434,19 +454,6 @@ Was liegt hinter dem Orientierungspunkt?
 </section>
 
 </main> <!-- /main -->
-<script>
-document.addEventListener('DOMContentLoaded', () => {
-  const offset = document.querySelector('meta[name="quarto:offset"]')?.content || './';
-  const name = (location.pathname.split('/').pop() || 'index.html').replace(/\.html$/, '.pdf');
-  const link = document.createElement('a');
-  link.href = offset + 'downloads/pdf/' + name;
-  link.textContent = 'PDF herunterladen';
-  link.className = 'page-pdf-link';
-  const margin = document.getElementById('quarto-margin-sidebar');
-  if (margin) margin.prepend(link);
-  else document.querySelector('main')?.prepend(link);
-});
-</script>
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right

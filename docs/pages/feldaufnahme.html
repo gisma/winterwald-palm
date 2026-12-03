@@ -396,7 +396,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#messdateien-übernehmen" id="toc-messdateien-übernehmen" class="nav-link" data-scroll-target="#messdateien-übernehmen">Messdateien übernehmen</a></li>
   <li><a href="#aufnahmen-prüfen-und-änderungen-festhalten" id="toc-aufnahmen-prüfen-und-änderungen-festhalten" class="nav-link" data-scroll-target="#aufnahmen-prüfen-und-änderungen-festhalten">Aufnahmen prüfen und Änderungen festhalten</a></li>
   </ul>
-</nav>
+<div class="quarto-alternate-formats"><h2>Andere Formate</h2><ul><li><a href="feldaufnahme.pdf"><i class="bi bi-file-pdf"></i>PDF</a></li></ul></div></nav>
     </div>
 <!-- main -->
 <main class="content quarto-banner-title-block" id="quarto-document-content">
@@ -468,13 +468,23 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tr>
 </tbody>
 </table>
-<details>
-<summary>
-Warum Baum-ID, Aufnahme-ID und räumlicher Block?
-</summary>
+<div class="callout callout-style-default callout-note no-icon callout-titled" title="Warum Baum-ID, Aufnahme-ID und räumlicher Block?">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Hinweis</span>Warum Baum-ID, Aufnahme-ID und räumlicher Block?
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-1" class="callout-1-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
 <p>Die Baum-ID verbindet wiederholte Besuche. Die Aufnahme-ID unterscheidet die einzelnen Beobachtungen. Der räumliche Block verhindert, dass eng benachbarte Referenzen beim RF-Training und seiner Prüfung als unabhängig behandelt werden. Welche Flächen zu einem Block gehören, wird im Aufnahmeplan festgelegt. Das Skript erkennt geteilte IDs, kann aber keine fachlich richtige räumliche Abgrenzung feststellen.</p>
 <p>Bei unsicherer Ansprache erzwingst du keine Klasse: Halte die Beobachtung zunächst in <a href="../templates/begehungen.csv">begehungen.csv</a> fest. Solche Einträge werden erst nach Klärung zu Trainingsreferenzen.</p>
-</details>
+</div>
+</div>
+</div>
 </section>
 <section id="stationen-und-sensoren" class="level2">
 <h2 class="anchored" data-anchor-id="stationen-und-sensoren">Stationen und Sensoren</h2>
@@ -534,12 +544,22 @@ Warum Baum-ID, Aufnahme-ID und räumlicher Block?
 </tr>
 </tbody>
 </table>
-<details>
-<summary>
-Wozu wird die Zeitunterstützung gebraucht?
-</summary>
+<div class="callout callout-style-default callout-note no-icon callout-titled" title="Wozu wird die Zeitunterstützung gebraucht?">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Hinweis</span>Wozu wird die Zeitunterstützung gebraucht?
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-2" class="callout-2-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
 <p>Der Zeitstempel kann einen Momentanwert oder ein Zeitintervall bezeichnen. Eine Temperatur um 12:00 Uhr ist nicht automatisch mit einem Stundenmittel von 11:00 bis 12:00 Uhr vergleichbar. Die Tabelle hält die Bedeutung des Loggerexports fest. Die Auswertung harmonisiert diese Unterschiede nicht stillschweigend.</p>
-</details>
+</div>
+</div>
+</div>
 </section>
 <section id="messdateien-übernehmen" class="level2">
 <h2 class="anchored" data-anchor-id="messdateien-übernehmen">Messdateien übernehmen</h2>
@@ -551,10 +571,18 @@ Wozu wird die Zeitunterstützung gebraucht?
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> scripts/kurs.py feld-pruefen</span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Fehler nennt der Befehl mit Datei und Zeile. Der vollständige Bericht liegt in <code>protokolle/feldpruefung.json</code>. Er prüft beispielsweise doppelte IDs, Koordinaten, fehlende Zeitbezüge, vermischte Referenzrollen und Messungen außerhalb ihrer Einsatzzeit. Er bestätigt keine richtige Baumansprache.</p>
 <p>Für Begehungen: <a href="../templates/begehungen.csv">begehungen.csv</a>. Für Entscheidungen nach einer Auswertung: <a href="../templates/forschungslogbuch.csv">forschungslogbuch.csv</a>. Hier notierst du Beobachtung, Frage, Entscheidung, betroffenen Datenstand und die nächste Prüfung. Es gibt keine vorgeschriebene Zahl künstlich zu erzeugender Fragen.</p>
-<details>
-<summary>
-Welche räumlichen Unterschiede soll die Aufnahme erfassen?
-</summary>
+<div class="callout callout-style-default callout-note no-icon callout-titled" title="Welche räumlichen Unterschiede soll die Aufnahme erfassen?">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Hinweis</span>Welche räumlichen Unterschiede soll die Aufnahme erfassen?
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-3" class="callout-3-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="../assets/siefen-schnitt.png" class="img-fluid figure-img"></p>
@@ -562,25 +590,14 @@ Welche räumlichen Unterschiede soll die Aufnahme erfassen?
 </figure>
 </div>
 <p>Die tatsächliche Hanglage und die Vegetationsklassen erfasst du im Bestand. Der Schnitt begründet keine konkrete Station und keine bereits nachgewiesene Kaltluftströmung.</p>
-</details>
+</div>
+</div>
+</div>
 
 
 </section>
 
 </main> <!-- /main -->
-<script>
-document.addEventListener('DOMContentLoaded', () => {
-  const offset = document.querySelector('meta[name="quarto:offset"]')?.content || './';
-  const name = (location.pathname.split('/').pop() || 'index.html').replace(/\.html$/, '.pdf');
-  const link = document.createElement('a');
-  link.href = offset + 'downloads/pdf/' + name;
-  link.textContent = 'PDF herunterladen';
-  link.className = 'page-pdf-link';
-  const margin = document.getElementById('quarto-margin-sidebar');
-  if (margin) margin.prepend(link);
-  else document.querySelector('main')?.prepend(link);
-});
-</script>
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right

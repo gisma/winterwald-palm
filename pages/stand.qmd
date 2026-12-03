@@ -1,5 +1,15 @@
 ---
 title: "Stand"
+format-links: [html, pdf]
+format:
+  html:
+    toc: true
+  pdf:
+    pdf-engine: lualatex
+    papersize: a4
+    toc: true
+    toc-depth: 2
+    latex-auto-install: false
 ---
 
 
@@ -16,11 +26,11 @@ Stand: 03.12.2026. Reale Messdaten, eine abgeschlossene Klassifikation und PALM-
 | Sensorvergleich | Gemeinsame Zeitpunkte, Differenzen zum Gruppenmedian; noch kein gerätespezifischer Import |
 | Temperaturvergleich | MAE/RMSE/Bias mit gemeinsamen Paaren im Prüfzeitraum |
 | Quellstände | Commit und Dateiprüfsummen; lokale Änderungen werden erfasst und können extern gesichert werden |
-| ALS/RF | Neuer R-Adapter; Prüfstand steht zusätzlich im technischen Prüfbericht |
+| ALS/RF | Durchgängiger synthetischer Test bestanden: DGM/CHM, neun Kronen, TLS-Rücklaufprofile, RF/FFS und getrennte Prüfreferenzen. Der aktuelle RF-Adapter ordnet Punktreferenzen eindeutig ALS-Kronen zu; eine flächenhafte Klassifikation offener Bereiche fehlt noch. |
 | PALM | Bestehender KlimaCheck-Export ist vorgesehen; Standortpaket, Winterparameter, Antrieb und Solververgleich noch anzuschließen |
 
 ## Für den realen Standort fehlen
 
 Amtliche Kacheln einschließlich Aufnahmeangaben; bestätigte Waldgrenze und Aufnahmeplan; Geräte-/Loggerangaben; eigene Referenzen und Messreihen; festgelegte Winterparameter und unabhängiger Prüfzeitraum. Diese Angaben werden nicht mit erfundenen Daten aufgefüllt.
 
-Die technischen Tests verwenden ausdrücklich synthetische Daten. Sie prüfen Rechen- und Datenlogik, nicht die Modellgüte im Wald. Der Prüfbericht wird nach den ausführbaren Prüfungen ergänzt.
+Die technischen Tests verwenden ausdrücklich synthetische Daten. Sie prüfen Rechen- und Datenlogik, nicht die Modellgüte im Wald. Die neun Python-Tests und der R-Integrationstest sind bestanden. [Technischer Prüfbericht](../PRUEFBERICHT.md).
