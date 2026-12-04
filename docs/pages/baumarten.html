@@ -1,0 +1,943 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="de" xml:lang="de"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.26">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Baumarten-Groundtruth mit Polygonen – Winterliches Bestandsklima</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../pages/literatur.html" rel="next">
+<link href="../pages/qfield.html" rel="prev">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-587c61ba64f3a5504c4d52d930310e48.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-b758ccaa5987ceb1b75504551e579abf.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-587c61ba64f3a5504c4d52d930310e48.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-976c7e6bab8053e4a75a7293591d0848.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-8b0fba476b913f65b115f046ee24035d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-976c7e6bab8053e4a75a7293591d0848.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "language": {
+    "search-no-results-text": "Keine Treffer",
+    "search-matching-documents-text": "Treffer",
+    "search-copy-link-title": "Link in die Suche kopieren",
+    "search-hide-matches-text": "Zusätzliche Treffer verbergen",
+    "search-more-match-text": "weitere Treffer in diesem Dokument",
+    "search-more-matches-text": "weitere Treffer in diesem Dokument",
+    "search-clear-button-title": "Zurücksetzen",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Abbrechen",
+    "search-submit-button-title": "Abschicken",
+    "search-label": "Suchen"
+  }
+}</script>
+
+
+<link rel="stylesheet" href="../css/styles.css">
+</head>
+
+<body class="nav-sidebar docked quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        window.scrollTo(0, 1);
+        setTimeout(() => {
+          window.scrollTo(0, 0);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top quarto-banner">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Seitenleiste umschalten" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <a class="flex-grow-1 no-decor" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Seitenleiste umschalten" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+          <h1 class="quarto-secondary-nav-title">Baumarten-Groundtruth mit Polygonen</h1>
+        </a>     
+      <button type="button" class="btn quarto-search-button" aria-label="Suchen" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<header id="title-block-header" class="quarto-title-block default page-columns page-full">
+  <div class="quarto-title-banner page-columns page-full">
+    <div class="quarto-title column-body">
+      <h1 class="title d-none d-lg-block">Baumarten-Groundtruth mit Polygonen</h1>
+                      </div>
+  </div>
+    
+  
+  <div class="quarto-title-meta">
+
+      
+    
+      
+    </div>
+    
+  
+  </header><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../">Winterliches Bestandsklima</a> 
+        <div class="sidebar-tools-main">
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Dunkelmodus umschalten"><i class="bi"></i></a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Suchen"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Start</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/expose.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Exposé</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/start.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Projekt einrichten</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/daten.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Daten</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/aufbereitung.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Daten aufbereiten</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/feldaufnahme.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Feldaufnahme</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/qfield.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">QField und Sensoren</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/baumarten.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">Baumarten-Groundtruth</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/literatur.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Literatur</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Inhalt</h2>
+   
+  <ul>
+  <li><a href="#projekt-vorbereiten" id="toc-projekt-vorbereiten" class="nav-link active" data-scroll-target="#projekt-vorbereiten">Projekt vorbereiten</a></li>
+  <li><a href="#in-qgis-für-den-feldeinsatz-vorbereiten" id="toc-in-qgis-für-den-feldeinsatz-vorbereiten" class="nav-link" data-scroll-target="#in-qgis-für-den-feldeinsatz-vorbereiten">In QGIS für den Feldeinsatz vorbereiten</a></li>
+  <li><a href="#projekt-in-qfield-öffnen" id="toc-projekt-in-qfield-öffnen" class="nav-link" data-scroll-target="#projekt-in-qfield-öffnen">Projekt in QField öffnen</a></li>
+  <li><a href="#polygon-aufnehmen" id="toc-polygon-aufnehmen" class="nav-link" data-scroll-target="#polygon-aufnehmen">Polygon aufnehmen</a></li>
+  <li><a href="#art-oder-gattung-bestimmen" id="toc-art-oder-gattung-bestimmen" class="nav-link" data-scroll-target="#art-oder-gattung-bestimmen">Art oder Gattung bestimmen</a></li>
+  <li><a href="#training-und-unabhängige-prüfung-auseinanderhalten" id="toc-training-und-unabhängige-prüfung-auseinanderhalten" class="nav-link" data-scroll-target="#training-und-unabhängige-prüfung-auseinanderhalten">Training und unabhängige Prüfung auseinanderhalten</a></li>
+  <li><a href="#aufnahmen-zurückholen-und-prüfen" id="toc-aufnahmen-zurückholen-und-prüfen" class="nav-link" data-scroll-target="#aufnahmen-zurückholen-und-prüfen">Aufnahmen zurückholen und prüfen</a></li>
+  <li><a href="#dasselbe-formular-im-browser-verwenden" id="toc-dasselbe-formular-im-browser-verwenden" class="nav-link" data-scroll-target="#dasselbe-formular-im-browser-verwenden">Dasselbe Formular im Browser verwenden</a></li>
+  <li><a href="#anschluss-an-die-auswertung-und-prüfstand" id="toc-anschluss-an-die-auswertung-und-prüfstand" class="nav-link" data-scroll-target="#anschluss-an-die-auswertung-und-prüfstand">Anschluss an die Auswertung und Prüfstand</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content quarto-banner-title-block" id="quarto-document-content">
+
+
+
+
+
+
+<p>Dieses zusätzliche Formular nimmt <strong>Baumkronen oder Bestandsflächen als Polygone</strong> auf. Zu jedem Polygon werden die tatsächlich beobachteten Arten, die Bestimmungssicherheit und Belege erfasst. Unbestimmte oder unsichere Beobachtungen bleiben zulässig. Die Vorlage enthält keine realen Artenbeobachtungen und keinen vorab festgelegten Artenbestand.</p>
+<p><a href="../templates/baumarten/webformular.html">Webformular öffnen</a> · <a href="../templates/baumarten/baumarten.qgs">QField-Projekt</a> · <a href="../templates/baumarten/baumarten.gpkg">Leeres GeoPackage</a></p>
+<p>Für QField den gesamten Ordner vorbereiten und übertragen. Einzelne Downloads ersetzen diese Struktur nicht. Das <a href="../pages/qfield.html">Hub-/Sensorformular</a> ist ein eigener Aufnahmebereich.</p>
+<section id="projekt-vorbereiten" class="level2">
+<h2 class="anchored" data-anchor-id="projekt-vorbereiten">Projekt vorbereiten</h2>
+<p>Im vollständig entpackten Kursprojekt:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> scripts/baumarten.py vorbereiten <span class="at">--kennung</span> meine-artenaufnahme</span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Unter Windows entsprechend <code>py -3.13 scripts/baumarten.py vorbereiten --kennung meine-artenaufnahme</code> verwenden. Der Befehl kopiert die leere Vorlage in den eingerichteten <strong>externen Datenordner</strong>, unter <code>feld/baumarten/meine-artenaufnahme/</code>. Die Kennung ist ein selbst gewählter Ordnername, keine vorgegebene reale Aufnahmefläche. Bereits vorhandene Ordner werden nicht überschrieben. Für diesen Vorbereitungsschritt ist kein PyQGIS erforderlich.</p>
+<p>Im Ordner stehen <code>baumarten.qgs</code>, <code>baumarten.gpkg</code>, <code>webformular.html</code>, die Felddefinition, ein leerer JSON-Austauschstand, <code>quelle.json</code> mit Prüfsummen und <code>fotos/</code>. Aufnahmedaten gehören außerhalb des Kursrepos. Eine Karte oder ein Luftbild ist noch nicht enthalten.</p>
+</section>
+<section id="in-qgis-für-den-feldeinsatz-vorbereiten" class="level2">
+<h2 class="anchored" data-anchor-id="in-qgis-für-den-feldeinsatz-vorbereiten">In QGIS für den Feldeinsatz vorbereiten</h2>
+<ol type="1">
+<li><code>baumarten.qgs</code> öffnen. Das Projekt hat zwei Layer: <strong>Baumkronen und Bestandsflächen</strong> (Polygon) und <strong>Artbestimmungen</strong> (zugehörige Tabelle).</li>
+<li>Eine geeignete Karte beziehungsweise ein Luftbild mit bekanntem Aufnahmestand hinzufügen. Das Projekt verwendet für die Ansicht EPSG:25832; die Polygone werden für den GeoJSON-Austausch in EPSG:4326 gespeichert. QGIS transformiert die Darstellung. Meterkoordinaten nicht als geografische Länge/Breite eingeben.</li>
+<li>Unter den Polygon-Layereigenschaften <strong>Attributformular</strong> prüfen: Referenz, Aufnahmeplan, Feldaufnahme, Polygonabgrenzung, Bestand/Beleg und <strong>Artbestimmungen</strong> sind eigene Tabs. Der letzte Tab zeigt die zugehörigen Bestimmungsdatensätze.</li>
+<li>Für den Offlineeinsatz Karte und Projekt mit QFieldSync paketieren oder eine tatsächlich offline verfügbare Karte in den Projektordner legen. Ein nur im Desktop sichtbarer Webkartenlink genügt dafür nicht.</li>
+<li>Vor der ersten echten Aufnahme eine separate, ausdrücklich als synthetisch bezeichnete Testkopie auf dem tatsächlichen Mobilgerät prüfen: Polygon anlegen, Artbestimmung hinzufügen, Foto aufnehmen und Änderungen zurückübertragen. Diese Testkopie nicht mit echten Referenzen zusammenführen.</li>
+</ol>
+<p>Die Vorlage verwendet unterstützte QGIS-Formulare und Beziehungen; ein Python-Formularskript auf dem Telefon ist nicht erforderlich. <a href="https://docs.qfield.org/how-to/project-setup/attributes-form/">QField-Formulare</a>.</p>
+</section>
+<section id="projekt-in-qfield-öffnen" class="level2">
+<h2 class="anchored" data-anchor-id="projekt-in-qfield-öffnen">Projekt in QField öffnen</h2>
+<ol type="1">
+<li>Den <strong>vollständigen</strong> vorbereiteten Projektordner einschließlich GeoPackage, Fotoordner und Offlinekarte auf das Mobilgerät übertragen.</li>
+<li>In QField <strong>Lokale Projekte und Datensätze</strong> öffnen und das Projekt aus einem Ordner beziehungsweise dem vorbereiteten Paket importieren. Schreibzugriff auf den gewählten Arbeitsbereich erlauben.</li>
+<li><code>baumarten.qgs</code> öffnen. Die beiden Layer und die gegebenenfalls vorbereitete Hintergrundkarte müssen sichtbar sein.</li>
+<li>Bei einem Ordnerimport bearbeitet QField seine <strong>importierte Arbeitskopie</strong>. Änderungen werden nicht zurück in den ursprünglichen Transferordner geschrieben. Für die spätere Rückübertragung diese bearbeitete Kopie sichern. Ein erneuter Import unter demselben Namen kann sie überschreiben.</li>
+</ol>
+<p>Bei QFieldCloud oder QFieldSync den zugehörigen Synchronisationsablauf konsequent verwenden. Die Vorlage richtet kein Cloudkonto ein. Für einen einfachen lokalen Ablauf bearbeitet nur ein Gerät seine Projektkopie. <a href="https://docs.qfield.org/fieldwork/general/projects/">QField-Projektauswahl und Rückübertragung</a>.</p>
+</section>
+<section id="polygon-aufnehmen" class="level2">
+<h2 class="anchored" data-anchor-id="polygon-aufnehmen">Polygon aufnehmen</h2>
+<ol type="1">
+<li>Den Layer <strong>Baumkronen und Bestandsflächen</strong> aktivieren und in den Erfassungsmodus wechseln.</li>
+<li>Ein neues Polygon beginnen. Die tatsächliche Kronenprojektion beziehungsweise die vereinbarte Bestandsgrenze mit Stützpunkten auf der Karte nachzeichnen oder die vereinbarte Feldkartierung verwenden. Aufeinanderfolgende Stützpunkte bestätigen und das Polygon abschließen. Die genaue Bedienanordnung hängt von der QField-Version ab.</li>
+<li>Den Rand kontrollieren: keine Selbstüberschneidung, keine versehentlichen Sprünge, keine als Kronenrand ausgegebenen Stammpositionen. Ein GNSS-Punkt am Stamm belegt die Kronenabgrenzung nicht. Bei unsicherem Kronenrand das Verfahren und die Abgrenzungsunsicherheit dokumentieren; keine Genauigkeit behaupten, die das Verfahren nicht hergibt.</li>
+<li>Die erzeugte <strong>Aufnahme-ID</strong> beibehalten. Eine dauerhafte <strong>Baum-/Flächen-ID</strong> eintragen; sie verbindet spätere Wiederholungsaufnahmen derselben Einheit.</li>
+<li>Unter <strong>Polygon beschreibt</strong> entweder Einzelbaum/Baumkrone oder Bestandsfläche auswählen. Eine Einzelbaumkrone erhält eine Bestimmung. Eine Bestandsfläche kann mehrere beobachtete Arten enthalten.</li>
+<li>Die vereinbarte Referenzrolle und den räumlichen Block eintragen. Ist die Zuteilung noch offen, <strong>Noch nicht zugeteilt</strong> verwenden. Für Training oder unabhängige Prüfung ist ein Block erforderlich. Dieselbe Einheit und derselbe Block dürfen nicht in beiden Rollen liegen.</li>
+<li>Beobachtungszeit mit Sekunden und Zeitzone, aufnehmende Person und tatsächlichen Stand der Feldprüfung eintragen. Das Zeitformat ist <code>JJJJ-MM-TTThh:mm:ssZ</code> oder mit ausdrücklich angegebenem UTC-Versatz.</li>
+<li>Verfahren, tatsächliche Karten-/Bild-/Protokollquelle und gegebenenfalls Lage- und Randunsicherheit erfassen. Phänologie und Übersichtsfoto ergänzen. Unbekannte Unsicherheiten leer lassen und erläutern; null Meter ist eine tatsächliche Angabe.</li>
+<li><strong>Artenanteile vollständig erfasst</strong> zunächst ungeklärt oder als Teilaufnahme belassen. Das Polygon speichern. Erst nach den Artbestimmungen auf vollständig umstellen, wenn die Anteile zusammen 100 Prozent ergeben.</li>
+</ol>
+<p>Die Vorlage unterstützt zusammenhängende Polygonobjekte einschließlich gültiger Löcher. Räumlich getrennte Teilflächen als getrennte Aufnahmeobjekte führen. Änderungen am Kronenumriss bei einer erneuten Beobachtung erhalten eine neue Aufnahme-ID; die dauerhafte Baum-/Flächen-ID bleibt erhalten. Frühere Projektstände sichern.</p>
+</section>
+<section id="art-oder-gattung-bestimmen" class="level2">
+<h2 class="anchored" data-anchor-id="art-oder-gattung-bestimmen">Art oder Gattung bestimmen</h2>
+<ol type="1">
+<li>Das gespeicherte Polygon öffnen und den Tab <strong>Artbestimmungen</strong> wählen.</li>
+<li>Einen Kinddatensatz hinzufügen. Die Beziehung übernimmt die Aufnahme-ID des Polygons. Bei Bearbeitung direkt im Tabellenlayer das richtige Polygon ausdrücklich auswählen.</li>
+<li>Das tatsächlich erreichte Bestimmungsniveau wählen: <strong>Art/Spezies</strong>, <strong>nur Gattung</strong> oder <strong>unbestimmt</strong>. Wissenschaftlichen und gegebenenfalls deutschen Namen eintragen. Namen werden nicht aus Bildfarbe, Belaubung oder Standort abgeleitet und nicht automatisch taxonomisch bestätigt.</li>
+<li><strong>Bestätigt</strong>, <strong>unsicher/Kandidat</strong> oder <strong>noch unbestimmt</strong> wählen. Eine unsichere Beobachtung nicht als sichere Art erzwingen. Kandidaten und Verwechslungsarten können in den Hinweisen stehen.</li>
+<li>Bestimmende Person, Bestimmungszeit und tatsächlich beobachtete Merkmale dokumentieren. Eine bestätigte Bestimmung benötigt zusätzlich einen Bestimmungsschlüssel beziehungsweise eine nachvollziehbare Taxonreferenz. Bei mehreren Personen oder späterer Nachbestimmung den Vorgang in den Notizen beschreiben und den vorherigen Datenstand erhalten.</li>
+<li>Ein Bestimmungsfoto aufnehmen, beispielsweise geeignete tatsächlich erkennbare Merkmale. Fotos nicht als hinreichenden Beweis voraussetzen, wenn die nötigen Merkmale darauf fehlen.</li>
+<li>Bei Bestandsflächen für weitere beobachtete Arten weitere Kinddatensätze hinzufügen. Kronen-/Flächenanteile und gegebenenfalls Baumzahlen nur eintragen, soweit tatsächlich aufgenommen. Als Anteil wird die Kronenprojektionsfläche innerhalb des Polygons verwendet; abweichende Bezugsflächen ausdrücklich erläutern.</li>
+<li>Eine Art/Gattung nur einmal je Polygon eintragen und ihren Anteil zusammenfassen. Bei einer Einzelbaumkrone genau eine Bestimmung führen; überlagerte oder gemischte Kronen als geeignete Bestandsfläche beziehungsweise getrennte Kronen aufnehmen.</li>
+<li>Falls die Zusammensetzung vollständig erhoben wurde, zum Polygon zurückgehen, die Anteile prüfen und <strong>vollständig</strong> auswählen. Fehlende Anteile werden nicht automatisch als null interpretiert; eine vollständige Erhebung verlangt eine Summe von 100 Prozent.</li>
+</ol>
+<p>Ein gespeicherter wissenschaftlicher Name ist noch kein unabhängiger Nachweis. Unbestimmte, nur auf Gattungsniveau bestimmte, unsichere oder nicht im Feld geprüfte Aufnahmen sind nicht automatisch geeignete Spezieslabels für Training oder Prüfung.</p>
+</section>
+<section id="training-und-unabhängige-prüfung-auseinanderhalten" class="level2">
+<h2 class="anchored" data-anchor-id="training-und-unabhängige-prüfung-auseinanderhalten">Training und unabhängige Prüfung auseinanderhalten</h2>
+<p>Die Zuteilung erfolgt nach dem Aufnahmeplan. Baum-/Flächen-IDs verbinden Wiederholungen; räumliche Blöcke halten zusammengehörige Nachbarreferenzen in einer Rolle. Nicht denselben Baum an verschiedenen Terminen in Training und Prüfung verwenden.</p>
+<p>Die vollständige Dateiprüfung weist entgegengesetzte Rollen für dieselbe Einheit oder denselben Block ab. Sie weist auch sich berührende oder überlappende Trainings-/Prüfpolygone ab. Damit ist noch keine hinreichende räumliche Unabhängigkeit bewiesen: erforderliche Puffer, Blockgrößen, Stichprobenplan und Klassenabdeckung müssen fachlich festgelegt werden.</p>
+</section>
+<section id="aufnahmen-zurückholen-und-prüfen" class="level2">
+<h2 class="anchored" data-anchor-id="aufnahmen-zurückholen-und-prüfen">Aufnahmen zurückholen und prüfen</h2>
+<p>Alle Änderungen in QField speichern. Den vollständigen bearbeiteten Projektordner aus dem QField-Arbeitsbereich einschließlich <code>fotos/</code> zurückholen und die bisherige Fassung als Sicherung erhalten. Bei QFieldCloud/QFieldSync dessen Synchronisation verwenden. Keine unabhängig bearbeiteten GeoPackages durch Überschreiben zusammenführen.</p>
+<p>In der QGIS-Python-Umgebung aus dem Kursprojekt:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">/usr/bin/python3</span> scripts/baumarten.py exportieren <span class="at">--projekt</span> ../winterwald-palm-daten/feld/baumarten/meine-artenaufnahme <span class="at">--json</span> ../baumarten-stand.json</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> scripts/baumarten.py pruefen <span class="at">--json</span> ../baumarten-stand.json</span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Die Pfade sind Beispiele; den tatsächlich eingerichteten Datenordner verwenden. Unter Windows dieselben Skriptargumente mit dem Python der QGIS-Installation aufrufen. Der JSON-Export benötigt GDAL/OGR; die reine JSON-Prüfung benötigt kein QGIS.</p>
+<p>Geprüft werden Feldstruktur, Verweise, eindeutige IDs, gültige und geschlossene Polygonringe, Selbstüberschneidungen, Rollen-/Blocktrennung, Artbezüge und vollständige Anteilssummen. Der GeoPackage-Export kontrolliert zusätzlich die native Geometriegültigkeit. QField zeigt lokale Feldbedingungen; die vollständigen Prüfungen erfolgen beim Export beziehungsweise JSON-Prüfen. Sie bestätigen keine botanisch richtige Artbestimmung.</p>
+<p>Vorhandene Exportdateien werden nicht überschrieben. Jeder CLI-Austausch erhält eine separate Herkunftsdatei mit Dateiname, Zeitpunkt und SHA-256 im Projektordner. Die JSON-Datei enthält Polygongeometrien und Bestimmungsdatensätze, keine Bilddateien.</p>
+</section>
+<section id="dasselbe-formular-im-browser-verwenden" class="level2">
+<h2 class="anchored" data-anchor-id="dasselbe-formular-im-browser-verwenden">Dasselbe Formular im Browser verwenden</h2>
+<p><code>webformular.html</code> aus dem externen Projektordner öffnen. Unter <strong>Polygone</strong> die Attribute ausfüllen und eine GeoJSON-Polygongeometrie aus QGIS einfügen. Für eine neue Zeichnung alle vier <strong>bekannten WGS84-Bildgrenzen</strong> angeben; anschließend die Eckpunkte setzen und <strong>Polygon schließen</strong> wählen. Ein optionales Hintergrundbild muss nordorientiert in EPSG:4326 exportiert sein und genau zu diesen Grenzen passen. Ein beliebiges JPEG ohne bekannte Georeferenz ist dafür nicht geeignet. Das Zeichnen erzeugt einen neuen Außenring; vorhandene Polygonlöcher werden beim Import erhalten.</p>
+<p>Das Polygon übernehmen; unter <strong>Artbestimmungen</strong> die zugehörigen Beobachtungen erfassen. Bestehende Einträge in der Liste auswählen, ändern und übernehmen. Mit <strong>JSON herunterladen</strong> den gesamten Stand dauerhaft außerhalb des Code-Repos sichern. Einträge bleiben sonst nur im offenen Fenster. Hintergrund- und Fotodateien zusätzlich aufbewahren; der Browserdownload bestätigt noch nicht die erfolgreiche Ablage.</p>
+<p>Mit <strong>JSON öffnen</strong> lässt sich ein vollständiger geprüfter Stand laden. Für die Rückübernahme nach QField einen neuen leeren Projektordner verwenden:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> scripts/baumarten.py vorbereiten <span class="at">--kennung</span> neuer-artenstand</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="ex">/usr/bin/python3</span> scripts/baumarten.py importieren <span class="at">--projekt</span> ../winterwald-palm-daten/feld/baumarten/neuer-artenstand <span class="at">--json</span> ../baumarten-stand.json</span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Fotos und gegebenenfalls die Offlinekarte zusätzlich mit denselben relativen Pfaden kopieren. Der Import ist transaktional und hängt nur neue IDs an; vorhandene Beobachtungen werden nicht stillschweigend ersetzt. Ein geänderter vollständiger Stand wird deshalb in eine neue leere Projektkopie importiert.</p>
+</section>
+<section id="anschluss-an-die-auswertung-und-prüfstand" class="level2">
+<h2 class="anchored" data-anchor-id="anschluss-an-die-auswertung-und-prüfstand">Anschluss an die Auswertung und Prüfstand</h2>
+<p>Die bisherigen Referenz-CSVs und das RF-Modell des Kurses verwenden einen anderen, gröberen Klassenschlüssel. Die neue Artenaufnahme erweitert diesen Schlüssel nicht automatisch und erzeugt keine erfundenen RF-Güten. Für eine Speziesklassifikation müssen Klassen, Aufnahmeplan, zeitlicher Bildbezug, geeignete Polygon-/Pixel-/Kronenzuordnung und räumlich getrennte Validierung ausdrücklich umgesetzt und geprüft werden.</p>
+<p>Die Vorlagen und der neue Kursadapter werden mit synthetischen Polygonen und ausdrücklich synthetischen Taxonbezeichnungen geprüft. Lokale QGIS-/GDAL-Prüfungen ersetzen keinen Test auf dem tatsächlich verwendeten Mobilgerät. Ein realer Baumartenbestand, eine erfolgreiche Artbestimmung oder eine ausgeführte Speziesklassifikation werden hier nicht behauptet.</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const a = window.document.createElement('a');
+      a.classList.add('top-right');
+      a.classList.add('quarto-color-scheme-toggle');
+      a.href = "";
+      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      a.appendChild(i);
+      window.document.body.appendChild(a);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Kopiert");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Kopiert");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../pages/qfield.html" class="pagination-link" aria-label="QField und Sensoren">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">QField und Sensoren</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../pages/literatur.html" class="pagination-link" aria-label="Literatur">
+        <span class="nav-page-text">Literatur</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

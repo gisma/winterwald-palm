@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "origin": "https://github.com/gisma/ecowitt-datenhub.git",
+  "commit": "c9bfc29bae73d8a0a67188a8002e14ff5d31618a",
+  "note": "Unveränderte leere Formularvorlagen; keine Messdaten oder Sensorbelegungen.",
+  "files": {
+    "formular-schema.json": "5c200ae550bce96393ed9817f348745457b8c79aab50edfb792738d00effff42",
+    "installation-leer.json": "3e3e5095a76b4941ade203ef802b750d75fdac6224d430ad19a36093005951f0",
+    "webformular.html": "e14464ecac96505174ef29fc534d4d0215444d4a312ff13110b5d935a26c3cd1",
+    "feldaufnahme.gpkg": "c4895698780b4453df714d3f601d5e38e9e3339e3746d31bc1a8c69003b28d2c",
+    "feldaufnahme.qgs": "f00a76632f0de6e0887773e51adf483f2e5a8f930c882c2bfec2e0a10307865b",
+    "fotos/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

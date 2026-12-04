@@ -13,6 +13,10 @@ format:
 ---
 
 
+Für die vollständige **Ecowitt-Installation mit verteilt aufgestellten Sensoren** die [QField- und Webformulare](qfield.qmd) verwenden. Der Hub ist dort die Wurzel; Sensorgruppentabs erfassen eigene Messorte, Kanalbelegungen und Gültigkeitszeiträume. Die unten beschriebene Stations-CSV bleibt ein reduziertes Analyseformat und wird noch nicht automatisch aus dem Installations-JSON erzeugt.
+
+Für **Baumarten als Polygonreferenzen** gibt es zusätzlich das [Baumarten-Groundtruthformular mit QField-Anleitung](baumarten.qmd). Es unterscheidet Einzelkronen und Bestandsflächen und dokumentiert Artbestimmung und Trainings-/Prüfrolle.
+
 Die Feldtabellen werden beim [Projektstart](start.qmd) im Datenordner angelegt. Du kannst sie in einer Tabellenkalkulation öffnen. Speichere sie als **UTF-8-CSV mit Komma als Trennzeichen**; Dezimalzahlen verwenden einen Punkt. Die verlinkten Dateien sind leere Vorlagen zum Herunterladen, keine Aufnahmedaten.
 
 ## Bäume und Flächen

@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "note": "Leere Baumarten-Polygonvorlage; keine realen Beobachtungen. Neuer Kursadapter, kein veröffentlichter Quellrelease.",
+  "source_files": {
+    "config/baumarten-formular.json": "b9e8550f47b72964d882a12b0a6332b0fb099f92900253893a534d98bf6d0e0f",
+    "scripts/baumarten.py": "035ac7217a2bb2fbe776d6f33feee36443563cd3602e35879596280f20504ffc",
+    "scripts/baumarten_qgis.py": "b97a6a12fc2331bcd68268fff21bca2e3728677fb89444c34e627a4fbe319422",
+    "scripts/baumarten.html": "33b1ff3dc12e554f783f36e0ba3d7942f0c6737188426f2d4e0c4bd302a1b7ac"
+  },
+  "files": {
+    "baumarten_attachments.zip": "fc814c92039db4cff2ebac90f83e19991a18c2fb9bb165660aedc5342b901260",
+    "baumarten.qgs": "4a8f797365452693ad5f976f29b6f62d62539559a4fce7081e0f169ab14071b0",
+    "baumarten.gpkg": "b0909b296beddb0945481d255974d62ee867f9630f4ce0a19a912a92324520f5",
+    "baumarten-leer.json": "ccbd52b832608a1c5d34e48a27e20f86d58623b04db9e4359a37ad35d077336c",
+    "formular-schema.json": "76cd190fc5fff4bf993b70d262fb5b13c760b217ac3928ef232927c6c6870e17",
+    "webformular.html": "96fc2038ee75aaa4cbd30e3df550a0acc011d697803ea1770f8dd413a6879050",
+    "fotos/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

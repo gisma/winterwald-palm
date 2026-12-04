@@ -11,6 +11,7 @@ project:
     - templates/**
     - config/site.json
     - config/ecowitt-hub.json
+    - config/baumarten-formular.json
     - "Projekt einrichten.cmd"
     - "Datenordner oeffnen.cmd"
     - "Messdaten laden.cmd"
@@ -41,8 +42,12 @@ website:
       text: "Daten"
     - href: pages/aufbereitung.qmd
       text: "Daten aufbereiten"
-    # - href: pages/feldaufnahme.qmd
-    #   text: "Feldaufnahme"
+    - href: pages/feldaufnahme.qmd
+      text: "Feldaufnahme"
+    - href: pages/qfield.qmd
+      text: "QField und Sensoren"
+    - href: pages/baumarten.qmd
+      text: "Baumarten-Groundtruth"
     # - href: pages/auswertung.qmd
     #   text: "Auswertung"
     # - href: pages/quellrepos.qmd

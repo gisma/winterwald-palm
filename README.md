@@ -9,6 +9,9 @@ Die Anleitung beginnt beim Herunterladen und Entpacken, führt durch die Install
 1. [Projekt einrichten](pages/start.qmd): Programme installieren, Datenordner anlegen, Karte öffnen, erstes R-Skript ausführen.
 2. [Daten](pages/daten.qmd): Geodaten und Klimadaten selbst herunterladen und prüfen.
 3. [Daten aufbereiten](pages/aufbereitung.qmd): mit den kommentierten R-Skripten von TLS-Strukturprofilen über RF bis zur Klimadatenzuordnung arbeiten.
+4. [QField und Webformular](pages/qfield.qmd): eine Hub-Installation mit getrennten Sensorstandorten aufnehmen; Vorbereitung über `python3 scripts/feldformular.py vorbereiten --kennung meine-installation`.
+
+Zusätzlich: [Baumarten-Groundtruth als Polygone](pages/baumarten.qmd), mit QField-/Webformular unter `templates/baumarten/` und Vorbereitung über `python3 scripts/baumarten.py vorbereiten --kennung meine-artenaufnahme`.
 
 Im vollständig entpackten Projektordner startet `Projekt einrichten.cmd` die Einrichtung; `Datenordner oeffnen.cmd` öffnet anschließend den tatsächlich gespeicherten Datenordner. Die Hilfen verwenden Python 3.13. Die lesbaren R-Einstiegsskripte stehen unter `R/`. Windows-Installation und Bedienung müssen noch auf einem tatsächlichen Windows-Rechner abgenommen werden; lokale Prüfungen ersetzen das nicht.
 
@@ -18,7 +21,7 @@ Große Geodaten und Aufnahmen liegen außerhalb des Kursrepos. Eine wiederholte 
 
 [Technische Bereitstellung](pages/betreuung.qmd) beschreibt die Abnahme, reale Standortdaten, Quellstände und den Anschluss des separaten Ecowitt-Datenhubs. Der Kurs enthält nur einen lesenden Hub-Aufruf. Worker, Ecowitt-Schlüssel und Stationsarchive gehören in das eigenständige Repo `ecowitt-datenhub`. Die tatsächlichen Kursstationen sind noch nicht zugeordnet; der Kandidat trägt die vereinbarten Stations-IDs im kommentierten R-Skript ein; Ecowitt-Schlüssel braucht er nicht.
 
-Weitere Quellen: [Feldaufnahme](pages/feldaufnahme.qmd), [Auswertung](pages/auswertung.qmd), [Quellrepos](pages/quellrepos.qmd), [Literatur](pages/literatur.qmd) und [Stand](pages/stand.qmd). Das QField-Formularprojekt und die durchgängige Verarbeitung der echten Standortdaten sind noch offen.
+Weitere Quellen: [Feldaufnahme](pages/feldaufnahme.qmd), [Auswertung](pages/auswertung.qmd), [Quellrepos](pages/quellrepos.qmd), [Literatur](pages/literatur.qmd) und [Stand](pages/stand.qmd). Die QField-/Webvorlage für Hub und Sensoren ist unter `templates/feldaufnahme/` enthalten. Die Abnahme auf dem Mobilgerät und der automatische Übergang in die Kursauswertung sind noch offen.
 
 ## Website und Prüfungen
 

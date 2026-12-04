@@ -46,3 +46,8 @@ skaliert jede Rücklaufspalte relativ zu deren Maximum und verwendet eine Begren
 eine physikalische Winterparametrisierung ist dadurch nicht nachgewiesen.
 Die PALM-Übergabe verlangt deshalb explizit festgelegte LAD-/BAD-Raster und dokumentierte
 Herkunft. Sie enthält nur Geometrie, keine vollständige Solverkonfiguration.
+
+
+## Ecowitt-Feldformular
+
+`ecowitt-formular/` enthält unveränderte Formularbausteine aus dem eigenständigen Datenhub, mit dessen MIT-Lizenz, Commit und Prüfsummen im Manifest. Der kleine Kursstarter kopiert leere Vorlagen in den externen Datenordner und verwendet diese lokalen Bausteine für JSON-Prüfung und QField-Austausch. Er benötigt keine benachbarten Checkouts und keine Ecowitt-Zugangsdaten. Worker und Messdatenabruf bleiben im Datenhub.

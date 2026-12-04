@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "title": "Baumarten-Groundtruth",
+  "geometry_crs": "EPSG:4326",
+  "reference_fields": [
+    {"name":"reference_id","label":"Aufnahme-ID","type":"text","required":true,"section":"Referenz","help":"Eindeutig für diese Polygonaufnahme. Bei einer erneuten Aufnahme neue ID vergeben."},
+    {"name":"unit_id","label":"Dauerhafte Baum-/Flächen-ID","type":"text","required":true,"section":"Referenz","help":"Verbindet wiederholte Beobachtungen derselben Krone oder Bestandsfläche."},
+    {"name":"kind","label":"Polygon beschreibt","type":"select","required":true,"section":"Referenz","options":{"baumkrone":"Einzelbaum / Baumkrone","bestand":"Bestandsfläche"}},
+    {"name":"role","label":"Referenzrolle","type":"select","required":true,"section":"Aufnahmeplan","options":{"offen":"Noch nicht zugeteilt","entwicklung":"Entwicklung / Training","pruefung":"Unabhängige Prüfung"}},
+    {"name":"block_id","label":"Räumlicher Block","type":"text","section":"Aufnahmeplan","help":"Für Training oder Prüfung erforderlich. Dieselbe räumliche Einheit und derselbe Block dürfen nicht in beiden Rollen liegen."},
+    {"name":"observed_utc","label":"Beobachtungszeit","type":"timestamp","required":true,"section":"Feldaufnahme","help":"ISO 8601 mit Sekunden und Zeitzone, z. B. JJJJ-MM-TTThh:mm:ssZ."},
+    {"name":"observer","label":"Aufgenommen durch","type":"text","required":true,"section":"Feldaufnahme"},
+    {"name":"ground_verified","label":"Vor Ort überprüft","type":"select","required":true,"section":"Feldaufnahme","options":{"ja":"Ja, im Feld geprüft","nein":"Nur aus Fernerkundung / Karte","unklar":"Noch ungeklärt"}},
+    {"name":"geometry_basis","label":"Abgrenzungsverfahren","type":"select","required":true,"section":"Polygonabgrenzung","options":{"orthofoto_feld":"Orthofoto plus Feldprüfung","tls_feld":"TLS/ALS plus Feldprüfung","gnss":"GNSS / Feldkartierung","karte":"Kartierung aus vorhandener Karte","fernerkundung":"Fernerkundung ohne Feldprüfung"}},
+    {"name":"geometry_source","label":"Karten-/Bild-/Protokollquelle","type":"text","required":true,"section":"Polygonabgrenzung","help":"Datei, Aufnahmestand und/oder Feldprotokoll nennen. Ein Stamm-GNSS-Punkt belegt keinen Kronenrand."},
+    {"name":"position_uncertainty_m","label":"Lageunsicherheit (m)","type":"number","min":0,"section":"Polygonabgrenzung"},
+    {"name":"boundary_uncertainty_m","label":"Abgrenzungsunsicherheit (m)","type":"number","min":0,"section":"Polygonabgrenzung"},
+    {"name":"phenology","label":"Belaubung / Phänologie","type":"text","section":"Bestand und Beleg"},
+    {"name":"composition_complete","label":"Artenanteile vollständig erfasst","type":"select","required":true,"section":"Bestand und Beleg","options":{"nein":"Nein / Teilaufnahme","ja":"Ja, Anteile zusammen 100 %","unklar":"Noch ungeklärt"}},
+    {"name":"photo","label":"Übersichts-/Kronenfoto","type":"photo","section":"Bestand und Beleg","help":"Relativer Projektpfad. Bilddateien zusätzlich zum JSON übertragen."},
+    {"name":"notes","label":"Beobachtung und Abgrenzungshinweise","type":"multiline","section":"Bestand und Beleg"}
+  ],
+  "taxon_fields": [
+    {"name":"taxon_id","label":"Bestimmungs-ID","type":"text","required":true,"section":"Artbestimmung"},
+    {"name":"reference_id","label":"Zugehöriges Polygon","type":"reference","required":true,"section":"Artbestimmung"},
+    {"name":"taxon_rank","label":"Bestimmungsniveau","type":"select","required":true,"section":"Artbestimmung","options":{"art":"Art / Spezies","gattung":"Nur Gattung","unbestimmt":"Unbestimmt"}},
+    {"name":"scientific_name","label":"Wissenschaftlicher Name","type":"text","section":"Artbestimmung","help":"Tatsächlich bestimmter Name. Keine erzwungene Art bei unklarer Bestimmung; Gattung oder unbestimmt wählen."},
+    {"name":"common_name","label":"Deutscher Name","type":"text","section":"Artbestimmung"},
+    {"name":"identification_status","label":"Bestimmungssicherheit","type":"select","required":true,"section":"Nachweis","options":{"bestaetigt":"Bestätigt","unsicher":"Unsicher / Kandidat","unbestimmt":"Noch unbestimmt"}},
+    {"name":"identified_by","label":"Bestimmt durch","type":"text","required":true,"section":"Nachweis"},
+    {"name":"identified_utc","label":"Bestimmt am","type":"timestamp","required":true,"section":"Nachweis"},
+    {"name":"identification_basis","label":"Erkennungsmerkmale / Methode","type":"multiline","required":true,"section":"Nachweis","help":"Beobachtete Merkmale dokumentieren; etwaige Unsicherheit und Verwechslungsarten nennen."},
+    {"name":"taxon_reference","label":"Bestimmungsschlüssel / Taxonreferenz","type":"text","section":"Nachweis","help":"Für bestätigte Namen erforderlich. Quelle, Schlüssel oder überprüfte Taxon-ID; keine automatische Taxonomieabfrage."},
+    {"name":"share_percent","label":"Kronen-/Flächenanteil (%)","type":"number","min":0,"max":100,"section":"Anteil","help":"Bei Beständen Anteil an der abgegrenzten Kronenprojektionsfläche; Bezugsfläche in den Notizen erläutern."},
+    {"name":"tree_count","label":"Beobachtete Baumzahl","type":"integer","min":1,"max":2147483647,"section":"Anteil"},
+    {"name":"photo","label":"Bestimmungsfoto","type":"photo","section":"Nachweis"},
+    {"name":"notes","label":"Unsicherheit / weitere Hinweise","type":"multiline","section":"Nachweis"}
+  ]
+}

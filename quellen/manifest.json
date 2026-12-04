@@ -138,6 +138,37 @@
           "differs_from_commit": false
         }
       }
+    },
+    "ecowitt-formular": {
+      "origin": "https://github.com/gisma/ecowitt-datenhub.git",
+      "commit": "c9bfc29bae73d8a0a67188a8002e14ff5d31618a",
+      "checkout_dirty": false,
+      "files": {
+        "ecowitt_hub/__init__.py": {
+          "sha256": "e337b264f751b502dad4570d55bd40f024eb42815b98eb055240be1b20563530",
+          "differs_from_commit": false
+        },
+        "ecowitt_hub/formular.py": {
+          "sha256": "bedfb9eb924bfafa3e9d03cabe40f3c21a3ab772ead85b260ea38aea821f810b",
+          "differs_from_commit": false
+        },
+        "ecowitt_hub/formular_qgis.py": {
+          "sha256": "5f916a9dc0348c26b9c59cfcba367fcadd8d02898fccc152eedd171df50c0164",
+          "differs_from_commit": false
+        },
+        "ecowitt_hub/formular.html": {
+          "sha256": "c4a160a70ab8488899cb6bcd60693d096fc2530a7d874f9596ade7e727099dc5",
+          "differs_from_commit": false
+        },
+        "ecowitt_hub/formular_schema.json": {
+          "sha256": "9f9c6894ee0d6eb29404cdf10d297d2f587da6249107448e0345ec048c065daa",
+          "differs_from_commit": false
+        },
+        "LICENSE": {
+          "sha256": "04404636424a25cc207e6bf3bdd73d2c95f3e31a750aa6569ec387d9843885d5",
+          "differs_from_commit": false
+        }
+      }
     }
   },
   "adaptations": {

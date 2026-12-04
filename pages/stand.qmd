@@ -22,7 +22,8 @@ Stand: 03.12.2026. Reale Messdaten, eine abgeschlossene Klassifikation und PALM-
 | Einstieg | Ausführliche Windows-Anleitung für R, RStudio, Python und QGIS; Datenseite erklärt Zweck und Übernahme der Dateien. Technische Betreiberaufgaben stehen separat. |
 | Projektstart | Legt externen Datenordner und leere Feldtabellen an, findet Rscript und verwendet eine mit QGIS geprüfte Orientierungskarte. Erhält bestehende Karten und Aufnahmen. Abnahme unter Windows noch offen. |
 | Ecowitt | Getrennter Datenhub, gezielter Downloadclient und Zuordnung zu Temperatureinsätzen lokal geprüft; Veröffentlichung, reale Abrufe und Kursstationszuordnung offen. |
-| QField | Formularprojekt, Offline-Übertragung und Abnahme am Mobilgerät noch vorzubereiten. Die Orientierungskarte ist kein fertiges Aufnahmeprojekt. |
+| QField | Hub-/Sensorvorlage mit 18 Gruppen, Webformular, externem Projektstarter und deutscher Nutzungsanleitung vorhanden. Mobilgeräteabnahme und automatische Übergabe an Analyse-CSVs noch offen. Die Orientierungskarte bleibt davon getrennt. |
+| Baumarten-Groundtruth | Polygonvorlage für Einzelkronen und Bestände, zugehörige Artbestimmungen, Unsicherheit, Fotos und getrennte Referenzrollen vorhanden. Eigene QField-Anleitung; echte Mobilgeräteabnahme und Spezies-RF-Anschluss noch offen. |
 | NRW-Datenbezug | Kachelauswahl und Katalogauflösung implementiert; echter Download in dieser Sitzung wegen fehlenden Netzwerkzugriffs nicht ausgeführt |
 | Feldprüfung | IDs, Rollen, Koordinaten, Zeitfenster und Stations-/Messbezüge |
 | Sensorvergleich | Gemeinsame Zeitpunkte, Differenzen zum Gruppenmedian; noch kein gerätespezifischer Import |

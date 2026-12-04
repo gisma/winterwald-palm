@@ -22,7 +22,7 @@ class VerbindungTests(unittest.TestCase):
             root=Path(td)
             shutil.copytree(ROOT/'quellen',root/'quellen')
             state=quellen.pruefen(root)
-            self.assertEqual(set(state['sources']),{'tls','envimetR','klimacheck'})
+            self.assertEqual(set(state['sources']),{'tls','envimetR','klimacheck','ecowitt-formular'})
             path=root/'quellen/tls/src/new_utils.R'
             path.write_bytes(path.read_bytes()+b'\n# unprotokollierte Aenderung\n')
             with self.assertRaisesRegex(ValueError,'verändert'):

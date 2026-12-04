@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "hubs": [],
+  "deployments": {
+    "outdoor": [],
+    "wind": [],
+    "pressure": [],
+    "light": [],
+    "rain": [],
+    "indoor": [],
+    "piezo": [],
+    "lightning": [],
+    "globe": [],
+    "thermo_hygro": [],
+    "temperature": [],
+    "pm": [],
+    "air_quality": [],
+    "soil": [],
+    "leaf": [],
+    "leak": [],
+    "distance": [],
+    "iot": []
+  },
+  "mappings": []
+}

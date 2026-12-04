@@ -1,0 +1,140 @@
+---
+title: "Ecowitt mit QField und Webformular aufnehmen"
+---
+
+Eine Hub-Installation ist die Wurzel; die Sensoren können an vielen getrennten Messorten stehen. Die 18 Sensorgruppentabs bilden die vollständige dokumentierte GW3000-Kapazitätsreferenz ab. Modell und Firmware am tatsächlich verwendeten Empfänger prüfen. Pro Hub wird ein eigener Projektordner geführt. Die Vorlagen enthalten keine realen Gerätebelegungen oder Messwerte.
+
+Das Webformular und die QField-Vorlage verwenden dieselben Felder. Sie erfassen Hub, unabhängige Sensorpositionen, zeitabhängige Belegungen, Fotos und eine oder mehrere fachlich bestätigte Messgrößen je Einsatz. Die Messdaten selbst kommen weiterhin aus dem getrennten [Ecowitt-Datenhub](daten.qmd#messdaten-aus-dem-ecowitt-hub).
+
+## Formularbereiche und Kapazitäten
+
+Nach **Hub-Installation** folgen die Tabs der Sensorgruppen und **Messgrößen und Cloud**. Das QField-Hubformular zeigt die Gruppen als Beziehungstabs; jeder Eintrag öffnet das zugehörige Sensorformular. Ein Sensorformular hat zusätzlich eine Beziehung zu seinen Messgrößen.
+
+| Gruppe | Datenkanäle je Hub in der Referenz |
+|---|---:|
+| Außenklima, Wind, Luftdruck, Licht/UV | jeweils 1 |
+| Kippwaagenregen, Piezoregen, Innenklima, Blitz, Globetemperatur | jeweils 1 |
+| Temperatur/Feuchte: WN31/WN31EP, WN30, WN36 gemeinsam | 8 |
+| Temperaturfühler: WN34L/S/D gemeinsam | 8 |
+| Feinstaub: WH41/WH43 gemeinsam | 4 |
+| CO₂/Luftqualität: WH45/WH46/WH46D gemeinsam | 1 |
+| Boden: WH51/WH51L/WH52 gemeinsam | 16 |
+| Blattnässe: WN35 | 8 |
+| Leckage: WH55 | 4 |
+| Distanz: LDS01 | 4 |
+| IoT-Inventar: WFC01/WFC02/AC1100 gemeinsam | 16 |
+
+Diese vollständige **GW3000-Kapazitätsreferenz** zählt Datenkanäle nach der offiziellen Kompatibilitätstabelle, keine addierbare Anzahl physischer Geräte. Ein Kombisensor kann mehrere Gruppen bedienen. Beispielsweise bekommt dasselbe tatsächliche Kombigerät in seinen Gruppen dieselbe physische `sensor_id`. Modelle und Firmware unterscheiden sich; Unterstützung am vorhandenen Empfänger prüfen und im Hubformular dokumentieren. Alle Tabs sind sichtbar, damit die vollständige Ausstattung aufnehmbar ist. Sichtbarkeit bedeutet keine festgestellte Installation oder Unterstützung. [Ecowitt GW3000](https://www.ecowitt.com/main/product/336?series_name=GW3000), [GW2000](https://www.ecowitt.com/main/product/178?series_name=GW2000), [GW3000-Handbuch](https://oss.ecowitt.net/uploads/20260320/GW3000Manual.pdf).
+
+Bei mehreren empfangenen Geräten für eine Einzelgruppe kann der Hub eine Quelle bevorzugen. **Aktive Datenquelle**, **Empfangen, andere Quelle hat Vorrang** und **Inventar / außer Betrieb** sind deshalb getrennte Zustände. Nur aktive Quellen belegen den ausgewählten Datenkanal und können eine bestätigte Cloud-Zuordnung erhalten. Die tatsächlich aktive Quelle am Gerät prüfen. Es gibt keine Steuerbefehle für IoT-Geräte.
+
+## Leeres Projekt im Kurs vorbereiten
+
+Im vollständig entpackten Kursprojekt ausführen:
+
+```bash
+python3 scripts/feldformular.py vorbereiten --kennung meine-installation
+```
+
+Unter Windows ist entsprechend `py -3.13 scripts/feldformular.py vorbereiten --kennung meine-installation` möglich. Die Kennung ist ein selbst gewählter Ordnername, keine vorgegebene reale Station. Der Befehl verwendet den eingerichteten externen Datenordner und kopiert die vollständige leere Vorlage nach `feld/ecowitt/meine-installation/`. Er benötigt kein installiertes PyQGIS und keine Ecowitt-Schlüssel. Bereits vorhandene Ordner werden nicht überschrieben; für jeden weiteren Hub eine neue Kennung verwenden.
+
+Der Projektordner enthält `feldaufnahme.qgs`, `feldaufnahme.gpkg`, `webformular.html`, die Felddefinition, einen leeren JSON-Stand und `fotos/`. Die Herkunft und Prüfsummen der Vorlage stehen in `quelle.json`. Das QGIS-Projekt bringt keine Hintergrundkarte mit; bei Bedarf in QGIS eine geeignete Offlinekarte ergänzen.
+
+[Webformular öffnen](../templates/feldaufnahme/webformular.html) · [QGIS-Projekt](../templates/feldaufnahme/feldaufnahme.qgs) · [GeoPackage](../templates/feldaufnahme/feldaufnahme.gpkg)
+
+Für QField den gesamten Ordner verwenden. Einzelne Downloads ersetzen diese Ordnerstruktur nicht.
+
+## Vor der ersten Aufnahme in QGIS
+
+1. `feldaufnahme.qgs` öffnen. Alle Layer müssen ohne fehlende Quellen erscheinen; zunächst sind sie leer.
+2. Unter den Layereigenschaften **Attributformular** prüfen: Im Hubformular gibt es Installation, Hubstandort, Dokumentation und die 18 Sensorgruppentabs. In jedem Sensorformular stehen Zuordnung, eigener Messort, Einbau, Einsatzzeit, Dokumentation und Messgrößen bereit.
+3. Hub-/Sensorpunkte verwenden **WGS84 / EPSG:4326**. Längen- und Breitengrad werden in QField aus der Punktgeometrie berechnet. Nicht die Meterkoordinaten einer UTM-Karte in diese Felder eintragen.
+4. Bei Bedarf Hintergrundkarte ergänzen. Für eine Offlinekarte QFieldSync verwenden und dessen Paket statt eines nur im Desktop sichtbaren Kartenlinks übertragen.
+5. Den gesamten Projektordner sichern. Vor dem Feldeinsatz einen ausdrücklich als synthetisch bezeichneten Test in einer separaten Kopie durchführen und diese Testkopie nicht mit echten Aufnahmen zusammenführen.
+
+QField übernimmt unterstützte QGIS-Formularwidgets, Feldbedingungen und Beziehungen. Die Vorlage verwendet Text, Auswahl, Zahlen, UUID und relative Fotoanhänge; sie benötigt keine Python-Formularskripte auf dem Telefon. [Offizielle Formularbeschreibung](https://docs.qfield.org/how-to/project-setup/attributes-form/).
+
+## Projekt auf das Mobilgerät übertragen
+
+1. Den **gesamten** Projektordner einschließlich `.qgs`, `.gpkg` und `fotos/` auf das Gerät kopieren. Die App muss Schreibzugriff auf ihren Arbeitsordner haben.
+2. In QField über die lokale Projektauswahl den Projektordner öffnen beziehungsweise in den QField-Arbeitsbereich importieren. Je nach Betriebssystem wird ein Ordnerimport angeboten. Nur die `.qgs`-Datei einzeln zu importieren reicht nicht.
+3. Das Projekt öffnen und prüfen, ob alle Gruppen verfügbar sind. Der weiße Kartenausschnitt eines leeren Projekts ist ohne Hintergrundkarte erwartbar.
+4. Vor Ort Standortberechtigung/GNSS aktivieren und Genauigkeit beurteilen. Ein unsicherer Standort darf in der Karte korrigiert werden; das verwendete Verfahren und die Unsicherheit dokumentieren.
+
+Bei einem Ordnerimport schreibt QField die Aufnahmen in seine **importierte Arbeitskopie**, nicht zurück in den ursprünglichen Transferordner. Für die Rückübertragung deshalb die bearbeitete Kopie aus dem QField-Arbeitsbereich verwenden. Ein erneuter Import unter demselben Ordnernamen kann die bisherige Arbeitskopie überschreiben; vorher sichern.
+
+Bei Nutzung von QFieldSync oder QFieldCloud dessen Paket-/Synchronisationsablauf konsequent verwenden. Die Vorlage richtet kein Cloudkonto ein. Für einen einfachen lokalen Ablauf bearbeitet nur ein Gerät seine Projektkopie. Unabhängig bearbeitete GeoPackages nicht durch gegenseitiges Überschreiben „zusammenführen“. [QField-Projektauswahl](https://docs.qfield.org/fieldwork/general/projects/), [Erstes Projekt](https://docs.qfield.org/get-started/tutorials/my-first-project/).
+
+## Hub aufnehmen
+
+1. Den Punktlayer **Hub-Installationen** aktivieren und in den Erfassungsmodus wechseln.
+2. Den tatsächlichen Hubstandort mit GNSS oder auf der Karte erfassen und die Punktposition bestätigen.
+3. Die erzeugte Installations-ID beibehalten; Name, tatsächliches Modell, Firmware und Aufstellort eintragen. Kompatibilitätsprüfung zunächst **Noch zu prüfen** lassen, solange sie nicht belegt ist.
+4. Aufstellzeit mit Sekunden und Zeitzone eintragen. `JJJJ-MM-TTThh:mm:ssZ` ist das UTC-Format; alternativ ist ein ausdrücklich angegebener UTC-Versatz möglich. Die Geräteuhr ersetzt keine Kenntnis des tatsächlichen Aufstellzeitpunkts.
+5. Falls bekannt, die bestätigte Stations-ID aus `config/stations.json` vermerken. Keine API-Schlüssel eintragen. Foto aufnehmen und speichern.
+6. Aufnahme bestätigen. Für dieses Projekt nur diesen einen Hub anlegen.
+
+## Sensor oder Kombigerät aufnehmen
+
+1. Die passende Gruppe wählen, beispielsweise **Boden**. Für einen neuen Sensorpunkt diesen Layer aktivieren und den tatsächlichen Sensor-/Messort aufnehmen. Die Hubkoordinaten werden nicht kopiert.
+2. Im Sensorformular die zugehörige Hub-Installation auswählen. Die automatisch erzeugte Einsatz-ID unterscheidet diese Belegung von früheren und späteren Einsätzen.
+3. Physische Inventarkennung, tatsächliches Modell, am Empfänger bestätigten Kanal und gegebenenfalls Funkkennung eintragen. Kanalgrenzen stehen im jeweiligen Gruppentab. Bei einem Kombisensor dieselbe physische Sensor-ID in den weiteren von ihm bedienten Gruppen verwenden.
+4. Den Quellenstatus am Hub prüfen und auswählen. Ein zusätzlich empfangenes Gerät ist nicht automatisch die von der Cloud gelieferte Datenquelle.
+5. Eigene Messort-ID, provisorischen/dauerhaften Status, Verfahren der Positionsbestimmung und gegebenenfalls Unsicherheit eintragen.
+6. Höhe **oder** Bodentiefe, Schutz, Ausrichtung und Besonderheiten des tatsächlichen Einbaus dokumentieren. Unbekannte Angaben leer lassen und erläutern; Null ist ein tatsächlich eingetragener Wert.
+7. Beginn der Belegung eintragen, Ende für einen noch laufenden Einsatz leer lassen. Namen/Kennung der aufnehmenden Person und Foto ergänzen; speichern.
+8. Den Hubpunkt öffnen: Im zugehörigen Sensorgruppentab muss der gespeicherte Einsatz als Kinddatensatz erscheinen. Bereits erfasste Kinder lassen sich von dort öffnen. Für neue räumliche Kinddatensätze ist die separate Aufnahme auf dem jeweiligen Punktlayer der eindeutigste Ablauf.
+
+Ein WH52 kann beispielsweise mehrere unterschiedliche Messgrößen liefern. Diese werden unter demselben Einsatz als mehrere Messgrößeneinträge geführt; es werden dafür keine zusätzlichen Bodenkanäle angelegt. Welche Messgrößen das tatsächlich vorhandene Modell liefert, muss bestätigt sein.
+
+## Messgrößen und Cloud-Zuordnung ergänzen
+
+1. Einen Sensor öffnen und in dessen Tab **Messgrößen und Cloud** einen Kinddatensatz hinzufügen. Die Beziehung übernimmt die Einsatz-ID. Bei Bearbeitung direkt im Tabellenlayer die korrekte Einsatz-ID ausdrücklich auswählen/eintragen.
+2. Tatsächliche fachliche Messgröße und Einheit erfassen. Für jede weitere Messgröße einen zusätzlichen Kinddatensatz anlegen.
+3. Das vollständige API-Feld nur aus einem tatsächlichen, offiziell lesenden API-Nachweis übernehmen. Ohne diesen Nachweis die Zuordnung **offen** lassen. Weder Gruppenname noch Kanalnummer bestimmen automatisch ein Cloud-Unterfeld.
+4. **Bestätigt** verlangt das vollständige Feld und einen Nachweisverweis, etwa auf ein Prüfprotokoll. Zugangsdaten gehören nicht in diesen Nachweis. Nur die aktive Quelle dieser Gruppe bestätigen.
+5. Zeitstempelbedeutung und tatsächliches Aufzeichnungsintervall aus Gerät/Exportdokumentation übernehmen oder als ungeklärt belassen.
+
+Diese Angaben dokumentieren eine Zuordnung. Der Messdatenabruf wertet sie noch nicht automatisch aus und wird dadurch nicht umkonfiguriert. `hub_station_id` bezeichnet die Wurzel im Datenhub; `site_id` bezeichnet den tatsächlichen Sensorort. Ein Cloud-Kanal allein ist kein Messort.
+
+## Versetzung, Tausch und Kontrollbesuch
+
+Bei Versetzung **den alten Punkt nicht an den neuen Ort ziehen**. Den alten Einsatz öffnen und sein Ende auf den Wechselzeitpunkt setzen. Danach einen neuen Punkt mit neuer Einsatz-ID, tatsächlichem Ort und neuem Beginn aufnehmen. Die physische Sensor-ID bleibt bei demselben Gerät erhalten. Bei Gerätetausch auch die physische Sensor-ID ändern. Die Zeiträume gelten als `[Beginn, Ende)`; unmittelbar anschließende Einsätze sind zulässig.
+
+Wenn sich die aktive Quelle oder die Kanal-/Feldzuordnung ändert, die bisherige Belegung ebenfalls beenden und eine neue dokumentieren. Ihre Messgrößen müssen erneut mit der neuen Einsatz-ID verknüpft werden.
+
+Für einen Kontrollbesuch bestehende Angaben prüfen und datierte Notizen/Fotos ergänzen. Die Vorlage enthält **keine eigene Besuchshistorientabelle**. Für wiederholte unveränderliche Kontrollprotokolle deshalb zusätzlich datierte Protokolldateien außerhalb des Repos aufbewahren und in den Notizen darauf verweisen. Die JSON-/GeoPackage-Sicherungen vor Änderungen behalten.
+
+## Aufnahmen zurückholen und mit dem Webformular austauschen
+
+QField schließen beziehungsweise alle Änderungen speichern. Den vollständigen bearbeiteten Projektordner einschließlich Fotoordner auf den Rechner zurückkopieren. Die ursprüngliche Fassung als Sicherung erhalten. Bei QFieldCloud/QFieldSync die zugehörige Synchronisation statt manueller Teilkopien verwenden.
+
+Im Code-Repo aus der QGIS-Python-Umgebung:
+
+```bash
+/usr/bin/python3 scripts/feldformular.py exportieren --projekt ../winterwald-palm-daten/feld/ecowitt/meine-installation --json ../installation-qfield.json
+python3 scripts/feldformular.py pruefen --json ../installation-qfield.json
+```
+
+Der Export prüft Beziehungen, Koordinaten gegen Punktgeometrien, IDs, Zeiten, Kanalgrenzen und mehrfache zeitgleiche aktive Kanal-/Cloud-Feldbelegungen. Ein bestandener Export bestätigt die Struktur, keine fachlich richtige Gerätezuordnung. Die vollständigen Prüfungen erfolgen beim Export/JSON-Prüfen; QGIS/QField zeigen zusätzlich lokale Feldbedingungen. Ein vorhandener JSON-Dateiname wird nicht überschrieben; für jeden gesicherten Stand einen neuen Namen verwenden. Jeder Austausch über das CLI schreibt eine separate Herkunftsdatei mit Dateiname, Zeitpunkt und SHA-256 im Projektordner.
+
+`webformular.html` öffnen und über **JSON öffnen** den exportierten Stand laden. Die Tabs haben dieselben Felder. Einträge in der Liste auswählen, ändern und übernehmen. Anschließend den gesamten Stand mit **JSON herunterladen** außerhalb des Code-Repos speichern. Das Browserfenster speichert keine dauerhafte Datenbank. Die Anzeige nennt nur einen angestoßenen Download; die gespeicherte Datei selbst prüfen.
+
+Für die Übernahme eines Webstands in QField einen **neuen leeren Projektordner** erzeugen und importieren:
+
+```bash
+python3 scripts/feldformular.py vorbereiten --kennung neuer-stand
+/usr/bin/python3 scripts/feldformular.py importieren --projekt ../winterwald-palm-daten/feld/ecowitt/neuer-stand --json ../installation-web.json
+```
+
+Fotos zusätzlich mit denselben relativen Pfaden kopieren. JSON enthält Pfade, keine Bilddateien. Der Import ist transaktional und hängt nur neue IDs an; vorhandene IDs werden nicht überschrieben. Ein kompletter geänderter Stand wird deshalb in ein neues leeres Projekt importiert. Die vorherige Projektfassung bleibt als Herkunft erhalten.
+
+Das mitkopierte `webformular.html` lässt sich ohne Installation direkt öffnen. Die Pfade in den Austauschbefehlen sind Beispiele; bei einem anders eingerichteten Datenordner dessen tatsächlichen Pfad verwenden. Für den JSON-/GeoPackage-Austausch unter Windows eine QGIS-Python-Umgebung verwenden; die Vorlage selbst und ihre Vorbereitung benötigen diese Umgebung nicht.
+
+## Herkunft, Prüfungen und fachliche Grenzen
+
+Die Formulardefinition und der Adapter sind unveränderte Quellkopien des separaten Ecowitt-Datenhubs. Ursprung, Commit und Dateiprüfsummen stehen in `quellen/manifest.json`, die leeren Projektdateien zusätzlich in `templates/feldaufnahme/quelle.json`. Die Kursaufrufe lesen keine benachbarten Checkouts und verändern keine Quellrepos. Die Codekopien stehen unter der mitgelieferten MIT-Lizenz.
+
+Die Formularprüfungen im Datenhub verwenden ausschließlich synthetische Installationen. Projekt, 18 Gruppentabs, 36 Beziehungen, Referenzbelegung und JSON-Austausch wurden lokal mit QGIS/GDAL geprüft. Die Kursintegration wird zusätzlich an einer vorbereiteten externen Kopie und erhaltenen Aufnahmeinhalten geprüft. Ein QField-Test auf einem echten Mobilgerät, Windows-Bedienung und ein Live-Kanalabgleich sind noch nicht nachgewiesen.
+
+Die alte `stationen.csv` bleibt ein reduziertes Analyseformat. Sie bildet die vollständige Hub-Installation nicht ab. Es gibt noch keinen automatischen Adapter vom Installations-JSON zu dieser CSV oder zu den R-Auswertungen; Messgrößen, Einheiten, räumliche Projektion, Zeitbezug und Auswahl müssten dabei ausdrücklich fachlich geprüft werden. Der Kursbefehl `feld-pruefen` prüft die bisherigen CSVs. Für das neue Installations-JSON dagegen `python3 scripts/feldformular.py pruefen --json DATEI` verwenden.

@@ -1,0 +1,1681 @@
+<!DOCTYPE qgis PUBLIC 'http://mrcc.com/qgis.dtd' 'SYSTEM'>
+<qgis saveUserFull="Chris Reudenbach" projectname="Winterwald · Baumarten-Groundtruth als Polygone" saveDateTime="2026-12-04T02:02:06" saveUser="creu" version="3.34.4-Prizren">
+  <homePath path=""/>
+  <title>Winterwald · Baumarten-Groundtruth als Polygone</title>
+  <transaction mode="Disabled"/>
+  <projectFlags set=""/>
+  <projectCrs>
+    <spatialrefsys nativeFormat="Wkt">
+      <wkt>PROJCRS["ETRS89 / UTM zone 32N",BASEGEOGCRS["ETRS89",ENSEMBLE["European Terrestrial Reference System 1989 ensemble",MEMBER["European Terrestrial Reference Frame 1989"],MEMBER["European Terrestrial Reference Frame 1990"],MEMBER["European Terrestrial Reference Frame 1991"],MEMBER["European Terrestrial Reference Frame 1992"],MEMBER["European Terrestrial Reference Frame 1993"],MEMBER["European Terrestrial Reference Frame 1994"],MEMBER["European Terrestrial Reference Frame 1996"],MEMBER["European Terrestrial Reference Frame 1997"],MEMBER["European Terrestrial Reference Frame 2000"],MEMBER["European Terrestrial Reference Frame 2005"],MEMBER["European Terrestrial Reference Frame 2014"],ELLIPSOID["GRS 1980",6378137,298.257222101,LENGTHUNIT["metre",1]],ENSEMBLEACCURACY[0.1]],PRIMEM["Greenwich",0,ANGLEUNIT["degree",0.0174532925199433]],ID["EPSG",4258]],CONVERSION["UTM zone 32N",METHOD["Transverse Mercator",ID["EPSG",9807]],PARAMETER["Latitude of natural origin",0,ANGLEUNIT["degree",0.0174532925199433],ID["EPSG",8801]],PARAMETER["Longitude of natural origin",9,ANGLEUNIT["degree",0.0174532925199433],ID["EPSG",8802]],PARAMETER["Scale factor at natural origin",0.9996,SCALEUNIT["unity",1],ID["EPSG",8805]],PARAMETER["False easting",500000,LENGTHUNIT["metre",1],ID["EPSG",8806]],PARAMETER["False northing",0,LENGTHUNIT["metre",1],ID["EPSG",8807]]],CS[Cartesian,2],AXIS["(E)",east,ORDER[1],LENGTHUNIT["metre",1]],AXIS["(N)",north,ORDER[2],LENGTHUNIT["metre",1]],USAGE[SCOPE["Engineering survey, topographic mapping."],AREA["Europe between 6°E and 12°E: Austria; Belgium; Denmark - onshore and offshore; Germany - onshore and offshore; Norway including - onshore and offshore; Spain - offshore."],BBOX[38.76,6,84.33,12.01]],ID["EPSG",25832]]</wkt>
+      <proj4>+proj=utm +zone=32 +ellps=GRS80 +towgs84=0,0,0,0,0,0,0 +units=m +no_defs</proj4>
+      <srsid>2105</srsid>
+      <srid>25832</srid>
+      <authid>EPSG:25832</authid>
+      <description>ETRS89 / UTM zone 32N</description>
+      <projectionacronym>utm</projectionacronym>
+      <ellipsoidacronym>EPSG:7019</ellipsoidacronym>
+      <geographicflag>false</geographicflag>
+    </spatialrefsys>
+  </projectCrs>
+  <elevation-shading-renderer light-azimuth="315" combined-method="0" hillshading-is-multidirectional="0" edl-distance="0.5" hillshading-z-factor="1" edl-strength="1000" hillshading-is-active="0" edl-is-active="1" light-altitude="45" edl-distance-unit="0" is-active="0"/>
+  <layer-tree-group>
+    <customproperties>
+      <Option/>
+    </customproperties>
+    <layer-tree-layer checked="Qt::Checked" source="./baumarten.gpkg|layername=arten" id="Artbestimmungen_06b76a28_209a_4bcf_9151_8ebf3e921897" providerKey="ogr" legend_exp="" legend_split_behavior="0" expanded="1" patch_size="-1,-1" name="Artbestimmungen">
+      <customproperties>
+        <Option/>
+      </customproperties>
+    </layer-tree-layer>
+    <layer-tree-layer checked="Qt::Checked" source="./baumarten.gpkg|layername=baumflaechen" id="Baumkronen_und_Bestandsfl_chen_48a13fda_e2ba_4db3_b9e5_847a82cfc0e1" providerKey="ogr" legend_exp="" legend_split_behavior="0" expanded="1" patch_size="-1,-1" name="Baumkronen und Bestandsflächen">
+      <customproperties>
+        <Option/>
+      </customproperties>
+    </layer-tree-layer>
+    <custom-order enabled="0">
+      <item>Baumkronen_und_Bestandsfl_chen_48a13fda_e2ba_4db3_b9e5_847a82cfc0e1</item>
+      <item>Artbestimmungen_06b76a28_209a_4bcf_9151_8ebf3e921897</item>
+    </custom-order>
+  </layer-tree-group>
+  <snapping-settings mode="2" type="1" enabled="0" intersection-snapping="0" minScale="0" self-snapping="0" maxScale="0" tolerance="12" unit="1" scaleDependencyMode="0">
+    <individual-layer-settings>
+      <layer-setting type="1" id="Baumkronen_und_Bestandsfl_chen_48a13fda_e2ba_4db3_b9e5_847a82cfc0e1" enabled="1" units="1" minScale="0" maxScale="0" tolerance="12"/>
+    </individual-layer-settings>
+  </snapping-settings>
+  <relations>
+    <relation strength="Association" referencedLayer="Baumkronen_und_Bestandsfl_chen_48a13fda_e2ba_4db3_b9e5_847a82cfc0e1" id="polygon_arten" referencingLayer="Artbestimmungen_06b76a28_209a_4bcf_9151_8ebf3e921897" name="Artbestimmungen">
+      <fieldRef referencingField="reference_id" referencedField="reference_id"/>
+    </relation>
+  </relations>
+  <polymorphicRelations/>
+  <main-annotation-layer autoRefreshMode="Disabled" refreshOnNotifyMessage="" refreshOnNotifyEnabled="0" type="annotation" autoRefreshTime="0" hasScaleBasedVisibilityFlag="0" legendPlaceholderImage="" styleCategories="AllStyleCategories" minScale="1e+08" maxScale="0">
+    <id>Annotations_51c50e30_2e11_4cfa_9e1a_e0726be7504a</id>
+    <datasource></datasource>
+    <keywordList>
+      <value></value>
+    </keywordList>
+    <layername>Annotations</layername>
+    <srs>
+      <spatialrefsys nativeFormat="Wkt">
+        <wkt>PROJCRS["ETRS89 / UTM zone 32N",BASEGEOGCRS["ETRS89",ENSEMBLE["European Terrestrial Reference System 1989 ensemble",MEMBER["European Terrestrial Reference Frame 1989"],MEMBER["European Terrestrial Reference Frame 1990"],MEMBER["European Terrestrial Reference Frame 1991"],MEMBER["European Terrestrial Reference Frame 1992"],MEMBER["European Terrestrial Reference Frame 1993"],MEMBER["European Terrestrial Reference Frame 1994"],MEMBER["European Terrestrial Reference Frame 1996"],MEMBER["European Terrestrial Reference Frame 1997"],MEMBER["European Terrestrial Reference Frame 2000"],MEMBER["European Terrestrial Reference Frame 2005"],MEMBER["European Terrestrial Reference Frame 2014"],ELLIPSOID["GRS 1980",6378137,298.257222101,LENGTHUNIT["metre",1]],ENSEMBLEACCURACY[0.1]],PRIMEM["Greenwich",0,ANGLEUNIT["degree",0.0174532925199433]],ID["EPSG",4258]],CONVERSION["UTM zone 32N",METHOD["Transverse Mercator",ID["EPSG",9807]],PARAMETER["Latitude of natural origin",0,ANGLEUNIT["degree",0.0174532925199433],ID["EPSG",8801]],PARAMETER["Longitude of natural origin",9,ANGLEUNIT["degree",0.0174532925199433],ID["EPSG",8802]],PARAMETER["Scale factor at natural origin",0.9996,SCALEUNIT["unity",1],ID["EPSG",8805]],PARAMETER["False easting",500000,LENGTHUNIT["metre",1],ID["EPSG",8806]],PARAMETER["False northing",0,LENGTHUNIT["metre",1],ID["EPSG",8807]]],CS[Cartesian,2],AXIS["(E)",east,ORDER[1],LENGTHUNIT["metre",1]],AXIS["(N)",north,ORDER[2],LENGTHUNIT["metre",1]],USAGE[SCOPE["Engineering survey, topographic mapping."],AREA["Europe between 6°E and 12°E: Austria; Belgium; Denmark - onshore and offshore; Germany - onshore and offshore; Norway including - onshore and offshore; Spain - offshore."],BBOX[38.76,6,84.33,12.01]],ID["EPSG",25832]]</wkt>
+        <proj4>+proj=utm +zone=32 +ellps=GRS80 +towgs84=0,0,0,0,0,0,0 +units=m +no_defs</proj4>
+        <srsid>2105</srsid>
+        <srid>25832</srid>
+        <authid>EPSG:25832</authid>
+        <description>ETRS89 / UTM zone 32N</description>
+        <projectionacronym>utm</projectionacronym>
+        <ellipsoidacronym>EPSG:7019</ellipsoidacronym>
+        <geographicflag>false</geographicflag>
+      </spatialrefsys>
+    </srs>
+    <resourceMetadata>
+      <identifier></identifier>
+      <parentidentifier></parentidentifier>
+      <language></language>
+      <type></type>
+      <title></title>
+      <abstract></abstract>
+      <links/>
+      <dates/>
+      <fees></fees>
+      <encoding></encoding>
+      <crs>
+        <spatialrefsys nativeFormat="Wkt">
+          <wkt></wkt>
+          <proj4></proj4>
+          <srsid>0</srsid>
+          <srid>0</srid>
+          <authid></authid>
+          <description></description>
+          <projectionacronym></projectionacronym>
+          <ellipsoidacronym></ellipsoidacronym>
+          <geographicflag>false</geographicflag>
+        </spatialrefsys>
+      </crs>
+      <extent/>
+    </resourceMetadata>
+    <items/>
+    <flags>
+      <Identifiable>1</Identifiable>
+      <Removable>1</Removable>
+      <Searchable>1</Searchable>
+      <Private>0</Private>
+    </flags>
+    <customproperties>
+      <Option/>
+    </customproperties>
+    <layerOpacity>1</layerOpacity>
+    <blendMode>0</blendMode>
+    <paintEffect/>
+  </main-annotation-layer>
+  <projectlayers>
+    <maplayer autoRefreshMode="Disabled" refreshOnNotifyMessage="" refreshOnNotifyEnabled="0" type="vector" geometry="No geometry" autoRefreshTime="0" readOnly="0" wkbType="NoGeometry" hasScaleBasedVisibilityFlag="0" legendPlaceholderImage="" styleCategories="AllStyleCategories" minScale="1e+08" maxScale="0">
+      <id>Artbestimmungen_06b76a28_209a_4bcf_9151_8ebf3e921897</id>
+      <datasource>./baumarten.gpkg|layername=arten</datasource>
+      <keywordList>
+        <value></value>
+      </keywordList>
+      <layername>Artbestimmungen</layername>
+      <srs>
+        <spatialrefsys nativeFormat="Wkt">
+          <wkt></wkt>
+          <proj4></proj4>
+          <srsid>0</srsid>
+          <srid>0</srid>
+          <authid></authid>
+          <description></description>
+          <projectionacronym></projectionacronym>
+          <ellipsoidacronym></ellipsoidacronym>
+          <geographicflag>false</geographicflag>
+        </spatialrefsys>
+      </srs>
+      <resourceMetadata>
+        <identifier></identifier>
+        <parentidentifier></parentidentifier>
+        <language></language>
+        <type>dataset</type>
+        <title></title>
+        <abstract></abstract>
+        <links/>
+        <dates/>
+        <fees></fees>
+        <encoding></encoding>
+        <crs>
+          <spatialrefsys nativeFormat="Wkt">
+            <wkt></wkt>
+            <proj4></proj4>
+            <srsid>0</srsid>
+            <srid>0</srid>
+            <authid></authid>
+            <description></description>
+            <projectionacronym></projectionacronym>
+            <ellipsoidacronym></ellipsoidacronym>
+            <geographicflag>false</geographicflag>
+          </spatialrefsys>
+        </crs>
+        <extent/>
+      </resourceMetadata>
+      <provider encoding="UTF-8">ogr</provider>
+      <vectorjoins/>
+      <layerDependencies/>
+      <dataDependencies/>
+      <expressionfields/>
+      <map-layer-style-manager current="default">
+        <map-layer-style name="default"/>
+      </map-layer-style-manager>
+      <auxiliaryLayer/>
+      <metadataUrls/>
+      <flags>
+        <Identifiable>1</Identifiable>
+        <Removable>1</Removable>
+        <Searchable>1</Searchable>
+        <Private>0</Private>
+      </flags>
+      <temporal startField="" fixedDuration="0" mode="0" enabled="0" limitMode="0" accumulate="0" durationField="" endField="" endExpression="" durationUnit="min" startExpression="">
+        <fixedRange>
+          <start></start>
+          <end></end>
+        </fixedRange>
+      </temporal>
+      <elevation binding="Centroid" showMarkerSymbolInSurfacePlots="0" clamping="Terrain" type="IndividualFeatures" zoffset="0" extrusionEnabled="0" extrusion="0" respectLayerSymbol="1" symbology="Line" zscale="1">
+        <data-defined-properties>
+          <Option type="Map">
+            <Option type="QString" name="name" value=""/>
+            <Option name="properties"/>
+            <Option type="QString" name="type" value="collection"/>
+          </Option>
+        </data-defined-properties>
+        <profileLineSymbol>
+          <symbol alpha="1" type="line" clip_to_extent="1" frame_rate="10" name="" is_animated="0" force_rhr="0">
+            <data_defined_properties>
+              <Option type="Map">
+                <Option type="QString" name="name" value=""/>
+                <Option name="properties"/>
+                <Option type="QString" name="type" value="collection"/>
+              </Option>
+            </data_defined_properties>
+            <layer locked="0" enabled="1" pass="0" id="{a5de72e7-f3ab-4042-8c41-ef6b4f75795e}" class="SimpleLine">
+              <Option type="Map">
+                <Option type="QString" name="align_dash_pattern" value="0"/>
+                <Option type="QString" name="capstyle" value="square"/>
+                <Option type="QString" name="customdash" value="5;2"/>
+                <Option type="QString" name="customdash_map_unit_scale" value="3x:0,0,0,0,0,0"/>
+                <Option type="QString" name="customdash_unit" value="MM"/>
+                <Option type="QString" name="dash_pattern_offset" value="0"/>
+                <Option type="QString" name="dash_pattern_offset_map_unit_scale" value="3x:0,0,0,0,0,0"/>
+                <Option type="QString" name="dash_pattern_offset_unit" value="MM"/>
+                <Option type="QString" name="draw_inside_polygon" value="0"/>
+                <Option type="QString" name="joinstyle" value="bevel"/>
+                <Option type="QString" name="line_color" value="243,166,178,255"/>
+                <Option type="QString" name="line_style" value="solid"/>
+                <Option type="QString" name="line_width" value="0.6"/>
+                <Option type="QString" name="line_width_unit" value="MM"/>
+                <Option type="QString" name="offset" value="0"/>
+                <Option type="QString" name="offset_map_unit_scale" value="3x:0,0,0,0,0,0"/>
+                <Option type="QString" name="offset_unit" value="MM"/>
+                <Option type="QString" name="ring_filter" value="0"/>
+                <Option type="QString" name="trim_distance_end" value="0"/>
+                <Option type="QString" name="trim_distance_end_map_unit_scale" value="3x:0,0,0,0,0,0"/>
+                <Option type="QString" name="trim_distance_end_unit" value="MM"/>
+                <Option type="QString" name="trim_distance_start" value="0"/>
+                <Option type="QString" name="trim_distance_start_map_unit_scale" value="3x:0,0,0,0,0,0"/>
+                <Option type="QString" name="trim_distance_start_unit" value="MM"/>
+                <Option type="QString" name="tweak_dash_pattern_on_corners" value="0"/>
+                <Option type="QString" name="use_custom_dash" value="0"/>
+                <Option type="QString" name="width_map_unit_scale" value="3x:0,0,0,0,0,0"/>
+              </Option>
+              <data_defined_properties>
+                <Option type="Map">
+                  <Option type="QString" name="name" value=""/>
+                  <Option name="properties"/>
+                  <Option type="QString" name="type" value="collection"/>
+                </Option>
+              </data_defined_properties>
+            </layer>
+          </symbol>
+        </profileLineSymbol>
+        <profileFillSymbol>
+          <symbol alpha="1" type="fill" clip_to_extent="1" frame_rate="10" name="" is_animated="0" force_rhr="0">
+            <data_defined_properties>
+              <Option type="Map">
+                <Option type="QString" name="name" value=""/>
+                <Option name="properties"/>
+                <Option type="QString" name="type" value="collection"/>
+              </Option>
+            </data_defined_properties>
+            <layer locked="0" enabled="1" pass="0" id="{f0a72b65-2b54-42e6-ad96-d59b6efbad4f}" class="SimpleFill">
+              <Option type="Map">
+                <Option type="QString" name="border_width_map_unit_scale" value="3x:0,0,0,0,0,0"/>
+                <Option type="QString" name="color" value="243,166,178,255"/>
+                <Option type="QString" name="joinstyle" value="bevel"/>
+                <Option type="QString" name="offset" value="0,0"/>
+                <Option type="QString" name="offset_map_unit_scale" value="3x:0,0,0,0,0,0"/>
+                <Option type="QString" name="offset_unit" value="MM"/>
+                <Option type="QString" name="outline_color" value="174,119,127,255"/>
+                <Option type="QString" name="outline_style" value="solid"/>
+                <Option type="QString" name="outline_width" value="0.2"/>
+                <Option type="QString" name="outline_width_unit" value="MM"/>
+                <Option type="QString" name="style" value="solid"/>
+              </Option>
+              <data_defined_properties>
+                <Option type="Map">
+                  <Option type="QString" name="name" value=""/>
+                  <Option name="properties"/>
+                  <Option type="QString" name="type" value="collection"/>
+                </Option>
+              </data_defined_properties>
+            </layer>
+          </symbol>
+        </profileFillSymbol>
+        <profileMarkerSymbol>
+          <symbol alpha="1" type="marker" clip_to_extent="1" frame_rate="10" name="" is_animated="0" force_rhr="0">
+            <data_defined_properties>
+              <Option type="Map">
+                <Option type="QString" name="name" value=""/>
+                <Option name="properties"/>
+                <Option type="QString" name="type" value="collection"/>
+              </Option>
+            </data_defined_properties>
+            <layer locked="0" enabled="1" pass="0" id="{75dd23a0-9e0f-4a68-b81d-450220f1bd15}" class="SimpleMarker">
+              <Option type="Map">
+                <Option type="QString" name="angle" value="0"/>
+                <Option type="QString" name="cap_style" value="square"/>
+                <Option type="QString" name="color" value="243,166,178,255"/>
+                <Option type="QString" name="horizontal_anchor_point" value="1"/>
+                <Option type="QString" name="joinstyle" value="bevel"/>
+                <Option type="QString" name="name" value="diamond"/>
+                <Option type="QString" name="offset" value="0,0"/>
+                <Option type="QString" name="offset_map_unit_scale" value="3x:0,0,0,0,0,0"/>
+                <Option type="QString" name="offset_unit" value="MM"/>
+                <Option type="QString" name="outline_color" value="174,119,127,255"/>
+                <Option type="QString" name="outline_style" value="solid"/>
+                <Option type="QString" name="outline_width" value="0.2"/>
+                <Option type="QString" name="outline_width_map_unit_scale" value="3x:0,0,0,0,0,0"/>
+                <Option type="QString" name="outline_width_unit" value="MM"/>
+                <Option type="QString" name="scale_method" value="diameter"/>
+                <Option type="QString" name="size" value="3"/>
+                <Option type="QString" name="size_map_unit_scale" value="3x:0,0,0,0,0,0"/>
+                <Option type="QString" name="size_unit" value="MM"/>
+                <Option type="QString" name="vertical_anchor_point" value="1"/>
+              </Option>
+              <data_defined_properties>
+                <Option type="Map">
+                  <Option type="QString" name="name" value=""/>
+                  <Option name="properties"/>
+                  <Option type="QString" name="type" value="collection"/>
+                </Option>
+              </data_defined_properties>
+            </layer>
+          </symbol>
+        </profileMarkerSymbol>
+      </elevation>
+      <customproperties>
+        <Option/>
+      </customproperties>
+      <geometryOptions removeDuplicateNodes="0" geometryPrecision="0">
+        <activeChecks type="StringList">
+          <Option type="QString" value=""/>
+        </activeChecks>
+        <checkConfiguration/>
+      </geometryOptions>
+      <legend type="default-vector" showLabelLegend="0"/>
+      <referencedLayers/>
+      <fieldConfiguration>
+        <field configurationFlags="NoFlag" name="fid">
+          <editWidget type="Hidden">
+            <config>
+              <Option/>
+            </config>
+          </editWidget>
+        </field>
+        <field configurationFlags="NoFlag" name="taxon_id">
+          <editWidget type="TextEdit">
+            <config>
+              <Option type="Map">
+                <Option type="bool" name="IsMultiline" value="false"/>
+              </Option>
+            </config>
+          </editWidget>
+        </field>
+        <field configurationFlags="NoFlag" name="reference_id">
+          <editWidget type="ValueRelation">
+            <config>
+              <Option type="Map">
+                <Option type="bool" name="AllowNull" value="false"/>
+                <Option type="QString" name="Key" value="reference_id"/>
+                <Option type="QString" name="Layer" value="Baumkronen_und_Bestandsfl_chen_48a13fda_e2ba_4db3_b9e5_847a82cfc0e1"/>
+                <Option type="QString" name="Value" value="unit_id"/>
+              </Option>
+            </config>
+          </editWidget>
+        </field>
+        <field configurationFlags="NoFlag" name="taxon_rank">
+          <editWidget type="ValueMap">
+            <config>
+              <Option type="Map">
+                <Option type="List" name="map">
+                  <Option type="Map">
+                    <Option type="QString" name="Art / Spezies" value="art"/>
+                  </Option>
+                  <Option type="Map">
+                    <Option type="QString" name="Nur Gattung" value="gattung"/>
+                  </Option>
+                  <Option type="Map">
+                    <Option type="QString" name="Unbestimmt" value="unbestimmt"/>
+                  </Option>
+                </Option>
+              </Option>
+            </config>
+          </editWidget>
+        </field>
+        <field configurationFlags="NoFlag" name="scientific_name">
+          <editWidget type="TextEdit">
+            <config>
+              <Option type="Map">
+                <Option type="bool" name="IsMultiline" value="false"/>
+              </Option>
+            </config>
+          </editWidget>
+        </field>
+        <field configurationFlags="NoFlag" name="common_name">
+          <editWidget type="TextEdit">
+            <config>
+              <Option type="Map">
+                <Option type="bool" name="IsMultiline" value="false"/>
+              </Option>
+            </config>
+          </editWidget>
+        </field>
+        <field configurationFlags="NoFlag" name="identification_status">
+          <editWidget type="ValueMap">
+            <config>
+              <Option type="Map">
+                <Option type="List" name="map">
+                  <Option type="Map">
+                    <Option type="QString" name="Bestätigt" value="bestaetigt"/>
+                  </Option>
+                  <Option type="Map">
+                    <Option type="QString" name="Unsicher / Kandidat" value="unsicher"/>
+                  </Option>
+                  <Option type="Map">
+                    <Option type="QString" name="Noch unbestimmt" value="unbestimmt"/>
+                  </Option>
+                </Option>
+              </Option>
+            </config>
+          </editWidget>
+        </field>
+        <field configurationFlags="NoFlag" name="identified_by">
+          <editWidget type="TextEdit">
+            <config>
+              <Option type="Map">
+                <Option type="bool" name="IsMultiline" value="false"/>
+              </Option>
+            </config>
+          </editWidget>
+        </field>
+        <field configurationFlags="NoFlag" name="identified_utc">
+          <editWidget type="TextEdit">
+            <config>
+              <Option type="Map">
+                <Option type="bool" name="IsMultiline" value="false"/>
+              </Option>
+            </config>
+          </editWidget>
+        </field>
+        <field configurationFlags="NoFlag" name="identification_basis">
+          <editWidget type="TextEdit">
+            <config>
+              <Option type="Map">
+                <Option type="bool" name="IsMultiline" value="true"/>
+              </Option>
+            </config>
+          </editWidget>
+        </field>
+        <field configurationFlags="NoFlag" name="taxon_reference">
+          <editWidget type="TextEdit">
+            <config>
+              <Option type="Map">
+                <Option type="bool" name="IsMultiline" value="false"/>
+              </Option>
+            </config>
+          </editWidget>
+        </field>
+        <field configurationFlags="NoFlag" name="share_percent">
+          <editWidget type="TextEdit">
+            <config>
+              <Option type="Map">
+                <Option type="bool" name="IsMultiline" value="false"/>
+              </Option>
+            </config>
+          </editWidget>
+        </field>
+        <field configurationFlags="NoFlag" name="tree_count">
+          <editWidget type="TextEdit">
+            <config>
+              <Option type="Map">
+                <Option type="bool" name="IsMultiline" value="false"/>
+              </Option>
+            </config>
+          </editWidget>
+        </field>
+        <field configurationFlags="NoFlag" name="photo">
+          <editWidget type="ExternalResource">
+            <config>
+              <Option type="Map">
+                <Option type="int" name="DocumentViewer" value="1"/>
+                <Option type="int" name="RelativeStorage" value="1"/>
+                <Option type="int" name="StorageMode" value="0"/>
+              </Option>
+            </config>
+          </editWidget>
+        </field>
+        <field configurationFlags="NoFlag" name="notes">
+          <editWidget type="TextEdit">
+            <config>
+              <Option type="Map">
+                <Option type="bool" name="IsMultiline" value="true"/>
+              </Option>
+            </config>
+          </editWidget>
+        </field>
+      </fieldConfiguration>
+      <aliases>
+        <alias field="fid" index="0" name=""/>
+        <alias field="taxon_id" index="1" name="Bestimmungs-ID"/>
+        <alias field="reference_id" index="2" name="Zugehöriges Polygon"/>
+        <alias field="taxon_rank" index="3" name="Bestimmungsniveau"/>
+        <alias field="scientific_name" index="4" name="Wissenschaftlicher Name"/>
+        <alias field="common_name" index="5" name="Deutscher Name"/>
+        <alias field="identification_status" index="6" name="Bestimmungssicherheit"/>
+        <alias field="identified_by" index="7" name="Bestimmt durch"/>
+        <alias field="identified_utc" index="8" name="Bestimmt am"/>
+        <alias field="identification_basis" index="9" name="Erkennungsmerkmale / Methode"/>
+        <alias field="taxon_reference" index="10" name="Bestimmungsschlüssel / Taxonreferenz"/>
+        <alias field="share_percent" index="11" name="Kronen-/Flächenanteil (%)"/>
+        <alias field="tree_count" index="12" name="Beobachtete Baumzahl"/>
+        <alias field="photo" index="13" name="Bestimmungsfoto"/>
+        <alias field="notes" index="14" name="Unsicherheit / weitere Hinweise"/>
+      </aliases>
+      <splitPolicies>
+        <policy field="fid" policy="Duplicate"/>
+        <policy field="taxon_id" policy="Duplicate"/>
+        <policy field="reference_id" policy="Duplicate"/>
+        <policy field="taxon_rank" policy="Duplicate"/>
+        <policy field="scientific_name" policy="Duplicate"/>
+        <policy field="common_name" policy="Duplicate"/>
+        <policy field="identification_status" policy="Duplicate"/>
+        <policy field="identified_by" policy="Duplicate"/>
+        <policy field="identified_utc" policy="Duplicate"/>
+        <policy field="identification_basis" policy="Duplicate"/>
+        <policy field="taxon_reference" policy="Duplicate"/>
+        <policy field="share_percent" policy="Duplicate"/>
+        <policy field="tree_count" policy="Duplicate"/>
+        <policy field="photo" policy="Duplicate"/>
+        <policy field="notes" policy="Duplicate"/>
+      </splitPolicies>
+      <defaults>
+        <default field="fid" expression="" applyOnUpdate="0"/>
+        <default field="taxon_id" expression="uuid('WithoutBraces')" applyOnUpdate="0"/>
+        <default field="reference_id" expression="" applyOnUpdate="0"/>
+        <default field="taxon_rank" expression="" applyOnUpdate="0"/>
+        <default field="scientific_name" expression="" applyOnUpdate="0"/>
+        <default field="common_name" expression="" applyOnUpdate="0"/>
+        <default field="identification_status" expression="" applyOnUpdate="0"/>
+        <default field="identified_by" expression="" applyOnUpdate="0"/>
+        <default field="identified_utc" expression="" applyOnUpdate="0"/>
+        <default field="identification_basis" expression="" applyOnUpdate="0"/>
+        <default field="taxon_reference" expression="" applyOnUpdate="0"/>
+        <default field="share_percent" expression="" applyOnUpdate="0"/>
+        <default field="tree_count" expression="" applyOnUpdate="0"/>
+        <default field="photo" expression="" applyOnUpdate="0"/>
+        <default field="notes" expression="" applyOnUpdate="0"/>
+      </defaults>
+      <constraints>
+        <constraint unique_strength="1" constraints="3" field="fid" notnull_strength="1" exp_strength="0"/>
+        <constraint unique_strength="1" constraints="7" field="taxon_id" notnull_strength="1" exp_strength="1"/>
+        <constraint unique_strength="0" constraints="5" field="reference_id" notnull_strength="1" exp_strength="1"/>
+        <constraint unique_strength="0" constraints="5" field="taxon_rank" notnull_strength="1" exp_strength="1"/>
+        <constraint unique_strength="0" constraints="0" field="scientific_name" notnull_strength="0" exp_strength="0"/>
+        <constraint unique_strength="0" constraints="0" field="common_name" notnull_strength="0" exp_strength="0"/>
+        <constraint unique_strength="0" constraints="5" field="identification_status" notnull_strength="1" exp_strength="1"/>
+        <constraint unique_strength="0" constraints="5" field="identified_by" notnull_strength="1" exp_strength="1"/>
+        <constraint unique_strength="0" constraints="5" field="identified_utc" notnull_strength="1" exp_strength="1"/>
+        <constraint unique_strength="0" constraints="5" field="identification_basis" notnull_strength="1" exp_strength="1"/>
+        <constraint unique_strength="0" constraints="0" field="taxon_reference" notnull_strength="0" exp_strength="0"/>
+        <constraint unique_strength="0" constraints="4" field="share_percent" notnull_strength="0" exp_strength="1"/>
+        <constraint unique_strength="0" constraints="4" field="tree_count" notnull_strength="0" exp_strength="1"/>
+        <constraint unique_strength="0" constraints="0" field="photo" notnull_strength="0" exp_strength="0"/>
+        <constraint unique_strength="0" constraints="0" field="notes" notnull_strength="0" exp_strength="0"/>
+      </constraints>
+      <constraintExpressions>
+        <constraint desc="" exp="" field="fid"/>
+        <constraint desc="Bestimmungs-ID" exp="(length(trim(to_string(&quot;taxon_id&quot;))) > 0)" field="taxon_id"/>
+        <constraint desc="Zugehöriges Polygon" exp="(length(trim(to_string(&quot;reference_id&quot;))) > 0)" field="reference_id"/>
+        <constraint desc="Bestimmungsniveau" exp="(length(trim(to_string(&quot;taxon_rank&quot;))) > 0) AND (&quot;taxon_rank&quot; IN ('art','gattung','unbestimmt'))" field="taxon_rank"/>
+        <constraint desc="" exp="" field="scientific_name"/>
+        <constraint desc="" exp="" field="common_name"/>
+        <constraint desc="Bestimmungssicherheit" exp="(length(trim(to_string(&quot;identification_status&quot;))) > 0) AND (&quot;identification_status&quot; IN ('bestaetigt','unsicher','unbestimmt'))" field="identification_status"/>
+        <constraint desc="Bestimmt durch" exp="(length(trim(to_string(&quot;identified_by&quot;))) > 0)" field="identified_by"/>
+        <constraint desc="Bestimmt am" exp="(length(trim(to_string(&quot;identified_utc&quot;))) > 0) AND (regexp_match(&quot;identified_utc&quot;, '^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(Z|[+-]\\d{2}:\\d{2})$') AND to_datetime(&quot;identified_utc&quot;) IS NOT NULL)" field="identified_utc"/>
+        <constraint desc="Beobachtete Merkmale dokumentieren; etwaige Unsicherheit und Verwechslungsarten nennen." exp="(length(trim(to_string(&quot;identification_basis&quot;))) > 0)" field="identification_basis"/>
+        <constraint desc="" exp="" field="taxon_reference"/>
+        <constraint desc="Bei Beständen Anteil an der abgegrenzten Kronenprojektionsfläche; Bezugsfläche in den Notizen erläutern." exp="&quot;share_percent&quot; IS NULL OR trim(to_string(&quot;share_percent&quot;)) = '' OR ((&quot;share_percent&quot; >= 0) AND (&quot;share_percent&quot; &lt;= 100))" field="share_percent"/>
+        <constraint desc="Beobachtete Baumzahl" exp="&quot;tree_count&quot; IS NULL OR trim(to_string(&quot;tree_count&quot;)) = '' OR ((&quot;tree_count&quot; >= 1) AND (&quot;tree_count&quot; &lt;= 2147483647))" field="tree_count"/>
+        <constraint desc="" exp="" field="photo"/>
+        <constraint desc="" exp="" field="notes"/>
+      </constraintExpressions>
+      <expressionfields/>
+      <attributeactions/>
+      <attributetableconfig sortOrder="0" sortExpression="" actionWidgetStyle="dropDown">
+        <columns/>
+      </attributetableconfig>
+      <conditionalstyles>
+        <rowstyles/>
+        <fieldstyles/>
+      </conditionalstyles>
+      <storedexpressions/>
+      <editform tolerant="1"></editform>
+      <editforminit/>
+      <editforminitcodesource>0</editforminitcodesource>
+      <editforminitfilepath></editforminitfilepath>
+      <editforminitcode><![CDATA[]]></editforminitcode>
+      <featformsuppress>0</featformsuppress>
+      <editorlayout>tablayout</editorlayout>
+      <attributeEditorForm>
+        <labelStyle labelColor="0,0,0,255" overrideLabelFont="0" overrideLabelColor="0">
+          <labelFont underline="0" description="Noto Sans,12,-1,5,50,0,0,0,0,0" style="" strikethrough="0" italic="0" bold="0"/>
+        </labelStyle>
+        <attributeEditorField verticalStretch="0" showLabel="1" index="0" name="fid" horizontalStretch="0">
+          <labelStyle labelColor="0,0,0,255" overrideLabelFont="0" overrideLabelColor="0">
+            <labelFont underline="0" description="Noto Sans,12,-1,5,50,0,0,0,0,0" style="" strikethrough="0" italic="0" bold="0"/>
+          </labelStyle>
+        </attributeEditorField>
+        <attributeEditorField verticalStretch="0" showLabel="1" index="1" name="taxon_id" horizontalStretch="0">
+          <labelStyle labelColor="0,0,0,255" overrideLabelFont="0" overrideLabelColor="0">
+            <labelFont underline="0" description="Noto Sans,12,-1,5,50,0,0,0,0,0" style="" strikethrough="0" italic="0" bold="0"/>
+          </labelStyle>
+        </attributeEditorField>
+        <attributeEditorField verticalStretch="0" showLabel="1" index="2" name="reference_id" horizontalStretch="0">
+          <labelStyle labelColor="0,0,0,255" overrideLabelFont="0" overrideLabelColor="0">
+            <labelFont underline="0" description="Noto Sans,12,-1,5,50,0,0,0,0,0" style="" strikethrough="0" italic="0" bold="0"/>
+          </labelStyle>
+        </attributeEditorField>
+        <attributeEditorField verticalStretch="0" showLabel="1" index="3" name="taxon_rank" horizontalStretch="0">
+          <labelStyle labelColor="0,0,0,255" overrideLabelFont="0" overrideLabelColor="0">
+            <labelFont underline="0" description="Noto Sans,12,-1,5,50,0,0,0,0,0" style="" strikethrough="0" italic="0" bold="0"/>
+          </labelStyle>
+        </attributeEditorField>
+        <attributeEditorField verticalStretch="0" showLabel="1" index="4" name="scientific_name" horizontalStretch="0">
+          <labelStyle labelColor="0,0,0,255" overrideLabelFont="0" overrideLabelColor="0">
+            <labelFont underline="0" description="Noto Sans,12,-1,5,50,0,0,0,0,0" style="" strikethrough="0" italic="0" bold="0"/>
+          </labelStyle>
+        </attributeEditorField>
+        <attributeEditorField verticalStretch="0" showLabel="1" index="5" name="common_name" horizontalStretch="0">
+          <labelStyle labelColor="0,0,0,255" overrideLabelFont="0" overrideLabelColor="0">
+            <labelFont underline="0" description="Noto Sans,12,-1,5,50,0,0,0,0,0" style="" strikethrough="0" italic="0" bold="0"/>
+          </labelStyle>
+        </attributeEditorField>
+        <attributeEditorField verticalStretch="0" showLabel="1" index="6" name="identification_status" horizontalStretch="0">
+          <labelStyle labelColor="0,0,0,255" overrideLabelFont="0" overrideLabelColor="0">
+            <labelFont underline="0" description="Noto Sans,12,-1,5,50,0,0,0,0,0" style="" strikethrough="0" italic="0" bold="0"/>
+          </labelStyle>
+        </attributeEditorField>
+        <attributeEditorField verticalStretch="0" showLabel="1" index="7" name="identified_by" horizontalStretch="0">
+          <labelStyle labelColor="0,0,0,255" overrideLabelFont="0" overrideLabelColor="0">
+            <labelFont underline="0" description="Noto Sans,12,-1,5,50,0,0,0,0,0" style="" strikethrough="0" italic="0" bold="0"/>
+          </labelStyle>
+        </attributeEditorField>
+        <attributeEditorField verticalStretch="0" showLabel="1" index="8" name="identified_utc" horizontalStretch="0">
+          <labelStyle labelColor="0,0,0,255" overrideLabelFont="0" overrideLabelColor="0">
+            <labelFont underline="0" description="Noto Sans,12,-1,5,50,0,0,0,0,0" style="" strikethrough="0" italic="0" bold="0"/>
+          </labelStyle>
+        </attributeEditorField>
+        <attributeEditorField verticalStretch="0" showLabel="1" index="9" name="identification_basis" horizontalStretch="0">
+          <labelStyle labelColor="0,0,0,255" overrideLabelFont="0" overrideLabelColor="0">
+            <labelFont underline="0" description="Noto Sans,12,-1,5,50,0,0,0,0,0" style="" strikethrough="0" italic="0" bold="0"/>
+          </labelStyle>
+        </attributeEditorField>
+        <attributeEditorField verticalStretch="0" showLabel="1" index="10" name="taxon_reference" horizontalStretch="0">
+          <labelStyle labelColor="0,0,0,255" overrideLabelFont="0" overrideLabelColor="0">
+            <labelFont underline="0" description="Noto Sans,12,-1,5,50,0,0,0,0,0" style="" strikethrough="0" italic="0" bold="0"/>
+          </labelStyle>
+        </attributeEditorField>
+        <attributeEditorField verticalStretch="0" showLabel="1" index="11" name="share_percent" horizontalStretch="0">
+          <labelStyle labelColor="0,0,0,255" overrideLabelFont="0" overrideLabelColor="0">
+            <labelFont underline="0" description="Noto Sans,12,-1,5,50,0,0,0,0,0" style="" strikethrough="0" italic="0" bold="0"/>
+          </labelStyle>
+        </attributeEditorField>
+        <attributeEditorField verticalStretch="0" showLabel="1" index="12" name="tree_count" horizontalStretch="0">
+          <labelStyle labelColor="0,0,0,255" overrideLabelFont="0" overrideLabelColor="0">
+            <labelFont underline="0" description="Noto Sans,12,-1,5,50,0,0,0,0,0" style="" strikethrough="0" italic="0" bold="0"/>
+          </labelStyle>
+        </attributeEditorField>
+        <attributeEditorField verticalStretch="0" showLabel="1" index="13" name="photo" horizontalStretch="0">
+          <labelStyle labelColor="0,0,0,255" overrideLabelFont="0" overrideLabelColor="0">
+            <labelFont underline="0" description="Noto Sans,12,-1,5,50,0,0,0,0,0" style="" strikethrough="0" italic="0" bold="0"/>
+          </labelStyle>
+        </attributeEditorField>
+        <attributeEditorField verticalStretch="0" showLabel="1" index="14" name="notes" horizontalStretch="0">
+          <labelStyle labelColor="0,0,0,255" overrideLabelFont="0" overrideLabelColor="0">
+            <labelFont underline="0" description="Noto Sans,12,-1,5,50,0,0,0,0,0" style="" strikethrough="0" italic="0" bold="0"/>
+          </labelStyle>
+        </attributeEditorField>
+        <attributeEditorContainer collapsed="0" visibilityExpression="" collapsedExpressionEnabled="0" collapsedExpression="" verticalStretch="0" type="GroupBox" visibilityExpressionEnabled="0" showLabel="1" columnCount="1" groupBox="1" name="Artbestimmung" horizontalStretch="0">
+          <labelStyle labelColor="0,0,0,255" overrideLabelFont="0" overrideLabelColor="0">
+            <labelFont underline="0" description="Noto Sans,12,-1,5,50,0,0,0,0,0" style="" strikethrough="0" italic="0" bold="0"/>
+          </labelStyle>
+          <attributeEditorField verticalStretch="0" showLabel="1" index="1" name="taxon_id" horizontalStretch="0">
+            <labelStyle labelColor="0,0,0,255" overrideLabelFont="0" overrideLabelColor="0">
+              <labelFont underline="0" description="Noto Sans,12,-1,5,50,0,0,0,0,0" style="" strikethrough="0" italic="0" bold="0"/>
+            </labelStyle>
+          </attributeEditorField>
+          <attributeEditorField verticalStretch="0" showLabel="1" index="2" name="reference_id" horizontalStretch="0">
+            <labelStyle labelColor="0,0,0,255" overrideLabelFont="0" overrideLabelColor="0">
+              <labelFont underline="0" description="Noto Sans,12,-1,5,50,0,0,0,0,0" style="" strikethrough="0" italic="0" bold="0"/>
+            </labelStyle>
+          </attributeEditorField>
+          <attributeEditorField verticalStretch="0" showLabel="1" index="3" name="taxon_rank" horizontalStretch="0">
+            <labelStyle labelColor="0,0,0,255" overrideLabelFont="0" overrideLabelColor="0">
+              <labelFont underline="0" description="Noto Sans,12,-1,5,50,0,0,0,0,0" style="" strikethrough="0" italic="0" bold="0"/>
+            </labelStyle>
+          </attributeEditorField>
+          <attributeEditorField verticalStretch="0" showLabel="1" index="4" name="scientific_name" horizontalStretch="0">
+            <labelStyle labelColor="0,0,0,255" overrideLabelFont="0" overrideLabelColor="0">
+              <labelFont underline="0" description="Noto Sans,12,-1,5,50,0,0,0,0,0" style="" strikethrough="0" italic="0" bold="0"/>
+            </labelStyle>
+          </attributeEditorField>
+          <attributeEditorField verticalStretch="0" showLabel="1" index="5" name="common_name" horizontalStretch="0">
+            <labelStyle labelColor="0,0,0,255" overrideLabelFont="0" overrideLabelColor="0">
+              <labelFont underline="0" description="Noto Sans,12,-1,5,50,0,0,0,0,0" style="" strikethrough="0" italic="0" bold="0"/>
+            </labelStyle>
+          </attributeEditorField>
+        </attributeEditorContainer>
+        <attributeEditorContainer collapsed="0" visibilityExpression="" collapsedExpressionEnabled="0" collapsedExpression="" verticalStretch="0" type="GroupBox" visibilityExpressionEnabled="0" showLabel="1" columnCount="1" groupBox="1" name="Nachweis" horizontalStretch="0">
+          <labelStyle labelColor="0,0,0,255" overrideLabelFont="0" overrideLabelColor="0">
+            <labelFont underline="0" description="Noto Sans,12,-1,5,50,0,0,0,0,0" style="" strikethrough="0" italic="0" bold="0"/>
+          </labelStyle>
+          <attributeEditorField verticalStretch="0" showLabel="1" index="6" name="identification_status" horizontalStretch="0">
+            <labelStyle labelColor="0,0,0,255" overrideLabelFont="0" overrideLabelColor="0">
+              <labelFont underline="0" description="Noto Sans,12,-1,5,50,0,0,0,0,0" style="" strikethrough="0" italic="0" bold="0"/>
+            </labelStyle>
+          </attributeEditorField>
+          <attributeEditorField verticalStretch="0" showLabel="1" index="7" name="identified_by" horizontalStretch="0">
+            <labelStyle labelColor="0,0,0,255" overrideLabelFont="0" overrideLabelColor="0">
+              <labelFont underline="0" description="Noto Sans,12,-1,5,50,0,0,0,0,0" style="" strikethrough="0" italic="0" bold="0"/>
+            </labelStyle>
+          </attributeEditorField>
+          <attributeEditorField verticalStretch="0" showLabel="1" index="8" name="identified_utc" horizontalStretch="0">
+            <labelStyle labelColor="0,0,0,255" overrideLabelFont="0" overrideLabelColor="0">
+              <labelFont underline="0" description="Noto Sans,12,-1,5,50,0,0,0,0,0" style="" strikethrough="0" italic="0" bold="0"/>
+            </labelStyle>
+          </attributeEditorField>
+          <attributeEditorField verticalStretch="0" showLabel="1" index="9" name="identification_basis" horizontalStretch="0">
+            <labelStyle labelColor="0,0,0,255" overrideLabelFont="0" overrideLabelColor="0">
+              <labelFont underline="0" description="Noto Sans,12,-1,5,50,0,0,0,0,0" style="" strikethrough="0" italic="0" bold="0"/>
+            </labelStyle>
+          </attributeEditorField>
+          <attributeEditorField verticalStretch="0" showLabel="1" index="10" name="taxon_reference" horizontalStretch="0">
+            <labelStyle labelColor="0,0,0,255" overrideLabelFont="0" overrideLabelColor="0">
+              <labelFont underline="0" description="Noto Sans,12,-1,5,50,0,0,0,0,0" style="" strikethrough="0" italic="0" bold="0"/>
+            </labelStyle>
+          </attributeEditorField>
+          <attributeEditorField verticalStretch="0" showLabel="1" index="13" name="photo" horizontalStretch="0">
+            <labelStyle labelColor="0,0,0,255" overrideLabelFont="0" overrideLabelColor="0">
+              <labelFont underline="0" description="Noto Sans,12,-1,5,50,0,0,0,0,0" style="" strikethrough="0" italic="0" bold="0"/>
+            </labelStyle>
+          </attributeEditorField>
+          <attributeEditorField verticalStretch="0" showLabel="1" index="14" name="notes" horizontalStretch="0">
+            <labelStyle labelColor="0,0,0,255" overrideLabelFont="0" overrideLabelColor="0">
+              <labelFont underline="0" description="Noto Sans,12,-1,5,50,0,0,0,0,0" style="" strikethrough="0" italic="0" bold="0"/>
+            </labelStyle>
+          </attributeEditorField>
+        </attributeEditorContainer>
+        <attributeEditorContainer collapsed="0" visibilityExpression="" collapsedExpressionEnabled="0" collapsedExpression="" verticalStretch="0" type="GroupBox" visibilityExpressionEnabled="0" showLabel="1" columnCount="1" groupBox="1" name="Anteil" horizontalStretch="0">
+          <labelStyle labelColor="0,0,0,255" overrideLabelFont="0" overrideLabelColor="0">
+            <labelFont underline="0" description="Noto Sans,12,-1,5,50,0,0,0,0,0" style="" strikethrough="0" italic="0" bold="0"/>
+          </labelStyle>
+          <attributeEditorField verticalStretch="0" showLabel="1" index="11" name="share_percent" horizontalStretch="0">
+            <labelStyle labelColor="0,0,0,255" overrideLabelFont="0" overrideLabelColor="0">
+              <labelFont underline="0" description="Noto Sans,12,-1,5,50,0,0,0,0,0" style="" strikethrough="0" italic="0" bold="0"/>
+            </labelStyle>
+          </attributeEditorField>
+          <attributeEditorField verticalStretch="0" showLabel="1" index="12" name="tree_count" horizontalStretch="0">
+            <labelStyle labelColor="0,0,0,255" overrideLabelFont="0" overrideLabelColor="0">
+              <labelFont underline="0" description="Noto Sans,12,-1,5,50,0,0,0,0,0" style="" strikethrough="0" italic="0" bold="0"/>
+            </labelStyle>
+          </attributeEditorField>
+        </attributeEditorContainer>
+      </attributeEditorForm>
+      <editable/>
+      <labelOnTop/>
+      <reuseLastValue/>
+      <dataDefinedFieldProperties/>
+      <widgets/>
+      <previewExpression>coalesce("scientific_name",'Unbestimmt') || ' · ' || "identification_status"</previewExpression>
+      <mapTip enabled="1"></mapTip>
+    </maplayer>
+    <maplayer autoRefreshTime="0" hasScaleBasedVisibilityFlag="0" geometry="Polygon" styleCategories="AllStyleCategories" maxScale="0" refreshOnNotifyEnabled="0" wkbType="Polygon" legendPlaceholderImage="" simplifyMaxScale="1" readOnly="0" labelsEnabled="0" autoRefreshMode="Disabled" simplifyDrawingTol="1" simplifyDrawingHints="1" refreshOnNotifyMessage="" type="vector" simplifyLocal="1" simplifyAlgorithm="0" symbologyReferenceScale="-1" minScale="100000000">
+      <id>Baumkronen_und_Bestandsfl_chen_48a13fda_e2ba_4db3_b9e5_847a82cfc0e1</id>
+      <datasource>./baumarten.gpkg|layername=baumflaechen</datasource>
+      <keywordList>
+        <value></value>
+      </keywordList>
+      <layername>Baumkronen und Bestandsflächen</layername>
+      <srs>
+        <spatialrefsys nativeFormat="Wkt">
+          <wkt>GEOGCRS["WGS 84",ENSEMBLE["World Geodetic System 1984 ensemble",MEMBER["World Geodetic System 1984 (Transit)"],MEMBER["World Geodetic System 1984 (G730)"],MEMBER["World Geodetic System 1984 (G873)"],MEMBER["World Geodetic System 1984 (G1150)"],MEMBER["World Geodetic System 1984 (G1674)"],MEMBER["World Geodetic System 1984 (G1762)"],MEMBER["World Geodetic System 1984 (G2139)"],ELLIPSOID["WGS 84",6378137,298.257223563,LENGTHUNIT["metre",1]],ENSEMBLEACCURACY[2.0]],PRIMEM["Greenwich",0,ANGLEUNIT["degree",0.0174532925199433]],CS[ellipsoidal,2],AXIS["geodetic latitude (Lat)",north,ORDER[1],ANGLEUNIT["degree",0.0174532925199433]],AXIS["geodetic longitude (Lon)",east,ORDER[2],ANGLEUNIT["degree",0.0174532925199433]],USAGE[SCOPE["Horizontal component of 3D system."],AREA["World."],BBOX[-90,-180,90,180]],ID["EPSG",4326]]</wkt>
+          <proj4>+proj=longlat +datum=WGS84 +no_defs</proj4>
+          <srsid>3452</srsid>
+          <srid>4326</srid>
+          <authid>EPSG:4326</authid>
+          <description>WGS 84</description>
+          <projectionacronym>longlat</projectionacronym>
+          <ellipsoidacronym>EPSG:7030</ellipsoidacronym>
+          <geographicflag>true</geographicflag>
+        </spatialrefsys>
+      </srs>
+      <resourceMetadata>
+        <identifier></identifier>
+        <parentidentifier></parentidentifier>
+        <language></language>
+        <type>dataset</type>
+        <title></title>
+        <abstract></abstract>
+        <links/>
+        <dates/>
+        <fees></fees>
+        <encoding></encoding>
+        <crs>
+          <spatialrefsys nativeFormat="Wkt">
+            <wkt>GEOGCRS["WGS 84",ENSEMBLE["World Geodetic System 1984 ensemble",MEMBER["World Geodetic System 1984 (Transit)"],MEMBER["World Geodetic System 1984 (G730)"],MEMBER["World Geodetic System 1984 (G873)"],MEMBER["World Geodetic System 1984 (G1150)"],MEMBER["World Geodetic System 1984 (G1674)"],MEMBER["World Geodetic System 1984 (G1762)"],MEMBER["World Geodetic System 1984 (G2139)"],ELLIPSOID["WGS 84",6378137,298.257223563,LENGTHUNIT["metre",1]],ENSEMBLEACCURACY[2.0]],PRIMEM["Greenwich",0,ANGLEUNIT["degree",0.0174532925199433]],CS[ellipsoidal,2],AXIS["geodetic latitude (Lat)",north,ORDER[1],ANGLEUNIT["degree",0.0174532925199433]],AXIS["geodetic longitude (Lon)",east,ORDER[2],ANGLEUNIT["degree",0.0174532925199433]],USAGE[SCOPE["Horizontal component of 3D system."],AREA["World."],BBOX[-90,-180,90,180]],ID["EPSG",4326]]</wkt>
+            <proj4>+proj=longlat +datum=WGS84 +no_defs</proj4>
+            <srsid>3452</srsid>
+            <srid>4326</srid>
+            <authid>EPSG:4326</authid>
+            <description>WGS 84</description>
+            <projectionacronym>longlat</projectionacronym>
+            <ellipsoidacronym>EPSG:7030</ellipsoidacronym>
+            <geographicflag>true</geographicflag>
+          </spatialrefsys>
+        </crs>
+        <extent/>
+      </resourceMetadata>
+      <provider encoding="UTF-8">ogr</provider>
+      <vectorjoins/>
+      <layerDependencies/>
+      <dataDependencies/>
+      <expressionfields/>
+      <map-layer-style-manager current="default">
+        <map-layer-style name="default"/>
+      </map-layer-style-manager>
+      <auxiliaryLayer/>
+      <metadataUrls/>
+      <flags>
+        <Identifiable>1</Identifiable>
+        <Removable>1</Removable>
+        <Searchable>1</Searchable>
+        <Private>0</Private>
+      </flags>
+      <temporal startField="" fixedDuration="0" mode="0" enabled="0" limitMode="0" accumulate="0" durationField="" endField="" endExpression="" durationUnit="min" startExpression="">
+        <fixedRange>
+          <start></start>
+          <end></end>
+        </fixedRange>
+      </temporal>
+      <elevation binding="Centroid" showMarkerSymbolInSurfacePlots="0" clamping="Terrain" type="IndividualFeatures" zoffset="0" extrusionEnabled="0" extrusion="0" respectLayerSymbol="1" symbology="Line" zscale="1">
+        <data-defined-properties>
+          <Option type="Map">
+            <Option type="QString" name="name" value=""/>
+            <Option name="properties"/>
+            <Option type="QString" name="type" value="collection"/>
+          </Option>
+        </data-defined-properties>
+        <profileLineSymbol>
+          <symbol alpha="1" type="line" clip_to_extent="1" frame_rate="10" name="" is_animated="0" force_rhr="0">
+            <data_defined_properties>
+              <Option type="Map">
+                <Option type="QString" name="name" value=""/>
+                <Option name="properties"/>
+                <Option type="QString" name="type" value="collection"/>
+              </Option>
+            </data_defined_properties>
+            <layer locked="0" enabled="1" pass="0" id="{03ee693d-af66-4113-85a7-d836107e0867}" class="SimpleLine">
+              <Option type="Map">
+                <Option type="QString" name="align_dash_pattern" value="0"/>
+                <Option type="QString" name="capstyle" value="square"/>
+                <Option type="QString" name="customdash" value="5;2"/>
+                <Option type="QString" name="customdash_map_unit_scale" value="3x:0,0,0,0,0,0"/>
+                <Option type="QString" name="customdash_unit" value="MM"/>
+                <Option type="QString" name="dash_pattern_offset" value="0"/>
+                <Option type="QString" name="dash_pattern_offset_map_unit_scale" value="3x:0,0,0,0,0,0"/>
+                <Option type="QString" name="dash_pattern_offset_unit" value="MM"/>
+                <Option type="QString" name="draw_inside_polygon" value="0"/>
+                <Option type="QString" name="joinstyle" value="bevel"/>
+                <Option type="QString" name="line_color" value="255,158,23,255"/>
+                <Option type="QString" name="line_style" value="solid"/>
+                <Option type="QString" name="line_width" value="0.6"/>
+                <Option type="QString" name="line_width_unit" value="MM"/>
+                <Option type="QString" name="offset" value="0"/>
+                <Option type="QString" name="offset_map_unit_scale" value="3x:0,0,0,0,0,0"/>
+                <Option type="QString" name="offset_unit" value="MM"/>
+                <Option type="QString" name="ring_filter" value="0"/>
+                <Option type="QString" name="trim_distance_end" value="0"/>
+                <Option type="QString" name="trim_distance_end_map_unit_scale" value="3x:0,0,0,0,0,0"/>
+                <Option type="QString" name="trim_distance_end_unit" value="MM"/>
+                <Option type="QString" name="trim_distance_start" value="0"/>
+                <Option type="QString" name="trim_distance_start_map_unit_scale" value="3x:0,0,0,0,0,0"/>
+                <Option type="QString" name="trim_distance_start_unit" value="MM"/>
+                <Option type="QString" name="tweak_dash_pattern_on_corners" value="0"/>
+                <Option type="QString" name="use_custom_dash" value="0"/>
+                <Option type="QString" name="width_map_unit_scale" value="3x:0,0,0,0,0,0"/>
+              </Option>
+              <data_defined_properties>
+                <Option type="Map">
+                  <Option type="QString" name="name" value=""/>
+                  <Option name="properties"/>
+                  <Option type="QString" name="type" value="collection"/>
+                </Option>
+              </data_defined_properties>
+            </layer>
+          </symbol>
+        </profileLineSymbol>
+        <profileFillSymbol>
+          <symbol alpha="1" type="fill" clip_to_extent="1" frame_rate="10" name="" is_animated="0" force_rhr="0">
+            <data_defined_properties>
+              <Option type="Map">
+                <Option type="QString" name="name" value=""/>
+                <Option name="properties"/>
+                <Option type="QString" name="type" value="collection"/>
+              </Option>
+            </data_defined_properties>
+            <layer locked="0" enabled="1" pass="0" id="{6f032ca8-0101-48ce-9061-2d732e76b8d0}" class="SimpleFill">
+              <Option type="Map">
+                <Option type="QString" name="border_width_map_unit_scale" value="3x:0,0,0,0,0,0"/>
+                <Option type="QString" name="color" value="255,158,23,255"/>
+                <Option type="QString" name="joinstyle" value="bevel"/>
+                <Option type="QString" name="offset" value="0,0"/>
+                <Option type="QString" name="offset_map_unit_scale" value="3x:0,0,0,0,0,0"/>
+                <Option type="QString" name="offset_unit" value="MM"/>
+                <Option type="QString" name="outline_color" value="182,113,16,255"/>
+                <Option type="QString" name="outline_style" value="solid"/>
+                <Option type="QString" name="outline_width" value="0.2"/>
+                <Option type="QString" name="outline_width_unit" value="MM"/>
+                <Option type="QString" name="style" value="solid"/>
+              </Option>
+              <data_defined_properties>
+                <Option type="Map">
+                  <Option type="QString" name="name" value=""/>
+                  <Option name="properties"/>
+                  <Option type="QString" name="type" value="collection"/>
+                </Option>
+              </data_defined_properties>
+            </layer>
+          </symbol>
+        </profileFillSymbol>
+        <profileMarkerSymbol>
+          <symbol alpha="1" type="marker" clip_to_extent="1" frame_rate="10" name="" is_animated="0" force_rhr="0">
+            <data_defined_properties>
+              <Option type="Map">
+                <Option type="QString" name="name" value=""/>
+                <Option name="properties"/>
+                <Option type="QString" name="type" value="collection"/>
+              </Option>
+            </data_defined_properties>
+            <layer locked="0" enabled="1" pass="0" id="{56cb2fa5-c579-44a0-917a-204f17fa3a4e}" class="SimpleMarker">
+              <Option type="Map">
+                <Option type="QString" name="angle" value="0"/>
+                <Option type="QString" name="cap_style" value="square"/>
+                <Option type="QString" name="color" value="255,158,23,255"/>
+                <Option type="QString" name="horizontal_anchor_point" value="1"/>
+                <Option type="QString" name="joinstyle" value="bevel"/>
+                <Option type="QString" name="name" value="diamond"/>
+                <Option type="QString" name="offset" value="0,0"/>
+                <Option type="QString" name="offset_map_unit_scale" value="3x:0,0,0,0,0,0"/>
+                <Option type="QString" name="offset_unit" value="MM"/>
+                <Option type="QString" name="outline_color" value="182,113,16,255"/>
+                <Option type="QString" name="outline_style" value="solid"/>
+                <Option type="QString" name="outline_width" value="0.2"/>
+                <Option type="QString" name="outline_width_map_unit_scale" value="3x:0,0,0,0,0,0"/>
+                <Option type="QString" name="outline_width_unit" value="MM"/>
+                <Option type="QString" name="scale_method" value="diameter"/>
+                <Option type="QString" name="size" value="3"/>
+                <Option type="QString" name="size_map_unit_scale" value="3x:0,0,0,0,0,0"/>
+                <Option type="QString" name="size_unit" value="MM"/>
+                <Option type="QString" name="vertical_anchor_point" value="1"/>
+              </Option>
+              <data_defined_properties>
+                <Option type="Map">
+                  <Option type="QString" name="name" value=""/>
+                  <Option name="properties"/>
+                  <Option type="QString" name="type" value="collection"/>
+                </Option>
+              </data_defined_properties>
+            </layer>
+          </symbol>
+        </profileMarkerSymbol>
+      </elevation>
+      <renderer-v2 symbollevels="0" type="singleSymbol" forceraster="0" referencescale="-1" enableorderby="0">
+        <symbols>
+          <symbol alpha="1" type="fill" clip_to_extent="1" frame_rate="10" name="0" is_animated="0" force_rhr="0">
+            <data_defined_properties>
+              <Option type="Map">
+                <Option type="QString" name="name" value=""/>
+                <Option name="properties"/>
+                <Option type="QString" name="type" value="collection"/>
+              </Option>
+            </data_defined_properties>
+            <layer locked="0" enabled="1" pass="0" id="{5dfcacb7-3bc0-4a40-b5a9-20f160dfadbf}" class="SimpleFill">
+              <Option type="Map">
+                <Option type="QString" name="border_width_map_unit_scale" value="3x:0,0,0,0,0,0"/>
+                <Option type="QString" name="color" value="24,122,82,60"/>
+                <Option type="QString" name="joinstyle" value="bevel"/>
+                <Option type="QString" name="offset" value="0,0"/>
+                <Option type="QString" name="offset_map_unit_scale" value="3x:0,0,0,0,0,0"/>
+                <Option type="QString" name="offset_unit" value="MM"/>
+                <Option type="QString" name="outline_color" value="18,86,60,255"/>
+                <Option type="QString" name="outline_style" value="solid"/>
+                <Option type="QString" name="outline_width" value="0.5"/>
+                <Option type="QString" name="outline_width_unit" value="MM"/>
+                <Option type="QString" name="style" value="solid"/>
+              </Option>
+              <data_defined_properties>
+                <Option type="Map">
+                  <Option type="QString" name="name" value=""/>
+                  <Option name="properties"/>
+                  <Option type="QString" name="type" value="collection"/>
+                </Option>
+              </data_defined_properties>
+            </layer>
+          </symbol>
+        </symbols>
+        <rotation/>
+        <sizescale/>
+      </renderer-v2>
+      <selection mode="Default">
+        <selectionColor invalid="1"/>
+      </selection>
+      <customproperties>
+        <Option/>
+      </customproperties>
+      <blendMode>0</blendMode>
+      <featureBlendMode>0</featureBlendMode>
+      <layerOpacity>1</layerOpacity>
+      <geometryOptions removeDuplicateNodes="0" geometryPrecision="0">
+        <activeChecks type="StringList">
+          <Option type="QString" value=""/>
+        </activeChecks>
+        <checkConfiguration/>
+      </geometryOptions>
+      <legend type="default-vector" showLabelLegend="0"/>
+      <referencedLayers/>
+      <fieldConfiguration>
+        <field configurationFlags="NoFlag" name="fid">
+          <editWidget type="Hidden">
+            <config>
+              <Option/>
+            </config>
+          </editWidget>
+        </field>
+        <field configurationFlags="NoFlag" name="reference_id">
+          <editWidget type="TextEdit">
+            <config>
+              <Option type="Map">
+                <Option type="bool" name="IsMultiline" value="false"/>
+              </Option>
+            </config>
+          </editWidget>
+        </field>
+        <field configurationFlags="NoFlag" name="unit_id">
+          <editWidget type="TextEdit">
+            <config>
+              <Option type="Map">
+                <Option type="bool" name="IsMultiline" value="false"/>
+              </Option>
+            </config>
+          </editWidget>
+        </field>
+        <field configurationFlags="NoFlag" name="kind">
+          <editWidget type="ValueMap">
+            <config>
+              <Option type="Map">
+                <Option type="List" name="map">
+                  <Option type="Map">
+                    <Option type="QString" name="Einzelbaum / Baumkrone" value="baumkrone"/>
+                  </Option>
+                  <Option type="Map">
+                    <Option type="QString" name="Bestandsfläche" value="bestand"/>
+                  </Option>
+                </Option>
+              </Option>
+            </config>
+          </editWidget>
+        </field>
+        <field configurationFlags="NoFlag" name="role">
+          <editWidget type="ValueMap">
+            <config>
+              <Option type="Map">
+                <Option type="List" name="map">
+                  <Option type="Map">
+                    <Option type="QString" name="Noch nicht zugeteilt" value="offen"/>
+                  </Option>
+                  <Option type="Map">
+                    <Option type="QString" name="Entwicklung / Training" value="entwicklung"/>
+                  </Option>
+                  <Option type="Map">
+                    <Option type="QString" name="Unabhängige Prüfung" value="pruefung"/>
+                  </Option>
+                </Option>
+              </Option>
+            </config>
+          </editWidget>
+        </field>
+        <field configurationFlags="NoFlag" name="block_id">
+          <editWidget type="TextEdit">
+            <config>
+              <Option type="Map">
+                <Option type="bool" name="IsMultiline" value="false"/>
+              </Option>
+            </config>
+          </editWidget>
+        </field>
+        <field configurationFlags="NoFlag" name="observed_utc">
+          <editWidget type="TextEdit">
+            <config>
+              <Option type="Map">
+                <Option type="bool" name="IsMultiline" value="false"/>
+              </Option>
+            </config>
+          </editWidget>
+        </field>
+        <field configurationFlags="NoFlag" name="observer">
+          <editWidget type="TextEdit">
+            <config>
+              <Option type="Map">
+                <Option type="bool" name="IsMultiline" value="false"/>
+              </Option>
+            </config>
+          </editWidget>
+        </field>
+        <field configurationFlags="NoFlag" name="ground_verified">
+          <editWidget type="ValueMap">
+            <config>
+              <Option type="Map">
+                <Option type="List" name="map">
+                  <Option type="Map">
+                    <Option type="QString" name="Ja, im Feld geprüft" value="ja"/>
+                  </Option>
+                  <Option type="Map">
+                    <Option type="QString" name="Nur aus Fernerkundung / Karte" value="nein"/>
+                  </Option>
+                  <Option type="Map">
+                    <Option type="QString" name="Noch ungeklärt" value="unklar"/>
+                  </Option>
+                </Option>
+              </Option>
+            </config>
+          </editWidget>
+        </field>
+        <field configurationFlags="NoFlag" name="geometry_basis">
+          <editWidget type="ValueMap">
+            <config>
+              <Option type="Map">
+                <Option type="List" name="map">
+                  <Option type="Map">
+                    <Option type="QString" name="Orthofoto plus Feldprüfung" value="orthofoto_feld"/>
+                  </Option>
+                  <Option type="Map">
+                    <Option type="QString" name="TLS/ALS plus Feldprüfung" value="tls_feld"/>
+                  </Option>
+                  <Option type="Map">
+                    <Option type="QString" name="GNSS / Feldkartierung" value="gnss"/>
+                  </Option>
+                  <Option type="Map">
+                    <Option type="QString" name="Kartierung aus vorhandener Karte" value="karte"/>
+                  </Option>
+                  <Option type="Map">
+                    <Option type="QString" name="Fernerkundung ohne Feldprüfung" value="fernerkundung"/>
+                  </Option>
+                </Option>
+              </Option>
+            </config>
+          </editWidget>
+        </field>
+        <field configurationFlags="NoFlag" name="geometry_source">
+          <editWidget type="TextEdit">
+            <config>
+              <Option type="Map">
+                <Option type="bool" name="IsMultiline" value="false"/>
+              </Option>
+            </config>
+          </editWidget>
+        </field>
+        <field configurationFlags="NoFlag" name="position_uncertainty_m">
+          <editWidget type="TextEdit">
+            <config>
+              <Option type="Map">
+                <Option type="bool" name="IsMultiline" value="false"/>
+              </Option>
+            </config>
+          </editWidget>
+        </field>
+        <field configurationFlags="NoFlag" name="boundary_uncertainty_m">
+          <editWidget type="TextEdit">
+            <config>
+              <Option type="Map">
+                <Option type="bool" name="IsMultiline" value="false"/>
+              </Option>
+            </config>
+          </editWidget>
+        </field>
+        <field configurationFlags="NoFlag" name="phenology">
+          <editWidget type="TextEdit">
+            <config>
+              <Option type="Map">
+                <Option type="bool" name="IsMultiline" value="false"/>
+              </Option>
+            </config>
+          </editWidget>
+        </field>
+        <field configurationFlags="NoFlag" name="composition_complete">
+          <editWidget type="ValueMap">
+            <config>
+              <Option type="Map">
+                <Option type="List" name="map">
+                  <Option type="Map">
+                    <Option type="QString" name="Nein / Teilaufnahme" value="nein"/>
+                  </Option>
+                  <Option type="Map">
+                    <Option type="QString" name="Ja, Anteile zusammen 100 %" value="ja"/>
+                  </Option>
+                  <Option type="Map">
+                    <Option type="QString" name="Noch ungeklärt" value="unklar"/>
+                  </Option>
+                </Option>
+              </Option>
+            </config>
+          </editWidget>
+        </field>
+        <field configurationFlags="NoFlag" name="photo">
+          <editWidget type="ExternalResource">
+            <config>
+              <Option type="Map">
+                <Option type="int" name="DocumentViewer" value="1"/>
+                <Option type="int" name="RelativeStorage" value="1"/>
+                <Option type="int" name="StorageMode" value="0"/>
+              </Option>
+            </config>
+          </editWidget>
+        </field>
+        <field configurationFlags="NoFlag" name="notes">
+          <editWidget type="TextEdit">
+            <config>
+              <Option type="Map">
+                <Option type="bool" name="IsMultiline" value="true"/>
+              </Option>
+            </config>
+          </editWidget>
+        </field>
+      </fieldConfiguration>
+      <aliases>
+        <alias field="fid" index="0" name=""/>
+        <alias field="reference_id" index="1" name="Aufnahme-ID"/>
+        <alias field="unit_id" index="2" name="Dauerhafte Baum-/Flächen-ID"/>
+        <alias field="kind" index="3" name="Polygon beschreibt"/>
+        <alias field="role" index="4" name="Referenzrolle"/>
+        <alias field="block_id" index="5" name="Räumlicher Block"/>
+        <alias field="observed_utc" index="6" name="Beobachtungszeit"/>
+        <alias field="observer" index="7" name="Aufgenommen durch"/>
+        <alias field="ground_verified" index="8" name="Vor Ort überprüft"/>
+        <alias field="geometry_basis" index="9" name="Abgrenzungsverfahren"/>
+        <alias field="geometry_source" index="10" name="Karten-/Bild-/Protokollquelle"/>
+        <alias field="position_uncertainty_m" index="11" name="Lageunsicherheit (m)"/>
+        <alias field="boundary_uncertainty_m" index="12" name="Abgrenzungsunsicherheit (m)"/>
+        <alias field="phenology" index="13" name="Belaubung / Phänologie"/>
+        <alias field="composition_complete" index="14" name="Artenanteile vollständig erfasst"/>
+        <alias field="photo" index="15" name="Übersichts-/Kronenfoto"/>
+        <alias field="notes" index="16" name="Beobachtung und Abgrenzungshinweise"/>
+      </aliases>
+      <splitPolicies>
+        <policy field="fid" policy="Duplicate"/>
+        <policy field="reference_id" policy="Duplicate"/>
+        <policy field="unit_id" policy="Duplicate"/>
+        <policy field="kind" policy="Duplicate"/>
+        <policy field="role" policy="Duplicate"/>
+        <policy field="block_id" policy="Duplicate"/>
+        <policy field="observed_utc" policy="Duplicate"/>
+        <policy field="observer" policy="Duplicate"/>
+        <policy field="ground_verified" policy="Duplicate"/>
+        <policy field="geometry_basis" policy="Duplicate"/>
+        <policy field="geometry_source" policy="Duplicate"/>
+        <policy field="position_uncertainty_m" policy="Duplicate"/>
+        <policy field="boundary_uncertainty_m" policy="Duplicate"/>
+        <policy field="phenology" policy="Duplicate"/>
+        <policy field="composition_complete" policy="Duplicate"/>
+        <policy field="photo" policy="Duplicate"/>
+        <policy field="notes" policy="Duplicate"/>
+      </splitPolicies>
+      <defaults>
+        <default field="fid" expression="" applyOnUpdate="0"/>
+        <default field="reference_id" expression="uuid('WithoutBraces')" applyOnUpdate="0"/>
+        <default field="unit_id" expression="" applyOnUpdate="0"/>
+        <default field="kind" expression="" applyOnUpdate="0"/>
+        <default field="role" expression="'offen'" applyOnUpdate="0"/>
+        <default field="block_id" expression="" applyOnUpdate="0"/>
+        <default field="observed_utc" expression="" applyOnUpdate="0"/>
+        <default field="observer" expression="" applyOnUpdate="0"/>
+        <default field="ground_verified" expression="" applyOnUpdate="0"/>
+        <default field="geometry_basis" expression="" applyOnUpdate="0"/>
+        <default field="geometry_source" expression="" applyOnUpdate="0"/>
+        <default field="position_uncertainty_m" expression="" applyOnUpdate="0"/>
+        <default field="boundary_uncertainty_m" expression="" applyOnUpdate="0"/>
+        <default field="phenology" expression="" applyOnUpdate="0"/>
+        <default field="composition_complete" expression="'unklar'" applyOnUpdate="0"/>
+        <default field="photo" expression="" applyOnUpdate="0"/>
+        <default field="notes" expression="" applyOnUpdate="0"/>
+      </defaults>
+      <constraints>
+        <constraint unique_strength="1" constraints="3" field="fid" notnull_strength="1" exp_strength="0"/>
+        <constraint unique_strength="1" constraints="7" field="reference_id" notnull_strength="1" exp_strength="1"/>
+        <constraint unique_strength="0" constraints="5" field="unit_id" notnull_strength="1" exp_strength="1"/>
+        <constraint unique_strength="0" constraints="5" field="kind" notnull_strength="1" exp_strength="1"/>
+        <constraint unique_strength="0" constraints="5" field="role" notnull_strength="1" exp_strength="1"/>
+        <constraint unique_strength="0" constraints="0" field="block_id" notnull_strength="0" exp_strength="0"/>
+        <constraint unique_strength="0" constraints="5" field="observed_utc" notnull_strength="1" exp_strength="1"/>
+        <constraint unique_strength="0" constraints="5" field="observer" notnull_strength="1" exp_strength="1"/>
+        <constraint unique_strength="0" constraints="5" field="ground_verified" notnull_strength="1" exp_strength="1"/>
+        <constraint unique_strength="0" constraints="5" field="geometry_basis" notnull_strength="1" exp_strength="1"/>
+        <constraint unique_strength="0" constraints="5" field="geometry_source" notnull_strength="1" exp_strength="1"/>
+        <constraint unique_strength="0" constraints="4" field="position_uncertainty_m" notnull_strength="0" exp_strength="1"/>
+        <constraint unique_strength="0" constraints="4" field="boundary_uncertainty_m" notnull_strength="0" exp_strength="1"/>
+        <constraint unique_strength="0" constraints="0" field="phenology" notnull_strength="0" exp_strength="0"/>
+        <constraint unique_strength="0" constraints="5" field="composition_complete" notnull_strength="1" exp_strength="1"/>
+        <constraint unique_strength="0" constraints="0" field="photo" notnull_strength="0" exp_strength="0"/>
+        <constraint unique_strength="0" constraints="0" field="notes" notnull_strength="0" exp_strength="0"/>
+      </constraints>
+      <constraintExpressions>
+        <constraint desc="" exp="" field="fid"/>
+        <constraint desc="Eindeutig für diese Polygonaufnahme. Bei einer erneuten Aufnahme neue ID vergeben." exp="(length(trim(to_string(&quot;reference_id&quot;))) > 0)" field="reference_id"/>
+        <constraint desc="Verbindet wiederholte Beobachtungen derselben Krone oder Bestandsfläche." exp="(length(trim(to_string(&quot;unit_id&quot;))) > 0)" field="unit_id"/>
+        <constraint desc="Polygon beschreibt" exp="(length(trim(to_string(&quot;kind&quot;))) > 0) AND (&quot;kind&quot; IN ('baumkrone','bestand'))" field="kind"/>
+        <constraint desc="Referenzrolle" exp="(length(trim(to_string(&quot;role&quot;))) > 0) AND (&quot;role&quot; IN ('offen','entwicklung','pruefung')) AND (&quot;role&quot; = 'offen' OR length(trim(&quot;block_id&quot;)) > 0)" field="role"/>
+        <constraint desc="" exp="" field="block_id"/>
+        <constraint desc="ISO 8601 mit Sekunden und Zeitzone, z. B. JJJJ-MM-TTThh:mm:ssZ." exp="(length(trim(to_string(&quot;observed_utc&quot;))) > 0) AND (regexp_match(&quot;observed_utc&quot;, '^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(Z|[+-]\\d{2}:\\d{2})$') AND to_datetime(&quot;observed_utc&quot;) IS NOT NULL)" field="observed_utc"/>
+        <constraint desc="Aufgenommen durch" exp="(length(trim(to_string(&quot;observer&quot;))) > 0)" field="observer"/>
+        <constraint desc="Vor Ort überprüft" exp="(length(trim(to_string(&quot;ground_verified&quot;))) > 0) AND (&quot;ground_verified&quot; IN ('ja','nein','unklar'))" field="ground_verified"/>
+        <constraint desc="Abgrenzungsverfahren" exp="(length(trim(to_string(&quot;geometry_basis&quot;))) > 0) AND (&quot;geometry_basis&quot; IN ('orthofoto_feld','tls_feld','gnss','karte','fernerkundung'))" field="geometry_basis"/>
+        <constraint desc="Datei, Aufnahmestand und/oder Feldprotokoll nennen. Ein Stamm-GNSS-Punkt belegt keinen Kronenrand." exp="(length(trim(to_string(&quot;geometry_source&quot;))) > 0)" field="geometry_source"/>
+        <constraint desc="Lageunsicherheit (m)" exp="&quot;position_uncertainty_m&quot; IS NULL OR trim(to_string(&quot;position_uncertainty_m&quot;)) = '' OR ((&quot;position_uncertainty_m&quot; >= 0))" field="position_uncertainty_m"/>
+        <constraint desc="Abgrenzungsunsicherheit (m)" exp="&quot;boundary_uncertainty_m&quot; IS NULL OR trim(to_string(&quot;boundary_uncertainty_m&quot;)) = '' OR ((&quot;boundary_uncertainty_m&quot; >= 0))" field="boundary_uncertainty_m"/>
+        <constraint desc="" exp="" field="phenology"/>
+        <constraint desc="Artenanteile vollständig erfasst" exp="(length(trim(to_string(&quot;composition_complete&quot;))) > 0) AND (&quot;composition_complete&quot; IN ('nein','ja','unklar'))" field="composition_complete"/>
+        <constraint desc="" exp="" field="photo"/>
+        <constraint desc="" exp="" field="notes"/>
+      </constraintExpressions>
+      <expressionfields/>
+      <attributeactions/>
+      <attributetableconfig sortOrder="0" sortExpression="" actionWidgetStyle="dropDown">
+        <columns/>
+      </attributetableconfig>
+      <conditionalstyles>
+        <rowstyles/>
+        <fieldstyles/>
+      </conditionalstyles>
+      <storedexpressions/>
+      <editform tolerant="1"></editform>
+      <editforminit/>
+      <editforminitcodesource>0</editforminitcodesource>
+      <editforminitfilepath></editforminitfilepath>
+      <editforminitcode><![CDATA[]]></editforminitcode>
+      <featformsuppress>0</featformsuppress>
+      <editorlayout>tablayout</editorlayout>
+      <attributeEditorForm>
+        <labelStyle labelColor="0,0,0,255" overrideLabelFont="0" overrideLabelColor="0">
+          <labelFont underline="0" description="Noto Sans,12,-1,5,50,0,0,0,0,0" style="" strikethrough="0" italic="0" bold="0"/>
+        </labelStyle>
+        <attributeEditorField verticalStretch="0" showLabel="1" index="0" name="fid" horizontalStretch="0">
+          <labelStyle labelColor="0,0,0,255" overrideLabelFont="0" overrideLabelColor="0">
+            <labelFont underline="0" description="Noto Sans,12,-1,5,50,0,0,0,0,0" style="" strikethrough="0" italic="0" bold="0"/>
+          </labelStyle>
+        </attributeEditorField>
+        <attributeEditorField verticalStretch="0" showLabel="1" index="1" name="reference_id" horizontalStretch="0">
+          <labelStyle labelColor="0,0,0,255" overrideLabelFont="0" overrideLabelColor="0">
+            <labelFont underline="0" description="Noto Sans,12,-1,5,50,0,0,0,0,0" style="" strikethrough="0" italic="0" bold="0"/>
+          </labelStyle>
+        </attributeEditorField>
+        <attributeEditorField verticalStretch="0" showLabel="1" index="2" name="unit_id" horizontalStretch="0">
+          <labelStyle labelColor="0,0,0,255" overrideLabelFont="0" overrideLabelColor="0">
+            <labelFont underline="0" description="Noto Sans,12,-1,5,50,0,0,0,0,0" style="" strikethrough="0" italic="0" bold="0"/>
+          </labelStyle>
+        </attributeEditorField>
+        <attributeEditorField verticalStretch="0" showLabel="1" index="3" name="kind" horizontalStretch="0">
+          <labelStyle labelColor="0,0,0,255" overrideLabelFont="0" overrideLabelColor="0">
+            <labelFont underline="0" description="Noto Sans,12,-1,5,50,0,0,0,0,0" style="" strikethrough="0" italic="0" bold="0"/>
+          </labelStyle>
+        </attributeEditorField>
+        <attributeEditorField verticalStretch="0" showLabel="1" index="4" name="role" horizontalStretch="0">
+          <labelStyle labelColor="0,0,0,255" overrideLabelFont="0" overrideLabelColor="0">
+            <labelFont underline="0" description="Noto Sans,12,-1,5,50,0,0,0,0,0" style="" strikethrough="0" italic="0" bold="0"/>
+          </labelStyle>
+        </attributeEditorField>
+        <attributeEditorField verticalStretch="0" showLabel="1" index="5" name="block_id" horizontalStretch="0">
+          <labelStyle labelColor="0,0,0,255" overrideLabelFont="0" overrideLabelColor="0">
+            <labelFont underline="0" description="Noto Sans,12,-1,5,50,0,0,0,0,0" style="" strikethrough="0" italic="0" bold="0"/>
+          </labelStyle>
+        </attributeEditorField>
+        <attributeEditorField verticalStretch="0" showLabel="1" index="6" name="observed_utc" horizontalStretch="0">
+          <labelStyle labelColor="0,0,0,255" overrideLabelFont="0" overrideLabelColor="0">
+            <labelFont underline="0" description="Noto Sans,12,-1,5,50,0,0,0,0,0" style="" strikethrough="0" italic="0" bold="0"/>
+          </labelStyle>
+        </attributeEditorField>
+        <attributeEditorField verticalStretch="0" showLabel="1" index="7" name="observer" horizontalStretch="0">
+          <labelStyle labelColor="0,0,0,255" overrideLabelFont="0" overrideLabelColor="0">
+            <labelFont underline="0" description="Noto Sans,12,-1,5,50,0,0,0,0,0" style="" strikethrough="0" italic="0" bold="0"/>
+          </labelStyle>
+        </attributeEditorField>
+        <attributeEditorField verticalStretch="0" showLabel="1" index="8" name="ground_verified" horizontalStretch="0">
+          <labelStyle labelColor="0,0,0,255" overrideLabelFont="0" overrideLabelColor="0">
+            <labelFont underline="0" description="Noto Sans,12,-1,5,50,0,0,0,0,0" style="" strikethrough="0" italic="0" bold="0"/>
+          </labelStyle>
+        </attributeEditorField>
+        <attributeEditorField verticalStretch="0" showLabel="1" index="9" name="geometry_basis" horizontalStretch="0">
+          <labelStyle labelColor="0,0,0,255" overrideLabelFont="0" overrideLabelColor="0">
+            <labelFont underline="0" description="Noto Sans,12,-1,5,50,0,0,0,0,0" style="" strikethrough="0" italic="0" bold="0"/>
+          </labelStyle>
+        </attributeEditorField>
+        <attributeEditorField verticalStretch="0" showLabel="1" index="10" name="geometry_source" horizontalStretch="0">
+          <labelStyle labelColor="0,0,0,255" overrideLabelFont="0" overrideLabelColor="0">
+            <labelFont underline="0" description="Noto Sans,12,-1,5,50,0,0,0,0,0" style="" strikethrough="0" italic="0" bold="0"/>
+          </labelStyle>
+        </attributeEditorField>
+        <attributeEditorField verticalStretch="0" showLabel="1" index="11" name="position_uncertainty_m" horizontalStretch="0">
+          <labelStyle labelColor="0,0,0,255" overrideLabelFont="0" overrideLabelColor="0">
+            <labelFont underline="0" description="Noto Sans,12,-1,5,50,0,0,0,0,0" style="" strikethrough="0" italic="0" bold="0"/>
+          </labelStyle>
+        </attributeEditorField>
+        <attributeEditorField verticalStretch="0" showLabel="1" index="12" name="boundary_uncertainty_m" horizontalStretch="0">
+          <labelStyle labelColor="0,0,0,255" overrideLabelFont="0" overrideLabelColor="0">
+            <labelFont underline="0" description="Noto Sans,12,-1,5,50,0,0,0,0,0" style="" strikethrough="0" italic="0" bold="0"/>
+          </labelStyle>
+        </attributeEditorField>
+        <attributeEditorField verticalStretch="0" showLabel="1" index="13" name="phenology" horizontalStretch="0">
+          <labelStyle labelColor="0,0,0,255" overrideLabelFont="0" overrideLabelColor="0">
+            <labelFont underline="0" description="Noto Sans,12,-1,5,50,0,0,0,0,0" style="" strikethrough="0" italic="0" bold="0"/>
+          </labelStyle>
+        </attributeEditorField>
+        <attributeEditorField verticalStretch="0" showLabel="1" index="14" name="composition_complete" horizontalStretch="0">
+          <labelStyle labelColor="0,0,0,255" overrideLabelFont="0" overrideLabelColor="0">
+            <labelFont underline="0" description="Noto Sans,12,-1,5,50,0,0,0,0,0" style="" strikethrough="0" italic="0" bold="0"/>
+          </labelStyle>
+        </attributeEditorField>
+        <attributeEditorField verticalStretch="0" showLabel="1" index="15" name="photo" horizontalStretch="0">
+          <labelStyle labelColor="0,0,0,255" overrideLabelFont="0" overrideLabelColor="0">
+            <labelFont underline="0" description="Noto Sans,12,-1,5,50,0,0,0,0,0" style="" strikethrough="0" italic="0" bold="0"/>
+          </labelStyle>
+        </attributeEditorField>
+        <attributeEditorField verticalStretch="0" showLabel="1" index="16" name="notes" horizontalStretch="0">
+          <labelStyle labelColor="0,0,0,255" overrideLabelFont="0" overrideLabelColor="0">
+            <labelFont underline="0" description="Noto Sans,12,-1,5,50,0,0,0,0,0" style="" strikethrough="0" italic="0" bold="0"/>
+          </labelStyle>
+        </attributeEditorField>
+        <attributeEditorContainer collapsed="0" visibilityExpression="" collapsedExpressionEnabled="0" collapsedExpression="" verticalStretch="0" type="GroupBox" visibilityExpressionEnabled="0" showLabel="1" columnCount="1" groupBox="1" name="Referenz" horizontalStretch="0">
+          <labelStyle labelColor="0,0,0,255" overrideLabelFont="0" overrideLabelColor="0">
+            <labelFont underline="0" description="Noto Sans,12,-1,5,50,0,0,0,0,0" style="" strikethrough="0" italic="0" bold="0"/>
+          </labelStyle>
+          <attributeEditorField verticalStretch="0" showLabel="1" index="1" name="reference_id" horizontalStretch="0">
+            <labelStyle labelColor="0,0,0,255" overrideLabelFont="0" overrideLabelColor="0">
+              <labelFont underline="0" description="Noto Sans,12,-1,5,50,0,0,0,0,0" style="" strikethrough="0" italic="0" bold="0"/>
+            </labelStyle>
+          </attributeEditorField>
+          <attributeEditorField verticalStretch="0" showLabel="1" index="2" name="unit_id" horizontalStretch="0">
+            <labelStyle labelColor="0,0,0,255" overrideLabelFont="0" overrideLabelColor="0">
+              <labelFont underline="0" description="Noto Sans,12,-1,5,50,0,0,0,0,0" style="" strikethrough="0" italic="0" bold="0"/>
+            </labelStyle>
+          </attributeEditorField>
+          <attributeEditorField verticalStretch="0" showLabel="1" index="3" name="kind" horizontalStretch="0">
+            <labelStyle labelColor="0,0,0,255" overrideLabelFont="0" overrideLabelColor="0">
+              <labelFont underline="0" description="Noto Sans,12,-1,5,50,0,0,0,0,0" style="" strikethrough="0" italic="0" bold="0"/>
+            </labelStyle>
+          </attributeEditorField>
+        </attributeEditorContainer>
+        <attributeEditorContainer collapsed="0" visibilityExpression="" collapsedExpressionEnabled="0" collapsedExpression="" verticalStretch="0" type="GroupBox" visibilityExpressionEnabled="0" showLabel="1" columnCount="1" groupBox="1" name="Aufnahmeplan" horizontalStretch="0">
+          <labelStyle labelColor="0,0,0,255" overrideLabelFont="0" overrideLabelColor="0">
+            <labelFont underline="0" description="Noto Sans,12,-1,5,50,0,0,0,0,0" style="" strikethrough="0" italic="0" bold="0"/>
+          </labelStyle>
+          <attributeEditorField verticalStretch="0" showLabel="1" index="4" name="role" horizontalStretch="0">
+            <labelStyle labelColor="0,0,0,255" overrideLabelFont="0" overrideLabelColor="0">
+              <labelFont underline="0" description="Noto Sans,12,-1,5,50,0,0,0,0,0" style="" strikethrough="0" italic="0" bold="0"/>
+            </labelStyle>
+          </attributeEditorField>
+          <attributeEditorField verticalStretch="0" showLabel="1" index="5" name="block_id" horizontalStretch="0">
+            <labelStyle labelColor="0,0,0,255" overrideLabelFont="0" overrideLabelColor="0">
+              <labelFont underline="0" description="Noto Sans,12,-1,5,50,0,0,0,0,0" style="" strikethrough="0" italic="0" bold="0"/>
+            </labelStyle>
+          </attributeEditorField>
+        </attributeEditorContainer>
+        <attributeEditorContainer collapsed="0" visibilityExpression="" collapsedExpressionEnabled="0" collapsedExpression="" verticalStretch="0" type="GroupBox" visibilityExpressionEnabled="0" showLabel="1" columnCount="1" groupBox="1" name="Feldaufnahme" horizontalStretch="0">
+          <labelStyle labelColor="0,0,0,255" overrideLabelFont="0" overrideLabelColor="0">
+            <labelFont underline="0" description="Noto Sans,12,-1,5,50,0,0,0,0,0" style="" strikethrough="0" italic="0" bold="0"/>
+          </labelStyle>
+          <attributeEditorField verticalStretch="0" showLabel="1" index="6" name="observed_utc" horizontalStretch="0">
+            <labelStyle labelColor="0,0,0,255" overrideLabelFont="0" overrideLabelColor="0">
+              <labelFont underline="0" description="Noto Sans,12,-1,5,50,0,0,0,0,0" style="" strikethrough="0" italic="0" bold="0"/>
+            </labelStyle>
+          </attributeEditorField>
+          <attributeEditorField verticalStretch="0" showLabel="1" index="7" name="observer" horizontalStretch="0">
+            <labelStyle labelColor="0,0,0,255" overrideLabelFont="0" overrideLabelColor="0">
+              <labelFont underline="0" description="Noto Sans,12,-1,5,50,0,0,0,0,0" style="" strikethrough="0" italic="0" bold="0"/>
+            </labelStyle>
+          </attributeEditorField>
+          <attributeEditorField verticalStretch="0" showLabel="1" index="8" name="ground_verified" horizontalStretch="0">
+            <labelStyle labelColor="0,0,0,255" overrideLabelFont="0" overrideLabelColor="0">
+              <labelFont underline="0" description="Noto Sans,12,-1,5,50,0,0,0,0,0" style="" strikethrough="0" italic="0" bold="0"/>
+            </labelStyle>
+          </attributeEditorField>
+        </attributeEditorContainer>
+        <attributeEditorContainer collapsed="0" visibilityExpression="" collapsedExpressionEnabled="0" collapsedExpression="" verticalStretch="0" type="GroupBox" visibilityExpressionEnabled="0" showLabel="1" columnCount="1" groupBox="1" name="Polygonabgrenzung" horizontalStretch="0">
+          <labelStyle labelColor="0,0,0,255" overrideLabelFont="0" overrideLabelColor="0">
+            <labelFont underline="0" description="Noto Sans,12,-1,5,50,0,0,0,0,0" style="" strikethrough="0" italic="0" bold="0"/>
+          </labelStyle>
+          <attributeEditorField verticalStretch="0" showLabel="1" index="9" name="geometry_basis" horizontalStretch="0">
+            <labelStyle labelColor="0,0,0,255" overrideLabelFont="0" overrideLabelColor="0">
+              <labelFont underline="0" description="Noto Sans,12,-1,5,50,0,0,0,0,0" style="" strikethrough="0" italic="0" bold="0"/>
+            </labelStyle>
+          </attributeEditorField>
+          <attributeEditorField verticalStretch="0" showLabel="1" index="10" name="geometry_source" horizontalStretch="0">
+            <labelStyle labelColor="0,0,0,255" overrideLabelFont="0" overrideLabelColor="0">
+              <labelFont underline="0" description="Noto Sans,12,-1,5,50,0,0,0,0,0" style="" strikethrough="0" italic="0" bold="0"/>
+            </labelStyle>
+          </attributeEditorField>
+          <attributeEditorField verticalStretch="0" showLabel="1" index="11" name="position_uncertainty_m" horizontalStretch="0">
+            <labelStyle labelColor="0,0,0,255" overrideLabelFont="0" overrideLabelColor="0">
+              <labelFont underline="0" description="Noto Sans,12,-1,5,50,0,0,0,0,0" style="" strikethrough="0" italic="0" bold="0"/>
+            </labelStyle>
+          </attributeEditorField>
+          <attributeEditorField verticalStretch="0" showLabel="1" index="12" name="boundary_uncertainty_m" horizontalStretch="0">
+            <labelStyle labelColor="0,0,0,255" overrideLabelFont="0" overrideLabelColor="0">
+              <labelFont underline="0" description="Noto Sans,12,-1,5,50,0,0,0,0,0" style="" strikethrough="0" italic="0" bold="0"/>
+            </labelStyle>
+          </attributeEditorField>
+        </attributeEditorContainer>
+        <attributeEditorContainer collapsed="0" visibilityExpression="" collapsedExpressionEnabled="0" collapsedExpression="" verticalStretch="0" type="GroupBox" visibilityExpressionEnabled="0" showLabel="1" columnCount="1" groupBox="1" name="Bestand und Beleg" horizontalStretch="0">
+          <labelStyle labelColor="0,0,0,255" overrideLabelFont="0" overrideLabelColor="0">
+            <labelFont underline="0" description="Noto Sans,12,-1,5,50,0,0,0,0,0" style="" strikethrough="0" italic="0" bold="0"/>
+          </labelStyle>
+          <attributeEditorField verticalStretch="0" showLabel="1" index="13" name="phenology" horizontalStretch="0">
+            <labelStyle labelColor="0,0,0,255" overrideLabelFont="0" overrideLabelColor="0">
+              <labelFont underline="0" description="Noto Sans,12,-1,5,50,0,0,0,0,0" style="" strikethrough="0" italic="0" bold="0"/>
+            </labelStyle>
+          </attributeEditorField>
+          <attributeEditorField verticalStretch="0" showLabel="1" index="14" name="composition_complete" horizontalStretch="0">
+            <labelStyle labelColor="0,0,0,255" overrideLabelFont="0" overrideLabelColor="0">
+              <labelFont underline="0" description="Noto Sans,12,-1,5,50,0,0,0,0,0" style="" strikethrough="0" italic="0" bold="0"/>
+            </labelStyle>
+          </attributeEditorField>
+          <attributeEditorField verticalStretch="0" showLabel="1" index="15" name="photo" horizontalStretch="0">
+            <labelStyle labelColor="0,0,0,255" overrideLabelFont="0" overrideLabelColor="0">
+              <labelFont underline="0" description="Noto Sans,12,-1,5,50,0,0,0,0,0" style="" strikethrough="0" italic="0" bold="0"/>
+            </labelStyle>
+          </attributeEditorField>
+          <attributeEditorField verticalStretch="0" showLabel="1" index="16" name="notes" horizontalStretch="0">
+            <labelStyle labelColor="0,0,0,255" overrideLabelFont="0" overrideLabelColor="0">
+              <labelFont underline="0" description="Noto Sans,12,-1,5,50,0,0,0,0,0" style="" strikethrough="0" italic="0" bold="0"/>
+            </labelStyle>
+          </attributeEditorField>
+        </attributeEditorContainer>
+        <attributeEditorContainer collapsed="0" visibilityExpression="" collapsedExpressionEnabled="0" collapsedExpression="" verticalStretch="0" type="GroupBox" visibilityExpressionEnabled="0" showLabel="1" columnCount="1" groupBox="1" name="Artbestimmungen" horizontalStretch="0">
+          <labelStyle labelColor="0,0,0,255" overrideLabelFont="0" overrideLabelColor="0">
+            <labelFont underline="0" description="Noto Sans,12,-1,5,50,0,0,0,0,0" style="" strikethrough="0" italic="0" bold="0"/>
+          </labelStyle>
+          <attributeEditorRelation label="" relationWidgetTypeId="" verticalStretch="0" forceSuppressFormPopup="0" showLabel="1" nmRelationId="" relation="polygon_arten" name="polygon_arten" horizontalStretch="0">
+            <labelStyle labelColor="0,0,0,255" overrideLabelFont="0" overrideLabelColor="0">
+              <labelFont underline="0" description="Noto Sans,12,-1,5,50,0,0,0,0,0" style="" strikethrough="0" italic="0" bold="0"/>
+            </labelStyle>
+            <editor_configuration/>
+          </attributeEditorRelation>
+        </attributeEditorContainer>
+      </attributeEditorForm>
+      <editable/>
+      <labelOnTop/>
+      <reuseLastValue/>
+      <dataDefinedFieldProperties/>
+      <widgets/>
+      <previewExpression>"unit_id" || ' · ' || "role"</previewExpression>
+      <mapTip enabled="1"></mapTip>
+    </maplayer>
+  </projectlayers>
+  <layerorder>
+    <layer id="Baumkronen_und_Bestandsfl_chen_48a13fda_e2ba_4db3_b9e5_847a82cfc0e1"/>
+    <layer id="Artbestimmungen_06b76a28_209a_4bcf_9151_8ebf3e921897"/>
+  </layerorder>
+  <properties>
+    <Digitizing>
+      <AvoidIntersectionsMode type="int">0</AvoidIntersectionsMode>
+    </Digitizing>
+    <Gui>
+      <CanvasColorBluePart type="int">255</CanvasColorBluePart>
+      <CanvasColorGreenPart type="int">255</CanvasColorGreenPart>
+      <CanvasColorRedPart type="int">255</CanvasColorRedPart>
+      <SelectionColorAlphaPart type="int">255</SelectionColorAlphaPart>
+      <SelectionColorBluePart type="int">0</SelectionColorBluePart>
+      <SelectionColorGreenPart type="int">255</SelectionColorGreenPart>
+      <SelectionColorRedPart type="int">255</SelectionColorRedPart>
+    </Gui>
+    <Measure>
+      <Ellipsoid type="QString">WGS84</Ellipsoid>
+    </Measure>
+    <Measurement>
+      <AreaUnits type="QString">m2</AreaUnits>
+      <DistanceUnits type="QString">meters</DistanceUnits>
+    </Measurement>
+    <PAL>
+      <CandidatesLinePerCM type="double">5</CandidatesLinePerCM>
+      <CandidatesPolygonPerCM type="double">2.5</CandidatesPolygonPerCM>
+      <DrawLabelMetrics type="bool">false</DrawLabelMetrics>
+      <DrawRectOnly type="bool">false</DrawRectOnly>
+      <DrawUnplaced type="bool">false</DrawUnplaced>
+      <PlacementEngineVersion type="int">1</PlacementEngineVersion>
+      <SearchMethod type="int">0</SearchMethod>
+      <ShowingAllLabels type="bool">false</ShowingAllLabels>
+      <ShowingCandidates type="bool">false</ShowingCandidates>
+      <ShowingPartialsLabels type="bool">true</ShowingPartialsLabels>
+      <TextFormat type="int">0</TextFormat>
+      <UnplacedColor type="QString">255,0,0,255</UnplacedColor>
+    </PAL>
+    <Paths>
+      <Absolute type="bool">false</Absolute>
+    </Paths>
+    <PositionPrecision>
+      <Automatic type="bool">true</Automatic>
+      <DecimalPlaces type="int">2</DecimalPlaces>
+    </PositionPrecision>
+    <SpatialRefSys>
+      <ProjectionsEnabled type="int">1</ProjectionsEnabled>
+    </SpatialRefSys>
+  </properties>
+  <dataDefinedServerProperties>
+    <Option type="Map">
+      <Option type="QString" name="name" value=""/>
+      <Option name="properties"/>
+      <Option type="QString" name="type" value="collection"/>
+    </Option>
+  </dataDefinedServerProperties>
+  <visibility-presets/>
+  <transformContext/>
+  <projectMetadata>
+    <identifier></identifier>
+    <parentidentifier></parentidentifier>
+    <language></language>
+    <type></type>
+    <title>Winterwald · Baumarten-Groundtruth als Polygone</title>
+    <abstract></abstract>
+    <links/>
+    <dates>
+      <date type="Created" value="2026-12-04T02:02:06"/>
+    </dates>
+    <author>Chris Reudenbach</author>
+    <creation>2026-12-04T02:02:06</creation>
+  </projectMetadata>
+  <Annotations/>
+  <Layouts/>
+  <mapViewDocks3D/>
+  <Bookmarks/>
+  <Sensors/>
+  <ProjectViewSettings rotation="0" UseProjectScales="0">
+    <Scales/>
+  </ProjectViewSettings>
+  <ProjectStyleSettings projectStyleId="attachment:///FpECWB_styles.db" DefaultSymbolOpacity="1" RandomizeDefaultSymbolColor="1">
+    <databases/>
+  </ProjectStyleSettings>
+  <ProjectTimeSettings timeStepUnit="h" timeStep="1" frameRate="1" cumulativeTemporalRange="0"/>
+  <ElevationProperties>
+    <terrainProvider type="flat">
+      <TerrainProvider scale="1" offset="0"/>
+    </terrainProvider>
+  </ElevationProperties>
+  <ProjectDisplaySettings CoordinateAxisOrder="Default" CoordinateType="MapCrs">
+    <BearingFormat id="bearing">
+      <Option type="Map">
+        <Option type="invalid" name="decimal_separator"/>
+        <Option type="int" name="decimals" value="6"/>
+        <Option type="int" name="direction_format" value="0"/>
+        <Option type="int" name="rounding_type" value="0"/>
+        <Option type="bool" name="show_plus" value="false"/>
+        <Option type="bool" name="show_thousand_separator" value="true"/>
+        <Option type="bool" name="show_trailing_zeros" value="false"/>
+        <Option type="invalid" name="thousand_separator"/>
+      </Option>
+    </BearingFormat>
+    <GeographicCoordinateFormat id="geographiccoordinate">
+      <Option type="Map">
+        <Option type="QString" name="angle_format" value="DecimalDegrees"/>
+        <Option type="invalid" name="decimal_separator"/>
+        <Option type="int" name="decimals" value="6"/>
+        <Option type="int" name="rounding_type" value="0"/>
+        <Option type="bool" name="show_leading_degree_zeros" value="false"/>
+        <Option type="bool" name="show_leading_zeros" value="false"/>
+        <Option type="bool" name="show_plus" value="false"/>
+        <Option type="bool" name="show_suffix" value="false"/>
+        <Option type="bool" name="show_thousand_separator" value="true"/>
+        <Option type="bool" name="show_trailing_zeros" value="false"/>
+        <Option type="invalid" name="thousand_separator"/>
+      </Option>
+    </GeographicCoordinateFormat>
+    <CoordinateCustomCrs>
+      <spatialrefsys nativeFormat="Wkt">
+        <wkt>GEOGCRS["WGS 84",ENSEMBLE["World Geodetic System 1984 ensemble",MEMBER["World Geodetic System 1984 (Transit)"],MEMBER["World Geodetic System 1984 (G730)"],MEMBER["World Geodetic System 1984 (G873)"],MEMBER["World Geodetic System 1984 (G1150)"],MEMBER["World Geodetic System 1984 (G1674)"],MEMBER["World Geodetic System 1984 (G1762)"],MEMBER["World Geodetic System 1984 (G2139)"],ELLIPSOID["WGS 84",6378137,298.257223563,LENGTHUNIT["metre",1]],ENSEMBLEACCURACY[2.0]],PRIMEM["Greenwich",0,ANGLEUNIT["degree",0.0174532925199433]],CS[ellipsoidal,2],AXIS["geodetic latitude (Lat)",north,ORDER[1],ANGLEUNIT["degree",0.0174532925199433]],AXIS["geodetic longitude (Lon)",east,ORDER[2],ANGLEUNIT["degree",0.0174532925199433]],USAGE[SCOPE["Horizontal component of 3D system."],AREA["World."],BBOX[-90,-180,90,180]],ID["EPSG",4326]]</wkt>
+        <proj4>+proj=longlat +datum=WGS84 +no_defs</proj4>
+        <srsid>3452</srsid>
+        <srid>4326</srid>
+        <authid>EPSG:4326</authid>
+        <description>WGS 84</description>
+        <projectionacronym>longlat</projectionacronym>
+        <ellipsoidacronym>EPSG:7030</ellipsoidacronym>
+        <geographicflag>true</geographicflag>
+      </spatialrefsys>
+    </CoordinateCustomCrs>
+  </ProjectDisplaySettings>
+  <ProjectGpsSettings autoCommitFeatures="0" destinationFollowsActiveLayer="1" destinationLayer="" autoAddTrackVertices="0">
+    <timeStampFields/>
+  </ProjectGpsSettings>
+</qgis>

@@ -1,0 +1,112 @@
+---
+title: "Baumarten-Groundtruth mit Polygonen"
+---
+
+Dieses zusätzliche Formular nimmt **Baumkronen oder Bestandsflächen als Polygone** auf. Zu jedem Polygon werden die tatsächlich beobachteten Arten, die Bestimmungssicherheit und Belege erfasst. Unbestimmte oder unsichere Beobachtungen bleiben zulässig. Die Vorlage enthält keine realen Artenbeobachtungen und keinen vorab festgelegten Artenbestand.
+
+[Webformular öffnen](../templates/baumarten/webformular.html) · [QField-Projekt](../templates/baumarten/baumarten.qgs) · [Leeres GeoPackage](../templates/baumarten/baumarten.gpkg)
+
+Für QField den gesamten Ordner vorbereiten und übertragen. Einzelne Downloads ersetzen diese Struktur nicht. Das [Hub-/Sensorformular](qfield.qmd) ist ein eigener Aufnahmebereich.
+
+## Projekt vorbereiten
+
+Im vollständig entpackten Kursprojekt:
+
+```bash
+python3 scripts/baumarten.py vorbereiten --kennung meine-artenaufnahme
+```
+
+Unter Windows entsprechend `py -3.13 scripts/baumarten.py vorbereiten --kennung meine-artenaufnahme` verwenden. Der Befehl kopiert die leere Vorlage in den eingerichteten **externen Datenordner**, unter `feld/baumarten/meine-artenaufnahme/`. Die Kennung ist ein selbst gewählter Ordnername, keine vorgegebene reale Aufnahmefläche. Bereits vorhandene Ordner werden nicht überschrieben. Für diesen Vorbereitungsschritt ist kein PyQGIS erforderlich.
+
+Im Ordner stehen `baumarten.qgs`, `baumarten.gpkg`, `webformular.html`, die Felddefinition, ein leerer JSON-Austauschstand, `quelle.json` mit Prüfsummen und `fotos/`. Aufnahmedaten gehören außerhalb des Kursrepos. Eine Karte oder ein Luftbild ist noch nicht enthalten.
+
+## In QGIS für den Feldeinsatz vorbereiten
+
+1. `baumarten.qgs` öffnen. Das Projekt hat zwei Layer: **Baumkronen und Bestandsflächen** (Polygon) und **Artbestimmungen** (zugehörige Tabelle).
+2. Eine geeignete Karte beziehungsweise ein Luftbild mit bekanntem Aufnahmestand hinzufügen. Das Projekt verwendet für die Ansicht EPSG:25832; die Polygone werden für den GeoJSON-Austausch in EPSG:4326 gespeichert. QGIS transformiert die Darstellung. Meterkoordinaten nicht als geografische Länge/Breite eingeben.
+3. Unter den Polygon-Layereigenschaften **Attributformular** prüfen: Referenz, Aufnahmeplan, Feldaufnahme, Polygonabgrenzung, Bestand/Beleg und **Artbestimmungen** sind eigene Tabs. Der letzte Tab zeigt die zugehörigen Bestimmungsdatensätze.
+4. Für den Offlineeinsatz Karte und Projekt mit QFieldSync paketieren oder eine tatsächlich offline verfügbare Karte in den Projektordner legen. Ein nur im Desktop sichtbarer Webkartenlink genügt dafür nicht.
+5. Vor der ersten echten Aufnahme eine separate, ausdrücklich als synthetisch bezeichnete Testkopie auf dem tatsächlichen Mobilgerät prüfen: Polygon anlegen, Artbestimmung hinzufügen, Foto aufnehmen und Änderungen zurückübertragen. Diese Testkopie nicht mit echten Referenzen zusammenführen.
+
+Die Vorlage verwendet unterstützte QGIS-Formulare und Beziehungen; ein Python-Formularskript auf dem Telefon ist nicht erforderlich. [QField-Formulare](https://docs.qfield.org/how-to/project-setup/attributes-form/).
+
+## Projekt in QField öffnen
+
+1. Den **vollständigen** vorbereiteten Projektordner einschließlich GeoPackage, Fotoordner und Offlinekarte auf das Mobilgerät übertragen.
+2. In QField **Lokale Projekte und Datensätze** öffnen und das Projekt aus einem Ordner beziehungsweise dem vorbereiteten Paket importieren. Schreibzugriff auf den gewählten Arbeitsbereich erlauben.
+3. `baumarten.qgs` öffnen. Die beiden Layer und die gegebenenfalls vorbereitete Hintergrundkarte müssen sichtbar sein.
+4. Bei einem Ordnerimport bearbeitet QField seine **importierte Arbeitskopie**. Änderungen werden nicht zurück in den ursprünglichen Transferordner geschrieben. Für die spätere Rückübertragung diese bearbeitete Kopie sichern. Ein erneuter Import unter demselben Namen kann sie überschreiben.
+
+Bei QFieldCloud oder QFieldSync den zugehörigen Synchronisationsablauf konsequent verwenden. Die Vorlage richtet kein Cloudkonto ein. Für einen einfachen lokalen Ablauf bearbeitet nur ein Gerät seine Projektkopie. [QField-Projektauswahl und Rückübertragung](https://docs.qfield.org/fieldwork/general/projects/).
+
+## Polygon aufnehmen
+
+1. Den Layer **Baumkronen und Bestandsflächen** aktivieren und in den Erfassungsmodus wechseln.
+2. Ein neues Polygon beginnen. Die tatsächliche Kronenprojektion beziehungsweise die vereinbarte Bestandsgrenze mit Stützpunkten auf der Karte nachzeichnen oder die vereinbarte Feldkartierung verwenden. Aufeinanderfolgende Stützpunkte bestätigen und das Polygon abschließen. Die genaue Bedienanordnung hängt von der QField-Version ab.
+3. Den Rand kontrollieren: keine Selbstüberschneidung, keine versehentlichen Sprünge, keine als Kronenrand ausgegebenen Stammpositionen. Ein GNSS-Punkt am Stamm belegt die Kronenabgrenzung nicht. Bei unsicherem Kronenrand das Verfahren und die Abgrenzungsunsicherheit dokumentieren; keine Genauigkeit behaupten, die das Verfahren nicht hergibt.
+4. Die erzeugte **Aufnahme-ID** beibehalten. Eine dauerhafte **Baum-/Flächen-ID** eintragen; sie verbindet spätere Wiederholungsaufnahmen derselben Einheit.
+5. Unter **Polygon beschreibt** entweder Einzelbaum/Baumkrone oder Bestandsfläche auswählen. Eine Einzelbaumkrone erhält eine Bestimmung. Eine Bestandsfläche kann mehrere beobachtete Arten enthalten.
+6. Die vereinbarte Referenzrolle und den räumlichen Block eintragen. Ist die Zuteilung noch offen, **Noch nicht zugeteilt** verwenden. Für Training oder unabhängige Prüfung ist ein Block erforderlich. Dieselbe Einheit und derselbe Block dürfen nicht in beiden Rollen liegen.
+7. Beobachtungszeit mit Sekunden und Zeitzone, aufnehmende Person und tatsächlichen Stand der Feldprüfung eintragen. Das Zeitformat ist `JJJJ-MM-TTThh:mm:ssZ` oder mit ausdrücklich angegebenem UTC-Versatz.
+8. Verfahren, tatsächliche Karten-/Bild-/Protokollquelle und gegebenenfalls Lage- und Randunsicherheit erfassen. Phänologie und Übersichtsfoto ergänzen. Unbekannte Unsicherheiten leer lassen und erläutern; null Meter ist eine tatsächliche Angabe.
+9. **Artenanteile vollständig erfasst** zunächst ungeklärt oder als Teilaufnahme belassen. Das Polygon speichern. Erst nach den Artbestimmungen auf vollständig umstellen, wenn die Anteile zusammen 100 Prozent ergeben.
+
+Die Vorlage unterstützt zusammenhängende Polygonobjekte einschließlich gültiger Löcher. Räumlich getrennte Teilflächen als getrennte Aufnahmeobjekte führen. Änderungen am Kronenumriss bei einer erneuten Beobachtung erhalten eine neue Aufnahme-ID; die dauerhafte Baum-/Flächen-ID bleibt erhalten. Frühere Projektstände sichern.
+
+## Art oder Gattung bestimmen
+
+1. Das gespeicherte Polygon öffnen und den Tab **Artbestimmungen** wählen.
+2. Einen Kinddatensatz hinzufügen. Die Beziehung übernimmt die Aufnahme-ID des Polygons. Bei Bearbeitung direkt im Tabellenlayer das richtige Polygon ausdrücklich auswählen.
+3. Das tatsächlich erreichte Bestimmungsniveau wählen: **Art/Spezies**, **nur Gattung** oder **unbestimmt**. Wissenschaftlichen und gegebenenfalls deutschen Namen eintragen. Namen werden nicht aus Bildfarbe, Belaubung oder Standort abgeleitet und nicht automatisch taxonomisch bestätigt.
+4. **Bestätigt**, **unsicher/Kandidat** oder **noch unbestimmt** wählen. Eine unsichere Beobachtung nicht als sichere Art erzwingen. Kandidaten und Verwechslungsarten können in den Hinweisen stehen.
+5. Bestimmende Person, Bestimmungszeit und tatsächlich beobachtete Merkmale dokumentieren. Eine bestätigte Bestimmung benötigt zusätzlich einen Bestimmungsschlüssel beziehungsweise eine nachvollziehbare Taxonreferenz. Bei mehreren Personen oder späterer Nachbestimmung den Vorgang in den Notizen beschreiben und den vorherigen Datenstand erhalten.
+6. Ein Bestimmungsfoto aufnehmen, beispielsweise geeignete tatsächlich erkennbare Merkmale. Fotos nicht als hinreichenden Beweis voraussetzen, wenn die nötigen Merkmale darauf fehlen.
+7. Bei Bestandsflächen für weitere beobachtete Arten weitere Kinddatensätze hinzufügen. Kronen-/Flächenanteile und gegebenenfalls Baumzahlen nur eintragen, soweit tatsächlich aufgenommen. Als Anteil wird die Kronenprojektionsfläche innerhalb des Polygons verwendet; abweichende Bezugsflächen ausdrücklich erläutern.
+8. Eine Art/Gattung nur einmal je Polygon eintragen und ihren Anteil zusammenfassen. Bei einer Einzelbaumkrone genau eine Bestimmung führen; überlagerte oder gemischte Kronen als geeignete Bestandsfläche beziehungsweise getrennte Kronen aufnehmen.
+9. Falls die Zusammensetzung vollständig erhoben wurde, zum Polygon zurückgehen, die Anteile prüfen und **vollständig** auswählen. Fehlende Anteile werden nicht automatisch als null interpretiert; eine vollständige Erhebung verlangt eine Summe von 100 Prozent.
+
+Ein gespeicherter wissenschaftlicher Name ist noch kein unabhängiger Nachweis. Unbestimmte, nur auf Gattungsniveau bestimmte, unsichere oder nicht im Feld geprüfte Aufnahmen sind nicht automatisch geeignete Spezieslabels für Training oder Prüfung.
+
+## Training und unabhängige Prüfung auseinanderhalten
+
+Die Zuteilung erfolgt nach dem Aufnahmeplan. Baum-/Flächen-IDs verbinden Wiederholungen; räumliche Blöcke halten zusammengehörige Nachbarreferenzen in einer Rolle. Nicht denselben Baum an verschiedenen Terminen in Training und Prüfung verwenden.
+
+Die vollständige Dateiprüfung weist entgegengesetzte Rollen für dieselbe Einheit oder denselben Block ab. Sie weist auch sich berührende oder überlappende Trainings-/Prüfpolygone ab. Damit ist noch keine hinreichende räumliche Unabhängigkeit bewiesen: erforderliche Puffer, Blockgrößen, Stichprobenplan und Klassenabdeckung müssen fachlich festgelegt werden.
+
+## Aufnahmen zurückholen und prüfen
+
+Alle Änderungen in QField speichern. Den vollständigen bearbeiteten Projektordner aus dem QField-Arbeitsbereich einschließlich `fotos/` zurückholen und die bisherige Fassung als Sicherung erhalten. Bei QFieldCloud/QFieldSync dessen Synchronisation verwenden. Keine unabhängig bearbeiteten GeoPackages durch Überschreiben zusammenführen.
+
+In der QGIS-Python-Umgebung aus dem Kursprojekt:
+
+```bash
+/usr/bin/python3 scripts/baumarten.py exportieren --projekt ../winterwald-palm-daten/feld/baumarten/meine-artenaufnahme --json ../baumarten-stand.json
+python3 scripts/baumarten.py pruefen --json ../baumarten-stand.json
+```
+
+Die Pfade sind Beispiele; den tatsächlich eingerichteten Datenordner verwenden. Unter Windows dieselben Skriptargumente mit dem Python der QGIS-Installation aufrufen. Der JSON-Export benötigt GDAL/OGR; die reine JSON-Prüfung benötigt kein QGIS.
+
+Geprüft werden Feldstruktur, Verweise, eindeutige IDs, gültige und geschlossene Polygonringe, Selbstüberschneidungen, Rollen-/Blocktrennung, Artbezüge und vollständige Anteilssummen. Der GeoPackage-Export kontrolliert zusätzlich die native Geometriegültigkeit. QField zeigt lokale Feldbedingungen; die vollständigen Prüfungen erfolgen beim Export beziehungsweise JSON-Prüfen. Sie bestätigen keine botanisch richtige Artbestimmung.
+
+Vorhandene Exportdateien werden nicht überschrieben. Jeder CLI-Austausch erhält eine separate Herkunftsdatei mit Dateiname, Zeitpunkt und SHA-256 im Projektordner. Die JSON-Datei enthält Polygongeometrien und Bestimmungsdatensätze, keine Bilddateien.
+
+## Dasselbe Formular im Browser verwenden
+
+`webformular.html` aus dem externen Projektordner öffnen. Unter **Polygone** die Attribute ausfüllen und eine GeoJSON-Polygongeometrie aus QGIS einfügen. Für eine neue Zeichnung alle vier **bekannten WGS84-Bildgrenzen** angeben; anschließend die Eckpunkte setzen und **Polygon schließen** wählen. Ein optionales Hintergrundbild muss nordorientiert in EPSG:4326 exportiert sein und genau zu diesen Grenzen passen. Ein beliebiges JPEG ohne bekannte Georeferenz ist dafür nicht geeignet. Das Zeichnen erzeugt einen neuen Außenring; vorhandene Polygonlöcher werden beim Import erhalten.
+
+Das Polygon übernehmen; unter **Artbestimmungen** die zugehörigen Beobachtungen erfassen. Bestehende Einträge in der Liste auswählen, ändern und übernehmen. Mit **JSON herunterladen** den gesamten Stand dauerhaft außerhalb des Code-Repos sichern. Einträge bleiben sonst nur im offenen Fenster. Hintergrund- und Fotodateien zusätzlich aufbewahren; der Browserdownload bestätigt noch nicht die erfolgreiche Ablage.
+
+Mit **JSON öffnen** lässt sich ein vollständiger geprüfter Stand laden. Für die Rückübernahme nach QField einen neuen leeren Projektordner verwenden:
+
+```bash
+python3 scripts/baumarten.py vorbereiten --kennung neuer-artenstand
+/usr/bin/python3 scripts/baumarten.py importieren --projekt ../winterwald-palm-daten/feld/baumarten/neuer-artenstand --json ../baumarten-stand.json
+```
+
+Fotos und gegebenenfalls die Offlinekarte zusätzlich mit denselben relativen Pfaden kopieren. Der Import ist transaktional und hängt nur neue IDs an; vorhandene Beobachtungen werden nicht stillschweigend ersetzt. Ein geänderter vollständiger Stand wird deshalb in eine neue leere Projektkopie importiert.
+
+## Anschluss an die Auswertung und Prüfstand
+
+Die bisherigen Referenz-CSVs und das RF-Modell des Kurses verwenden einen anderen, gröberen Klassenschlüssel. Die neue Artenaufnahme erweitert diesen Schlüssel nicht automatisch und erzeugt keine erfundenen RF-Güten. Für eine Speziesklassifikation müssen Klassen, Aufnahmeplan, zeitlicher Bildbezug, geeignete Polygon-/Pixel-/Kronenzuordnung und räumlich getrennte Validierung ausdrücklich umgesetzt und geprüft werden.
+
+Die Vorlagen und der neue Kursadapter werden mit synthetischen Polygonen und ausdrücklich synthetischen Taxonbezeichnungen geprüft. Lokale QGIS-/GDAL-Prüfungen ersetzen keinen Test auf dem tatsächlich verwendeten Mobilgerät. Ein realer Baumartenbestand, eine erfolgreiche Artbestimmung oder eine ausgeführte Speziesklassifikation werden hier nicht behauptet.

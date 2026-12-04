@@ -107,3 +107,14 @@ und konkrete Stations-IDs, Abnahme des verbundenen Ablaufs unter Windows,
 QField-Projekt, fachlich begründete Winter-LAD/BAD-Erzeugung und Kalibrierung,
 flächenhafte offene Vegetation sowie vollständiger PALM-Fall und Solververgleich.
 Die geometrische Übergabeschnittstelle ersetzt diese Schritte nicht.
+
+
+## Hub-/Sensorformulare und Baumartenpolygone · 04.12.2026
+
+Die zusätzliche Feldaufnahme trennt zwei Projekte: eine Hub-Installation mit 18 Sensorgruppentabs und ein polygonales Baumarten-Groundtruthprojekt mit einer Beziehung zu den Artbestimmungen. Beide stehen als leere QField-/GeoPackage-Vorlagen und als Webformulare bereit; eigene Aufnahmen liegen im externen Datenordner. Die Hubbausteine sind unverändert aus ecowitt-datenhub, Commit c9bfc29bae73d8a0a67188a8002e14ff5d31618a, mit MIT-Lizenz und Dateiprüfsummen übernommen. Der Baumartenadapter ist neuer Kurscode. Seine Vorlagendateien halten die erzeugenden Quelldateien und Prüfsummen fest.
+
+27 lokale Python-Tests bestehen. Die neuen Fälle prüfen externe Vorbereitung ohne Überschreiben eigener Inhalte, manipulierte Vorlagen, Polygon-Selbstüberschneidungen und Löcher, Referenzrollen/Blöcke, sich berührende oder überlappende gegensätzliche Rollen, unbestimmte Taxa, fehlende Polygonverweise sowie Einzelkronen gegenüber gemischten Bestandsflächen und vollständige Anteilssummen. Alle neuen Geometrien und Taxonbezeichnungen sind ausdrücklich synthetisch. Die vorhandenen Kursprüfungen bleiben bestanden. Die Quellenprüfung schließt die sechs übernommenen Formularquelldateien ein.
+
+Die QGIS-/GDAL-Zusatzprüfung erzeugt ein leeres Polygonprojekt, prüft zwei Layer, die gültige Artenbeziehung und die gespeicherten Formularausdrücke an gültigen Eingaben. Ein synthetischer Mischbestand wird als Polygon mit zwei Bestimmungsdatensätzen importiert und exportiert; Geometrien, IDs, Namen und numerische Anteile bleiben erhalten. Ein Doppelimport wird abgewiesen. Neun Browserbedingungen für Erfassung, Polygonzeichnung und -schluss, Artzuordnung, Änderung, Import, Fehlererhalt und horizontale Breite bestehen bei 1440 und 430 Pixel Fensterbreite. Die native QField-/Web-Hubvorlage wurde zuvor im Datenhub mit vollständiger synthetischer Referenzbelegung geprüft.
+
+Die Kursanleitungen pages/qfield.qmd und pages/baumarten.qmd beschreiben Vorbereitung, mobile Erfassung, Fotos, QField-Arbeitskopie, Rückübertragung und JSON-Austausch. HTML wird aus den Quarto-Quellen in einer isolierten Kopie erzeugt; die neue Feldaufnahme-PDF wird ebenfalls gerendert. QField auf einem echten Mobilgerät, Windows-Bedienung, richtige botanische Artbestimmungen und Live-Kanalzuordnungen sind damit nicht nachgewiesen. Eine eigene Besuchshistorie, ein automatischer Installations-JSON-Adapter zu den Analyse-CSVs und die automatische Übernahme von Speziespolygonen in den bisherigen RF-Klassenschlüssel bleiben offen.

@@ -1,0 +1,506 @@
+{
+  "schema_version": 2,
+  "title": "Ecowitt-Installation",
+  "crs": "EPSG:4326",
+  "capacity_reference": "GW3000: dokumentierte Datenkanäle, keine Summe physischer Geräte. Kombisensoren können mehrere Gruppen bedienen. Modell, Firmware und tatsächlich aktive Quelle vor Ort prüfen.",
+  "sources": [
+    {
+      "title": "Ecowitt GW3000 · Compatibility",
+      "url": "https://www.ecowitt.com/main/product/336?series_name=GW3000",
+      "checked": "2026-12-04"
+    },
+    {
+      "title": "Ecowitt GW2000 · Compatibility",
+      "url": "https://www.ecowitt.com/main/product/178?series_name=GW2000",
+      "checked": "2026-12-04"
+    },
+    {
+      "title": "Ecowitt GW3000 · Bedienungsanleitung",
+      "url": "https://oss.ecowitt.net/uploads/20260320/GW3000Manual.pdf",
+      "checked": "2026-12-04"
+    }
+  ],
+  "groups": [
+    {
+      "id": "outdoor",
+      "label": "Außenklima",
+      "capacity": 1,
+      "models": "WS39, WN32/WN32EP, WN64, WS90, WS80, WS69/WN67",
+      "quantities": "Außentemperatur, Außenfeuchte"
+    },
+    {
+      "id": "wind",
+      "label": "Wind",
+      "capacity": 1,
+      "models": "WS85, WS90, WS80, WS68, WS69/WN67",
+      "quantities": "Windgeschwindigkeit, Windrichtung, Böen"
+    },
+    {
+      "id": "pressure",
+      "label": "Luftdruck",
+      "capacity": 1,
+      "models": "WN32P, WS90P, WS69P, integrierter Hubsensor",
+      "quantities": "Absoluter/relativer Luftdruck"
+    },
+    {
+      "id": "light",
+      "label": "Licht und UV",
+      "capacity": 1,
+      "models": "WS90, WS80, WS68, WS69",
+      "quantities": "Licht, UV"
+    },
+    {
+      "id": "rain",
+      "label": "Regen · Kippwaage",
+      "capacity": 1,
+      "models": "WH40/WH40H, WN20, WS69/WN67",
+      "quantities": "Niederschlag"
+    },
+    {
+      "id": "indoor",
+      "label": "Innenklima",
+      "capacity": 1,
+      "models": "WN32P, integrierter Hubsensor",
+      "quantities": "Innentemperatur, Innenfeuchte"
+    },
+    {
+      "id": "piezo",
+      "label": "Regen · Piezo",
+      "capacity": 1,
+      "models": "WS85, WS90",
+      "quantities": "Piezo-Niederschlag"
+    },
+    {
+      "id": "lightning",
+      "label": "Blitz",
+      "capacity": 1,
+      "models": "WH57",
+      "quantities": "Blitzerkennung, Entfernung, Anzahl"
+    },
+    {
+      "id": "globe",
+      "label": "Globetemperatur",
+      "capacity": 1,
+      "models": "WN38",
+      "quantities": "Schwarzkugeltemperatur"
+    },
+    {
+      "id": "thermo_hygro",
+      "label": "Temperatur und Feuchte",
+      "capacity": 8,
+      "models": "WN31/WN31EP, WN30, WN36 (gemeinsame Kanalgruppe)",
+      "quantities": "Temperatur, je nach Modell Feuchte"
+    },
+    {
+      "id": "temperature",
+      "label": "Temperaturfühler",
+      "capacity": 8,
+      "models": "WN34L/WN34S/WN34D (gemeinsame Kanalgruppe)",
+      "quantities": "Boden-/Wasser-/Sondentemperatur laut tatsächlichem Einsatz"
+    },
+    {
+      "id": "pm",
+      "label": "Feinstaub",
+      "capacity": 4,
+      "models": "WH41/WH43 (gemeinsame Kanalgruppe)",
+      "quantities": "PM2.5, Luftqualität"
+    },
+    {
+      "id": "air_quality",
+      "label": "CO₂ und Luftqualität",
+      "capacity": 1,
+      "models": "WH45/WH46/WH46D (gemeinsame Kanalgruppe)",
+      "quantities": "CO₂, Partikelgrößen je Modell, Temperatur, Feuchte"
+    },
+    {
+      "id": "soil",
+      "label": "Boden",
+      "capacity": 16,
+      "models": "WH51/WH51L/WH52 (gemeinsame Kanalgruppe)",
+      "quantities": "Bodenfeuchte; WH52 zusätzlich Temperatur und elektrische Leitfähigkeit"
+    },
+    {
+      "id": "leaf",
+      "label": "Blattnässe",
+      "capacity": 8,
+      "models": "WN35",
+      "quantities": "Blattnässe"
+    },
+    {
+      "id": "leak",
+      "label": "Leckage",
+      "capacity": 4,
+      "models": "WH55",
+      "quantities": "Wassererkennung"
+    },
+    {
+      "id": "distance",
+      "label": "Distanz",
+      "capacity": 4,
+      "models": "LDS01",
+      "quantities": "Distanz; fachliche Bedeutung gesondert dokumentieren"
+    },
+    {
+      "id": "iot",
+      "label": "IoT-Inventar",
+      "capacity": 16,
+      "models": "WFC01/WFC02/AC1100 (gemeinsame Gruppe)",
+      "quantities": "Nur Geräteinventar; keine Steuerbefehle"
+    }
+  ],
+  "hub_fields": [
+    {
+      "name": "hub_id",
+      "label": "Installations-ID",
+      "type": "text",
+      "required": true,
+      "section": "Installation",
+      "help": "Dauerhafte lokale Kennung. Der Hub ist die Wurzel dieser Installation."
+    },
+    {
+      "name": "name",
+      "label": "Installationsname",
+      "type": "text",
+      "required": true,
+      "section": "Installation"
+    },
+    {
+      "name": "model",
+      "label": "Hub-/Konsolenmodell",
+      "type": "text",
+      "required": true,
+      "section": "Installation"
+    },
+    {
+      "name": "firmware",
+      "label": "Firmwarestand",
+      "type": "text",
+      "required": true,
+      "section": "Installation"
+    },
+    {
+      "name": "capacity_checked",
+      "label": "Modell-/Firmware-Kompatibilität",
+      "type": "select",
+      "required": true,
+      "section": "Installation",
+      "options": {
+        "offen": "Noch zu prüfen",
+        "bestaetigt": "Am tatsächlichen Modell bestätigt"
+      },
+      "help": "Die vollständige GW3000-Referenz ist kein Kompatibilitätsnachweis für andere Modelle."
+    },
+    {
+      "name": "hub_station_id",
+      "label": "Stations-ID im Datenhub",
+      "type": "text",
+      "section": "Installation",
+      "help": "Bestätigte ID aus config/stations.json. Keine automatische Verknüpfung oder Gerätekennung."
+    },
+    {
+      "name": "longitude",
+      "label": "Hub · Länge (°)",
+      "type": "number",
+      "min": -180,
+      "max": 180,
+      "required": true,
+      "section": "Hubstandort"
+    },
+    {
+      "name": "latitude",
+      "label": "Hub · Breite (°)",
+      "type": "number",
+      "min": -90,
+      "max": 90,
+      "required": true,
+      "section": "Hubstandort",
+      "help": "WGS84, EPSG:4326. Sensorstandorte werden unabhängig erfasst."
+    },
+    {
+      "name": "location",
+      "label": "Aufstellort des Hubs",
+      "type": "text",
+      "required": true,
+      "section": "Hubstandort"
+    },
+    {
+      "name": "installed_utc",
+      "label": "Aufgestellt seit",
+      "type": "timestamp",
+      "required": true,
+      "section": "Hubstandort"
+    },
+    {
+      "name": "photo",
+      "label": "Installationsfoto",
+      "type": "photo",
+      "section": "Dokumentation",
+      "help": "Relativer Dateipfad. Bilddateien zusätzlich zum JSON mitübertragen."
+    },
+    {
+      "name": "notes",
+      "label": "Notizen zur Installation",
+      "type": "multiline",
+      "section": "Dokumentation"
+    }
+  ],
+  "deployment_fields": [
+    {
+      "name": "deployment_id",
+      "label": "Belegungs-/Einsatz-ID",
+      "type": "text",
+      "required": true,
+      "section": "Sensor und Kanal",
+      "help": "Eindeutig für eine Kanalbelegung an einem Ort und in einem Zeitraum. Bei Änderung neuer Einsatz."
+    },
+    {
+      "name": "hub_id",
+      "label": "Zugehörige Installation",
+      "type": "hub",
+      "required": true,
+      "section": "Sensor und Kanal"
+    },
+    {
+      "name": "sensor_id",
+      "label": "Physische Sensor-ID",
+      "type": "text",
+      "required": true,
+      "section": "Sensor und Kanal",
+      "help": "Inventarkennung; bei Kombisensoren in mehreren Gruppen dieselbe physische ID verwenden."
+    },
+    {
+      "name": "model",
+      "label": "Sensormodell",
+      "type": "text",
+      "required": true,
+      "section": "Sensor und Kanal",
+      "help": "Tatsächlich installiertes Modell, nicht aus der Messgröße raten."
+    },
+    {
+      "name": "channel",
+      "label": "Kanal/Platz der Gruppe",
+      "type": "integer",
+      "min": 1,
+      "required": true,
+      "section": "Sensor und Kanal",
+      "help": "Kanal am Empfänger prüfen. Ein Einzelkanal erhält 1. Keine automatische API-Feldzuordnung."
+    },
+    {
+      "name": "radio_id",
+      "label": "Sensor-Funkkennung",
+      "type": "text",
+      "section": "Sensor und Kanal",
+      "help": "Am Empfänger ablesen, falls verfügbar; keine Zugangsdaten."
+    },
+    {
+      "name": "use_status",
+      "label": "Datenquelle dieser Gruppe",
+      "type": "select",
+      "required": true,
+      "section": "Sensor und Kanal",
+      "options": {
+        "aktiv": "Aktive Datenquelle",
+        "empfangen": "Empfangen, andere Quelle hat Vorrang",
+        "inaktiv": "Inventar / außer Betrieb"
+      },
+      "help": "Bei mehreren Kombisensoren die am Hub tatsächlich ausgewählte Quelle prüfen. Andere Quellen bleiben als Inventar dokumentierbar."
+    },
+    {
+      "name": "longitude",
+      "label": "Sensor · Länge (°)",
+      "type": "number",
+      "min": -180,
+      "max": 180,
+      "required": true,
+      "section": "Eigener Messort"
+    },
+    {
+      "name": "latitude",
+      "label": "Sensor · Breite (°)",
+      "type": "number",
+      "min": -90,
+      "max": 90,
+      "required": true,
+      "section": "Eigener Messort",
+      "help": "WGS84. Nicht ungeprüft vom Hub übernehmen."
+    },
+    {
+      "name": "site_id",
+      "label": "Messort-ID",
+      "type": "text",
+      "required": true,
+      "section": "Eigener Messort"
+    },
+    {
+      "name": "site_status",
+      "label": "Aufstellstatus",
+      "type": "select",
+      "required": true,
+      "section": "Eigener Messort",
+      "options": {
+        "provisorisch": "Provisorisch",
+        "dauerhaft": "Dauerhaft"
+      }
+    },
+    {
+      "name": "position_method",
+      "label": "Positionsbestimmung",
+      "type": "text",
+      "required": true,
+      "section": "Eigener Messort"
+    },
+    {
+      "name": "accuracy_m",
+      "label": "Positionsunsicherheit (m)",
+      "type": "number",
+      "min": 0,
+      "section": "Eigener Messort"
+    },
+    {
+      "name": "height_m",
+      "label": "Höhe über Boden (m)",
+      "type": "number",
+      "min": 0,
+      "section": "Einbau",
+      "help": "Höhe oder Tiefe; falls beides unbekannt, Einbau in den Notizen beschreiben."
+    },
+    {
+      "name": "depth_m",
+      "label": "Tiefe unter Boden (m)",
+      "type": "number",
+      "min": 0,
+      "section": "Einbau"
+    },
+    {
+      "name": "shield",
+      "label": "Schutz / Gehäuse / Einbau",
+      "type": "text",
+      "section": "Einbau"
+    },
+    {
+      "name": "orientation_deg",
+      "label": "Ausrichtung (°)",
+      "type": "number",
+      "min": 0,
+      "max": 359.999999,
+      "section": "Einbau"
+    },
+    {
+      "name": "start_utc",
+      "label": "Gültig ab",
+      "type": "timestamp",
+      "required": true,
+      "section": "Einsatzzeit",
+      "help": "ISO 8601 mit Sekunden und Zeitzone. Tatsächlicher Beginn."
+    },
+    {
+      "name": "end_utc",
+      "label": "Gültig bis (exklusiv)",
+      "type": "timestamp",
+      "section": "Einsatzzeit",
+      "help": "Leer bedeutet noch aktiv. Bei Versetzung alten Zeitraum schließen."
+    },
+    {
+      "name": "observer",
+      "label": "Aufgenommen durch",
+      "type": "text",
+      "required": true,
+      "section": "Dokumentation"
+    },
+    {
+      "name": "photo",
+      "label": "Sensor-/Standortfoto",
+      "type": "photo",
+      "section": "Dokumentation"
+    },
+    {
+      "name": "notes",
+      "label": "Gelände, Vegetation und Besonderheiten",
+      "type": "multiline",
+      "section": "Dokumentation"
+    }
+  ],
+  "mapping_fields": [
+    {
+      "name": "mapping_id",
+      "label": "Messgrößen-ID",
+      "type": "text",
+      "required": true,
+      "section": "Messgröße"
+    },
+    {
+      "name": "deployment_id",
+      "label": "Zugehöriger Einsatz",
+      "type": "deployment",
+      "required": true,
+      "section": "Messgröße"
+    },
+    {
+      "name": "variable",
+      "label": "Fachliche Messgröße",
+      "type": "text",
+      "required": true,
+      "section": "Messgröße"
+    },
+    {
+      "name": "unit",
+      "label": "Tatsächliche Einheit",
+      "type": "text",
+      "required": true,
+      "section": "Messgröße"
+    },
+    {
+      "name": "api_field",
+      "label": "Vollständiges Cloud-Feld",
+      "type": "text",
+      "section": "Cloud-Zuordnung",
+      "help": "Nur tatsächlich beobachtetes Feld aus der lesenden API, einschließlich Unterfeld. Kein Vorschlag aus Kanalnummern."
+    },
+    {
+      "name": "verification",
+      "label": "Zuordnungsstand",
+      "type": "select",
+      "required": true,
+      "section": "Cloud-Zuordnung",
+      "options": {
+        "offen": "Zuordnung offen",
+        "bestaetigt": "Gerät, Kanal und Feld bestätigt"
+      }
+    },
+    {
+      "name": "evidence",
+      "label": "Nachweis der Zuordnung",
+      "type": "text",
+      "section": "Cloud-Zuordnung",
+      "help": "Bei bestätigter Zuordnung erforderlich: Verweis auf Aufnahme-/Prüfprotokoll ohne Schlüssel."
+    },
+    {
+      "name": "time_support",
+      "label": "Zeitstempel bedeutet",
+      "type": "select",
+      "required": true,
+      "section": "Zeitbezug",
+      "options": {
+        "unbekannt": "Noch ungeklärt",
+        "instant": "Momentanwert",
+        "interval_start": "Intervallanfang",
+        "interval_center": "Intervallmitte",
+        "interval_end": "Intervallende"
+      }
+    },
+    {
+      "name": "interval_seconds",
+      "label": "Aufzeichnungsintervall (s)",
+      "type": "integer",
+      "min": 1,
+      "max": 2147483647,
+      "section": "Zeitbezug"
+    },
+    {
+      "name": "notes",
+      "label": "Hinweise zur Messgröße",
+      "type": "multiline",
+      "section": "Dokumentation"
+    }
+  ]
+}
