@@ -20,3 +20,28 @@ muss_scheitern(hub_zuordnen(werte, einsatz, rbind(z,z)))
 falsch <- einsatz; falsch$interval_seconds <- "60"
 muss_scheitern(hub_zuordnen(werte, falsch, z))
 cat("Klimadaten-Verbindung bestanden: UTC-Versatz, Einsatzgrenzen, fehlende Werte, Einheiten und Duplikate.\n")
+
+# Öffentliche SQLite-Auszüge und ZIP-Vorlaufdaten gemeinsam lesen; nur synthetisch.
+pruefpfad <- tempfile("synthetischer-hub-")
+dir.create(file.path(pruefpfad, "messung/ecowitt"), recursive = TRUE)
+pruefstand <- file.path(pruefpfad, "snapshot")
+dir.create(file.path(pruefstand, "stations/testwald/tables"), recursive = TRUE)
+jsonlite::write_json(list(stations = "testwald", snapshot_dir = pruefstand),
+                     file.path(pruefpfad, "messung/ecowitt/aktuell.json"), auto_unbox = TRUE)
+public <- data.frame(timestamp_utc = "2027-01-02T00:00:00Z", field = "outdoor.temperature",
+                     value = "0", unit_id = "TEST-C", unit = "SYNTHETISCH-C", cycle = "5min",
+                     qc = "received", public_version = paste(rep("a", 64), collapse = ""))
+publicfile <- file.path(pruefstand, "stations/testwald/tables/2027-01-02.csv")
+write.csv(public, publicfile, row.names = FALSE)
+alt <- werte[1, c("timestamp_utc", "field", "value", "unit_id", "cycle", "qc", "source_sha256")]
+write.csv(alt, file.path(pruefstand, "stations/testwald/tables/2027-01-01.csv"), row.names = FALSE)
+gemischt <- hub_lesen(pruefpfad)$werte
+stopifnot(nrow(gemischt) == 2, all(c("api_original", "public_sqlite") %in% gemischt$source_kind))
+neue <- gemischt[gemischt$source_kind == "public_sqlite", , drop = FALSE]
+stopifnot(is.na(neue$source_sha256), neue$unit == "SYNTHETISCH-C", neue$public_version == public$public_version)
+stopifnot(nrow(hub_uebersicht(gemischt)) == 2)
+public$public_version <- "ungueltig"
+write.csv(public, publicfile, row.names = FALSE)
+muss_scheitern(hub_lesen(pruefpfad))
+unlink(pruefpfad, recursive = TRUE)
+cat("SQLite-Import bestanden: öffentliche Herkunft, echte Einheit, Vorlaufkompatibilität und fehlende Versionsherkunft geprüft.\n")

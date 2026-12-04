@@ -164,9 +164,13 @@ Die tatsächlichen Stations-IDs für diese Arbeit sind noch zuzuordnen. Vereinba
 1. Trage Stationen und Jahre ein, speichere das Skript und klicke auf **Source**.
 2. Die Abschlussmeldung nennt **Stationen**, **Datenstand** und unter **Dateien** den Speicherort. Kontrolliere Auswahl und Zeitraum anhand der heruntergeladenen Tabellen.
 3. Notiere den Datenstand im Forschungslogbuch. Ein erneuter Abruf derselben Auswahl verwendet diese Fassung. Wenn du später bewusst aktualisierst, bleiben frühere Fassungen erhalten.
-4. Öffne **Datenordner oeffnen.cmd → messung → ecowitt**. Die Pakete sind dort je Datenstand und Station abgelegt.
+4. Öffne **Datenordner oeffnen.cmd → messung → ecowitt**. Die Tabellen sind dort je Datenstand und gewählter Station abgelegt. Neue Hub-Stände stammen aus einem öffentlichen SQLite-Auszug; ältere ZIP-Vorlaufstände bleiben lesbar.
 
 Das Skript nutzt den Download- und Prüfcode des getrennten Hub-Repos. Ecowitt-API-Schlüssel brauchst du dafür nicht. Bei einer Fehlermeldung kopiere den Text aus der Konsole und bespreche ihn mit der Betreuung.
+
+Im öffentlichen Hub-Dashboard kannst du die freigegebenen Außenmessreihen ansehen und als CSV oder SQLite herunterladen. Indoor-, Batterie- und Diagnosewerte sind dort ausgeschlossen. Genaue Sensorpositionen und private Feldangaben sind nicht automatisch Teil des Downloads.
+
+Der Downloadclient prüft die öffentliche SQLite-Datei und erzeugt daraus die ausgewählten Tagestabellen. Ihre Spalte **public_version** nennt die Datenversion. Die Original-API-Antworten bleiben im verschlüsselten Betreiberbestand. Ältere ZIP-Tabellen tragen weiterhin **source_sha256**; die Aufbereitung kann beide Formate lesen. Für die neuen SQLite-Releases muss der Hub-Client aus dem neuen Quellstand installiert sein.
 
 ### Messkanäle den Stationseinsätzen zuordnen
 

@@ -12,8 +12,23 @@ hub_lesen <- function(daten) {
     if (!length(dateien)) stop("Keine Tagestabellen für Station ", station, call. = FALSE)
     for (datei in dateien) {
       x <- read.csv(datei, colClasses = "character", check.names = FALSE)
-      erwartet <- c("timestamp_utc", "field", "value", "unit_id", "cycle", "qc", "source_sha256")
-      if (!identical(names(x), erwartet)) stop("Unerwartetes Tabellenformat: ", datei)
+      alt <- c("timestamp_utc", "field", "value", "unit_id", "cycle", "qc", "source_sha256")
+      oeffentlich <- c("timestamp_utc", "field", "value", "unit_id", "unit", "cycle", "qc", "public_version")
+      if (identical(names(x), alt)) {
+        x$unit <- ""
+        x$public_version <- NA_character_
+        x$source_kind <- "api_original"
+      } else if (identical(names(x), oeffentlich)) {
+        if (anyNA(x$public_version) || any(!grepl("^[a-f0-9]{64}$", x$public_version))) {
+          stop("Öffentliche Tabelle ohne gültige SQLite-Datenversion: ", datei)
+        }
+        # Der öffentliche Auszug enthält keine privaten API-Rohantworten.
+        # Keine erfundene Rohantwort-Prüfsumme als Ersatz eintragen.
+        x$source_sha256 <- NA_character_
+        x$source_kind <- "public_sqlite"
+      } else stop("Unerwartetes Tabellenformat: ", datei)
+      x <- x[, c("timestamp_utc", "field", "value", "unit_id", "unit", "cycle", "qc",
+                 "source_sha256", "public_version", "source_kind"), drop = FALSE]
       x$hub_station <- station
       x$source_file <- normalizePath(datei, winslash = "/", mustWork = TRUE)
       tabellen[[length(tabellen) + 1L]] <- x
@@ -23,7 +38,7 @@ hub_lesen <- function(daten) {
 }
 
 hub_uebersicht <- function(x) {
-  spalten <- c("hub_station", "field", "unit_id", "cycle")
+  spalten <- c("hub_station", "field", "unit_id", if ("unit" %in% names(x)) "unit", "cycle")
   gruppen <- split(seq_len(nrow(x)), interaction(x[, spalten], drop = TRUE))
   do.call(rbind, lapply(gruppen, function(i) {
     teil <- x[i, , drop = FALSE]
