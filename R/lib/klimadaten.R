@@ -19,7 +19,7 @@ hub_lesen <- function(daten) {
         x$public_version <- NA_character_
         x$source_kind <- "api_original"
       } else if (identical(names(x), oeffentlich)) {
-        if (anyNA(x$public_version) || any(!grepl("^[a-f0-9]{64}$", x$public_version))) {
+        if (anyNA(x$public_version) || any(!nzchar(x$public_version))) {
           stop("Öffentliche Tabelle ohne gültige SQLite-Datenversion: ", datei)
         }
         # Der öffentliche Auszug enthält keine privaten API-Rohantworten.

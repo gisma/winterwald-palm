@@ -170,7 +170,7 @@ Das Skript nutzt den Download- und Prüfcode des getrennten Hub-Repos. Ecowitt-A
 
 Im öffentlichen Hub-Dashboard kannst du die freigegebenen Außenmessreihen ansehen und als CSV oder SQLite herunterladen. Indoor-, Batterie- und Diagnosewerte sind dort ausgeschlossen. Genaue Sensorpositionen und private Feldangaben sind nicht automatisch Teil des Downloads.
 
-Der Downloadclient prüft die öffentliche SQLite-Datei und erzeugt daraus die ausgewählten Tagestabellen. Ihre Spalte **public_version** nennt die Datenversion. Die Original-API-Antworten bleiben im verschlüsselten Betreiberbestand. Ältere ZIP-Tabellen tragen weiterhin **source_sha256**; die Aufbereitung kann beide Formate lesen. Für die neuen SQLite-Releases muss der Hub-Client aus dem neuen Quellstand installiert sein.
+Der Downloadclient lädt die öffentliche SQLite-Datei und erzeugt daraus die ausgewählten Tagestabellen. Bereits geladene Stände werden wiederverwendet. Ihre Spalte **public_version** nennt den veröffentlichten Datenstand mit Zeitkennung. Die Original-API-Antworten bleiben im verschlüsselten Betreiberbestand. Ältere ZIP-Tabellen tragen weiterhin **source_sha256**; die Aufbereitung kann beide Formate lesen. Für die neuen SQLite-Releases muss der Hub-Client aus dem neuen Quellstand installiert sein.
 
 ### Messkanäle den Stationseinsätzen zuordnen
 

@@ -30,7 +30,7 @@ jsonlite::write_json(list(stations = "testwald", snapshot_dir = pruefstand),
                      file.path(pruefpfad, "messung/ecowitt/aktuell.json"), auto_unbox = TRUE)
 public <- data.frame(timestamp_utc = "2027-01-02T00:00:00Z", field = "outdoor.temperature",
                      value = "0", unit_id = "TEST-C", unit = "SYNTHETISCH-C", cycle = "5min",
-                     qc = "received", public_version = paste(rep("a", 64), collapse = ""))
+                     qc = "received", public_version = "data-20261204T120000000000Z")
 publicfile <- file.path(pruefstand, "stations/testwald/tables/2027-01-02.csv")
 write.csv(public, publicfile, row.names = FALSE)
 alt <- werte[1, c("timestamp_utc", "field", "value", "unit_id", "cycle", "qc", "source_sha256")]
@@ -40,7 +40,7 @@ stopifnot(nrow(gemischt) == 2, all(c("api_original", "public_sqlite") %in% gemis
 neue <- gemischt[gemischt$source_kind == "public_sqlite", , drop = FALSE]
 stopifnot(is.na(neue$source_sha256), neue$unit == "SYNTHETISCH-C", neue$public_version == public$public_version)
 stopifnot(nrow(hub_uebersicht(gemischt)) == 2)
-public$public_version <- "ungueltig"
+public$public_version <- ""
 write.csv(public, publicfile, row.names = FALSE)
 muss_scheitern(hub_lesen(pruefpfad))
 unlink(pruefpfad, recursive = TRUE)
